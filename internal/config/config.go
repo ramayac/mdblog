@@ -30,6 +30,7 @@ type Config struct {
 	Cache                  CacheConfig         `toml:"cache"`
 	Feed                   FeedConfig          `toml:"feed"`
 	Sitemap                SitemapConfig       `toml:"sitemap"`
+	Stats                  StatsConfig         `toml:"stats"`
 	Menu                   MenuConfig          `toml:"menu"`
 	MenuLinks              []MenuLink          `toml:"menu_links"`
 	Categories             map[string]Category `toml:"categories"`
@@ -55,6 +56,12 @@ type SitemapConfig struct {
 	PriorityHome       string `toml:"priority_home"`
 	PriorityCategory   string `toml:"priority_category"`
 	PriorityPost       string `toml:"priority_post"`
+}
+
+// StatsConfig holds build-time public stats JSON generation settings.
+type StatsConfig struct {
+	Enabled    bool   `toml:"enabled"`
+	OutputFile string `toml:"output_file"`
 }
 
 // CSPConfig holds Content-Security-Policy settings.
@@ -226,6 +233,11 @@ func Load(path string) (*Config, error) {
 	}
 	if cfg.Sitemap.Enabled && cfg.Feed.BaseURL == "" {
 		return nil, fmt.Errorf("config: sitemap.enabled is true but feed.base_url is not set")
+	}
+
+	// Stats defaults
+	if cfg.Stats.OutputFile == "" {
+		cfg.Stats.OutputFile = "stats.json"
 	}
 
 	// Backfill folder key from map key when not set explicitly

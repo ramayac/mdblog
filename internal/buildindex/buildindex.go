@@ -147,6 +147,7 @@ func scanFolder(dir, categorySlug, dateFormat string) ([]IndexPost, error) {
 			CategorySlug: categorySlug,
 			SourcePath:   sourcePath,
 			Filename:     e.Name(),
+			Draft:        fm.Draft,
 		})
 	}
 	return posts, nil

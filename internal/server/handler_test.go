@@ -2,6 +2,7 @@ package server
 
 import (
 	"compress/gzip"
+	"encoding/json"
 	"io"
 	"io/fs"
 	"net/http"
@@ -706,5 +707,88 @@ func TestSearchXSSAutoEscaped(t *testing.T) {
 	}
 	if !strings.Contains(body, "&lt;script&gt;alert(1)&lt;/script&gt;") {
 		t.Error("expected escaped query string in search results summary")
+	}
+}
+
+func TestStatsEndpoint_PrebuiltFile(t *testing.T) {
+	h := testSetup(t)
+	statsFile := filepath.Join(t.TempDir(), "stats.json")
+	payload := "{\n  \"status\": \"ok\",\n  \"posts\": 42,\n  \"tags\": 15,\n  \"drafts\": 3\n}\n"
+	if err := os.WriteFile(statsFile, []byte(payload), 0644); err != nil {
+		t.Fatal(err)
+	}
+	h.cfg.Stats = config.StatsConfig{Enabled: true, OutputFile: statsFile}
+
+	w := get(h, "/api/stats")
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /api/stats status = %d, want 200", w.Code)
+	}
+	if ct := w.Header().Get("Content-Type"); !strings.Contains(ct, "application/json") {
+		t.Errorf("Content-Type = %q, want application/json", ct)
+	}
+	var got blog.Stats
+	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil {
+		t.Fatalf("invalid JSON response: %v", err)
+	}
+	want := blog.Stats{Status: "ok", Posts: 42, Tags: 15, Drafts: 3}
+	if got != want {
+		t.Errorf("stats = %+v, want %+v", got, want)
+	}
+}
+
+func TestStatsEndpoint_DynamicFallback(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.Stats = config.StatsConfig{
+		Enabled:    true,
+		OutputFile: filepath.Join(t.TempDir(), "missing-stats.json"),
+	}
+
+	w := get(h, "/api/stats")
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /api/stats fallback status = %d, want 200", w.Code)
+	}
+	var got blog.Stats
+	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil {
+		t.Fatalf("invalid JSON response: %v", err)
+	}
+	if got.Status != "ok" || got.Posts == 0 || got.Tags != 2 || got.Drafts != 0 {
+		t.Errorf("unexpected fallback stats: %+v", got)
+	}
+}
+
+func TestStatsEndpoint_DisabledReturns404(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.Stats = config.StatsConfig{Enabled: false}
+
+	w := get(h, "/api/stats")
+	if w.Code != http.StatusNotFound {
+		t.Errorf("GET /api/stats when disabled = %d, want 404", w.Code)
+	}
+}
+
+func TestStatsEndpoint_ReadOnlyAndHead(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.Stats = config.StatsConfig{Enabled: true}
+
+	for _, method := range []string{http.MethodPost, http.MethodPut, http.MethodDelete, http.MethodPatch} {
+		req := httptest.NewRequest(method, "/api/stats", nil)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, req)
+		if w.Code != http.StatusMethodNotAllowed {
+			t.Errorf("%s /api/stats status = %d, want 405", method, w.Code)
+		}
+		if allow := w.Header().Get("Allow"); allow != "GET, HEAD" {
+			t.Errorf("%s /api/stats Allow = %q, want %q", method, allow, "GET, HEAD")
+		}
+	}
+
+	req := httptest.NewRequest(http.MethodHead, "/api/stats", nil)
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, req)
+	if w.Code != http.StatusOK {
+		t.Errorf("HEAD /api/stats status = %d, want 200", w.Code)
+	}
+	if w.Body.Len() != 0 {
+		t.Errorf("HEAD /api/stats expected empty body, got %q", w.Body.String())
 	}
 }

@@ -21,6 +21,7 @@ type FrontMatter struct {
 	Tags        string // raw comma-separated or single value
 	Description string
 	JS          string // optional JS filename
+	Draft       bool
 	Extra       map[string]string
 }
 
@@ -134,6 +135,9 @@ func parseFrontMatterFields(raw string) FrontMatter {
 			fm.Description = val
 		case "js":
 			fm.JS = val
+		case "draft":
+			clean := strings.Trim(val, `"'`)
+			fm.Draft = strings.EqualFold(clean, "true")
 		default:
 			fm.Extra[key] = val
 		}

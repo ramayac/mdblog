@@ -31,7 +31,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     go build -o /out/mdblog ./cmd/mdblog
 
-# Generate post metadata index, RSS feed, sitemap, and robots.txt
+# Generate post metadata index, RSS feed, sitemap, robots.txt, and stats.json
 RUN cd /src && /out/mdblog build
 
 # ── Stage 2: Truly minimal image — binary + posts + config only ───────────────
@@ -46,5 +46,6 @@ COPY --from=build /src/config.toml  /config.toml
 COPY --from=build /src/feed.xml     /feed.xml
 COPY --from=build /src/sitemap.xml  /sitemap.xml
 COPY --from=build /src/robots.txt   /robots.txt
+COPY --from=build /src/stats.json   /stats.json
 
 ENTRYPOINT ["/lambda"]

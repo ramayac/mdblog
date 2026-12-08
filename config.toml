@@ -41,6 +41,10 @@ priority_home        = "1.0"
 priority_category    = "0.8"
 priority_post        = "0.6"
 
+[stats]
+enabled     = true
+output_file = "stats.json"
+
 # [[menu.pinned]]
 # category = "guides"
 # order    = 2

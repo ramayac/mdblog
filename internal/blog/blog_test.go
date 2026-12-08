@@ -1291,3 +1291,40 @@ func TestContentCountTree(t *testing.T) {
 	// Smoke test PrintContentCount (ensures formatting doesn't panic)
 	b.PrintContentCount()
 }
+
+func TestComputeStats_AndGetStats(t *testing.T) {
+	posts := []IndexPost{
+		{Slug: "p1", Tags: "Go, Lambda, blog"},
+		{Slug: "p2", Tags: "go, testing, "},
+		{Slug: "p3", Tags: ""},
+		{Slug: "d1", Tags: "secret-draft-tag", Draft: true},
+		{Slug: "d2", Draft: true},
+	}
+
+	got := ComputeStats(posts)
+	if got.Status != "ok" {
+		t.Errorf("Status = %q, want %q", got.Status, "ok")
+	}
+	if got.Posts != 3 {
+		t.Errorf("Posts = %d, want 3", got.Posts)
+	}
+	if got.Tags != 4 {
+		t.Errorf("Tags = %d, want 4 (go, lambda, blog, testing)", got.Tags)
+	}
+	if got.Drafts != 2 {
+		t.Errorf("Drafts = %d, want 2", got.Drafts)
+	}
+
+	// Verify GetStats reads from the index file.
+	dir := t.TempDir()
+	cfg := makeTestConfig(dir)
+	idx := `[{"slug":"p1","tags":"go, web"},{"slug":"d1","tags":"hidden","draft":true}]`
+	if err := AtomicWrite(cfg.PostIndexFile, []byte(idx)); err != nil {
+		t.Fatal(err)
+	}
+	b := New(cfg)
+	live := b.GetStats()
+	if live.Status != "ok" || live.Posts != 1 || live.Tags != 2 || live.Drafts != 1 {
+		t.Errorf("GetStats() = %+v, want {Status:ok Posts:1 Tags:2 Drafts:1}", live)
+	}
+}

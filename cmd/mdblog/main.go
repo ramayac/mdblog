@@ -9,6 +9,7 @@ import (
 	"github.com/ramayac/mdblog/internal/buildfeed"
 	"github.com/ramayac/mdblog/internal/buildindex"
 	"github.com/ramayac/mdblog/internal/buildsitemap"
+	"github.com/ramayac/mdblog/internal/buildstats"
 	"github.com/ramayac/mdblog/internal/config"
 	"github.com/ramayac/mdblog/internal/render"
 	"github.com/ramayac/mdblog/internal/server"
@@ -42,12 +43,15 @@ func main() {
 		runBuildIndex(cfg)
 		runBuildFeed(cfg)
 		runBuildSitemap(cfg)
+		runBuildStats(cfg)
 	case "build-index":
 		runBuildIndex(cfg)
 	case "build-feed":
 		runBuildFeed(cfg)
 	case "build-sitemap":
 		runBuildSitemap(cfg)
+	case "build-stats":
+		runBuildStats(cfg)
 	case "render":
 		runRender(cfg, os.Args[2:])
 	case "request":
@@ -70,10 +74,11 @@ func printUsage() {
 	fmt.Println()
 	fmt.Println("Subcommands:")
 	fmt.Println("  serve          Start HTTP server (default :8080, set PORT env to override)")
-	fmt.Println("  build          Generate index, RSS feed, sitemap, and robots.txt in one step")
+	fmt.Println("  build          Generate index, RSS feed, sitemap, robots.txt, and stats.json in one step")
 	fmt.Println("  build-index    Generate content/content.index.json")
 	fmt.Println("  build-feed     Generate feed.xml (requires build-index to run first)")
 	fmt.Println("  build-sitemap  Generate sitemap.xml and robots.txt (requires build-index)")
+	fmt.Println("  build-stats    Generate stats.json (requires build-index)")
 	fmt.Println("  render         Render a post to a standalone HTML file")
 	fmt.Println("  request        Simulate a GET request to a relative URL and print to stdout")
 	fmt.Println("  lint-links     Verify all internal post/page markdown links resolve successfully")
@@ -116,6 +121,13 @@ func runBuildFeed(cfg *config.Config) {
 func runBuildSitemap(cfg *config.Config) {
 	if err := buildsitemap.Build(cfg); err != nil {
 		fmt.Fprintf(os.Stderr, "build-sitemap: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func runBuildStats(cfg *config.Config) {
+	if err := buildstats.Build(cfg); err != nil {
+		fmt.Fprintf(os.Stderr, "build-stats: %v\n", err)
 		os.Exit(1)
 	}
 }
