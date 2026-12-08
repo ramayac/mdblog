@@ -13,7 +13,7 @@ GOBUILDFLAGS := -trimpath -buildvcs=false
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve build build-embed build-index build-feed build-sitemap lint lint-config lint-links lint-styles lint-layout content-count test new-post render request \
+.PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout content-count test new-post render request \
 	wiki-list wiki-headings wiki-log-tail wiki-search wiki-changed wiki-candidates wiki-lint wiki-refresh \
         docker-build docker-build-debug docker-run docker-run-release \
         docker-stop docker-push docker-pull clean-urls benchmark
@@ -51,6 +51,10 @@ build-sitemap: ## Generate sitemap.xml and robots.txt (requires build-index firs
 	@echo "Building sitemap and robots.txt..."
 	go run ./cmd/mdblog build-sitemap
 
+build-stats: ## Generate stats.json (requires build-index first)
+	@echo "Building stats.json..."
+	go run ./cmd/mdblog build-stats
+
 lint: lint-config lint-links lint-styles ## Run all code, style, and post link validation linters
 	go vet ./...
 
@@ -72,7 +76,7 @@ content-count: ## Show a treeview directory listing of markdown file counts
 clean-urls: ## Replace absolute srbyte.com URLs with relative root paths in markdown files
 	@python3 bin/clean-srbyte-urls
 
-test: build-index build-feed build-sitemap ## Run the Go test suite
+test: build-index build-feed build-sitemap build-stats ## Run the Go test suite
 	go test ./...
 
 benchmark: ## Run the HTTP performance benchmark using ApacheBench

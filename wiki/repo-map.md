@@ -10,7 +10,7 @@ MDBlog is a flat-file blog engine written in Go 1.26. It serves Markdown posts a
 - `cmd/lambda/` and `cmd/lambda-embed/` hold Lambda entry points.
 - `internal/blog/` holds post, page, category, menu, and search domain logic.
 - `internal/server/` holds HTTP routing, templates, gzip, CSP, and SEO serving.
-- `internal/buildindex/`, `internal/buildfeed/`, and `internal/buildsitemap/` generate derived artifacts.
+- `internal/buildindex/`, `internal/buildfeed/`, `internal/buildsitemap/`, and `internal/buildstats/` generate derived artifacts.
 - `templates/` and `assets/` define the UI surface.
 - `config.toml` is the runtime configuration source of truth.
 
@@ -19,6 +19,7 @@ MDBlog is a flat-file blog engine written in Go 1.26. It serves Markdown posts a
 - `content/content.index.json` is the build-time metadata index.
 - `feed.xml` is the build-time RSS feed.
 - `sitemap.xml` and `robots.txt` are build-time SEO outputs.
+- `stats.json` is the build-time public stats JSON served by `GET /api/stats`.
 
 ## Feed and SEO Artifacts
 
@@ -111,7 +112,7 @@ MDBlog is a flat-file blog engine written in Go 1.26. It serves Markdown posts a
 
 ## Make Targets
 
-- Core development targets: `help`, `serve`, `build`, `build-embed`, `build-index`, `build-feed`, `build-sitemap`, `lint`, `lint-config`, `lint-links`, `lint-styles`, `lint-layout`, `content-count`, `test`, `benchmark`, `render`, `request`, `new-post`, and `clean-urls`.
+- Core development targets: `help`, `serve`, `build`, `build-embed`, `build-index`, `build-feed`, `build-sitemap`, `build-stats`, `lint`, `lint-config`, `lint-links`, `lint-styles`, `lint-layout`, `content-count`, `test`, `benchmark`, `render`, `request`, `new-post`, and `clean-urls`.
 - Wiki maintenance targets: `wiki-list`, `wiki-headings`, `wiki-log-tail`, `wiki-search`, `wiki-changed`, `wiki-candidates`, `wiki-lint`, and `wiki-refresh`. All targets delegate to the global `wiki-engine` CLI (`github.com/ramayac/go-wiki-engine`). Per-repo configuration lives in `.wikirc`. `wiki/` and `scripts/` are excluded from the Docker build via `.dockerignore`.
 - Operational helpers live in `bin/`: `clean-srbyte-urls`, `delete-drafts`, `find-thin-md`, and `fix-broken-links`. They are also excluded from Docker builds via `.dockerignore`.
 - Docker targets: `docker-build`, `docker-build-debug`, `docker-run`, `docker-run-release`, `docker-stop`, `docker-push`, and `docker-pull`.

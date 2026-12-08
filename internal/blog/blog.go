@@ -89,6 +89,14 @@ type VersionInfo struct {
 	Date    string
 }
 
+// Stats holds non-sensitive, public blog metadata served by /api/stats.
+type Stats struct {
+	Status string `json:"status"`
+	Posts  int    `json:"posts"`
+	Tags   int    `json:"tags"`
+	Drafts int    `json:"drafts"`
+}
+
 // IndexPost represents a post metadata entry stored in content.index.json.
 type IndexPost struct {
 	Slug         string `json:"slug"`
@@ -100,6 +108,7 @@ type IndexPost struct {
 	CategorySlug string `json:"category_slug"`
 	SourcePath   string `json:"source_path"`
 	Filename     string `json:"filename"`
+	Draft        bool   `json:"draft,omitempty"`
 }
 
 type indexPost = IndexPost
@@ -460,6 +469,38 @@ func (b *Blog) GetVersionInfo() VersionInfo {
 		Commit:  BuildCommit,
 		Date:    BuildDate,
 	}
+}
+
+// ComputeStats aggregates public post, unique tag, and draft counts from indexed posts.
+func ComputeStats(posts []IndexPost) Stats {
+	uniqueTags := make(map[string]struct{})
+	published := 0
+	drafts := 0
+	for _, p := range posts {
+		if p.Draft {
+			drafts++
+			continue
+		}
+		published++
+		if p.Tags != "" {
+			for _, raw := range strings.Split(p.Tags, ",") {
+				if tag := strings.ToLower(strings.TrimSpace(raw)); tag != "" {
+					uniqueTags[tag] = struct{}{}
+				}
+			}
+		}
+	}
+	return Stats{
+		Status: "ok",
+		Posts:  published,
+		Tags:   len(uniqueTags),
+		Drafts: drafts,
+	}
+}
+
+// GetStats computes live blog stats from the cached post index.
+func (b *Blog) GetStats() Stats {
+	return ComputeStats(b.loadPostIndex())
 }
 
 // GetConfig returns the underlying config, useful for templates.

@@ -192,3 +192,25 @@ func TestSplitFrontMatter_NonePresent(t *testing.T) {
 		t.Errorf("expected body text in HTML, got: %s", doc.HTML)
 	}
 }
+
+func TestParse_DraftField(t *testing.T) {
+	cases := []struct {
+		name  string
+		input string
+		want  bool
+	}{
+		{"bare true", "---\ntitle: D\ndraft: true\n---\nBody", true},
+		{"double quoted true", "---\ntitle: D\ndraft: \"true\"\n---\nBody", true},
+		{"single quoted true", "---\ntitle: D\ndraft: 'TRUE'\n---\nBody", true},
+		{"false", "---\ntitle: P\ndraft: false\n---\nBody", false},
+		{"missing", "---\ntitle: P\n---\nBody", false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			doc := ParseMetaOnly(tc.input)
+			if doc.FrontMatter.Draft != tc.want {
+				t.Errorf("Draft = %v, want %v", doc.FrontMatter.Draft, tc.want)
+			}
+		})
+	}
+}

@@ -14,6 +14,7 @@ Author: [@ramayac](https://x.com/ramayac).
 - Built-in pagination powered by a **build-time metadata index** (handles 300+ posts without Lambda timeouts)
 - Standalone search page using the pre-built metadata index
 - **RSS 2.0 feed** (`/feed.xml`) generated at build time; human-readable feed page at `/feed`
+- **Public JSON stats endpoint** (`GET /api/stats`) served from a pre-built `stats.json` file generated at build time
 - Fallback post routing for clean URLs (resolves posts missing a category path)
 - GitHub Flavoured Markdown + footnotes via [Goldmark](https://github.com/yuin/goldmark)
 - Custom JavaScript support per post
@@ -44,11 +45,12 @@ Requires **Go 1.26+** and `make`. No other runtime dependencies.
 make build-index     # Generate post metadata index (content/content.index.json)
 make build-feed      # Generate RSS feed (feed.xml — requires build-index first)
 make build-sitemap   # Generate sitemap.xml and robots.txt (requires build-index first)
+make build-stats     # Generate stats.json (requires build-index first)
 make serve           # Start HTTP dev server at http://localhost:8080
 make lint            # Run config check, link linter, style/WCAG linter, and go vet
 make lint-styles     # Run static CSS hygiene, WCAG AA contrast, and template CSP/XSS checks
 make lint-layout     # Run headless Chromium layout geometry checks (requires Playwright)
-make test            # Build index + feed + sitemap, then run the Go test suite
+make test            # Build index + feed + sitemap + stats, then run the Go test suite
 make benchmark       # Run the HTTP performance benchmark using ApacheBench
 make render random   # Render a random post to a standalone HTML file
 make request URL="/" # Simulate a GET request to "/" and print to stdout
