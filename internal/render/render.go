@@ -115,11 +115,11 @@ func Run(cfg *config.Config, args []string) error {
 	html = strings.Replace(html, "<head>", "<head>\n    <base href=\"../\">", 1)
 
 	outDir := "render"
-	if err := os.MkdirAll(outDir, 0755); err != nil {
+	if err := os.MkdirAll(outDir, 0750); err != nil {
 		return fmt.Errorf("render: create output dir: %w", err)
 	}
 	outFile := filepath.Join(outDir, target.Slug+".html")
-	if err := os.WriteFile(outFile, []byte(html), 0644); err != nil {
+	if err := os.WriteFile(outFile, []byte(html), 0600); err != nil {
 		return fmt.Errorf("render: write output file: %w", err)
 	}
 

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/ramayac/mdblog/internal/blog"
 	"github.com/ramayac/mdblog/internal/buildfeed"
@@ -97,7 +98,12 @@ func runServe(cfg *config.Config) {
 	h := server.New(cfg, b)
 
 	fmt.Printf("Listening on http://localhost%s\n", addr)
-	if err := http.ListenAndServe(addr, h); err != nil {
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           h,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	if err := srv.ListenAndServe(); err != nil {
 		fmt.Fprintf(os.Stderr, "server error: %v\n", err)
 		os.Exit(1)
 	}
