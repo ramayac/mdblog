@@ -13,7 +13,7 @@ GOBUILDFLAGS := -trimpath -buildvcs=false
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout content-count test new-post render request \
+.PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout vuln content-count test new-post render request \
 	wiki-list wiki-headings wiki-log-tail wiki-search wiki-changed wiki-candidates wiki-lint wiki-refresh \
         docker-build docker-build-debug docker-run docker-run-release \
         docker-stop docker-push docker-pull clean-urls benchmark
@@ -69,6 +69,9 @@ lint-styles: ## Run static CSS hygiene, WCAG AA contrast, and template CSP/XSS c
 
 lint-layout: ## Run headless Chromium computed-geometry layout checks (requires Playwright)
 	@bash scripts/lint-layout.sh
+
+vuln: ## Run govulncheck for reachable Go stdlib and dependency vulnerabilities
+	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
 content-count: ## Show a treeview directory listing of markdown file counts
 	go run ./cmd/mdblog content-count

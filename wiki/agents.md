@@ -134,6 +134,7 @@ make lint-config                                              # Parse and valida
 make lint-links                                               # Validate internal markdown links (requires build-index)
 make lint-styles                                              # Run static CSS hygiene, WCAG AA contrast, and template CSP/XSS checks
 make lint-layout                                              # Run headless Chromium computed-geometry layout checks (requires Playwright)
+make vuln                                                     # Run govulncheck for Go dependency and stdlib vulnerabilities
 make test                                                     # Build index + feed + sitemap + stats then run go test ./...
 make benchmark                                                # Run HTTP performance benchmark using ApacheBench
 make render random                                            # Render a random post to HTML
