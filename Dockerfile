@@ -48,4 +48,6 @@ COPY --from=build /src/sitemap.xml  /sitemap.xml
 COPY --from=build /src/robots.txt   /robots.txt
 COPY --from=build /src/stats.json   /stats.json
 
+USER 65532:65532
+
 ENTRYPOINT ["/lambda"]

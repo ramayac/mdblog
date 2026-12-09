@@ -831,11 +831,11 @@ func TitleFromFilename(filename string) string {
 
 // AtomicWrite writes data to path via a temporary file and rename.
 func AtomicWrite(path string, data []byte) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil { // #nosec G301 -- generated artifacts must be world-readable for AWS Lambda's unprivileged runtime user
 		return err
 	}
 	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, data, 0644); err != nil {
+	if err := os.WriteFile(tmp, data, 0644); err != nil { // #nosec G306 -- generated artifacts must be world-readable for AWS Lambda's unprivileged runtime user
 		return err
 	}
 	if err := os.Rename(tmp, path); err != nil {

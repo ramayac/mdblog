@@ -11,6 +11,7 @@ import (
 	"log"
 	"math"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -147,7 +148,7 @@ func (h *Handler) buildMux() *http.ServeMux {
 	mux.HandleFunc("/favicon.ico", h.serveFavicon)
 	mux.HandleFunc("/search/label/", func(w http.ResponseWriter, r *http.Request) {
 		tag := strings.TrimPrefix(r.URL.Path, "/search/label/")
-		http.Redirect(w, r, "/?q="+tag+"&search=true", http.StatusMovedPermanently)
+		http.Redirect(w, r, "/?q="+url.QueryEscape(tag)+"&search=true", http.StatusMovedPermanently)
 	})
 	mux.HandleFunc("/feed.xml", h.serveFeedXML)
 	mux.HandleFunc("/feed", h.serveFeedPage)
@@ -192,7 +193,7 @@ func (h *Handler) serveFallback(w http.ResponseWriter, r *http.Request) {
 			if h.b.GetCategoryBySlug(catSlug) != nil {
 				dest := h.cfg.CategoryPath(catSlug)
 				if q.Has("page") {
-					dest += "?page=" + q.Get("page")
+					dest += "?page=" + strconv.Itoa(max1(intParam(q.Get("page"), 1)))
 				}
 				http.Redirect(w, r, dest, http.StatusMovedPermanently)
 				return
@@ -202,7 +203,7 @@ func (h *Handler) serveFallback(w http.ResponseWriter, r *http.Request) {
 
 	// Legacy /page?slug=... redirect
 	if path == "/page" || strings.HasSuffix(path, "/page") {
-		if slug := r.URL.Query().Get("slug"); slug != "" {
+		if slug := r.URL.Query().Get("slug"); slug != "" && validSlug(slug) {
 			http.Redirect(w, r, "/pages/"+slug, http.StatusMovedPermanently)
 			return
 		}
@@ -213,7 +214,7 @@ func (h *Handler) serveFallback(w http.ResponseWriter, r *http.Request) {
 	// Legacy /post?slug=... redirect
 	if path == "/post" || strings.HasSuffix(path, "/post") {
 		q := r.URL.Query()
-		if slug := q.Get("slug"); slug != "" {
+		if slug := q.Get("slug"); slug != "" && validSlug(slug) {
 			catSlug := q.Get("category")
 			if catSlug == "" || h.b.GetCategoryBySlug(catSlug) == nil {
 				_, catSlug = h.b.ResolveSlugViaIndex(slug)
@@ -466,7 +467,7 @@ func (h *Handler) renderPageStatus(w http.ResponseWriter, r *http.Request, start
 	if h.cfg.ShowRenderTime {
 		ms := math.Round(float64(time.Since(start).Microseconds()) / 1000.0)
 		data.RenderTime = fmt.Sprintf("%.2f", ms)
-		log.Printf("render %s %s %.2fms", r.Method, r.URL.RequestURI(), ms)
+		log.Printf("render %q %q %.2fms", r.Method, r.URL.RequestURI(), ms) // #nosec G706 -- %q escapes control characters and newlines
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
