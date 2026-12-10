@@ -1,6 +1,7 @@
 name: Deploy — Push to ECR & Update Lambda
 
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["Release — Build & Push to GHCR"]
     types: [completed]
@@ -11,8 +12,8 @@ jobs:
   deploy-aws:
     name: Push to ECR and update Lambda
     runs-on: ubuntu-latest
-    # Only run when the GHCR workflow succeeded
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    # Only run on manual dispatch or when the GHCR workflow succeeded
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: read
       packages: read
@@ -42,14 +43,34 @@ jobs:
         uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2
 
       - name: Pull from GHCR, retag and push to ECR
+        id: push-ecr
         run: |
+          ECR_REPO="${{ steps.login-ecr.outputs.registry }}/ramayac/mdblog"
           docker pull ghcr.io/${{ github.repository }}:latest
-          docker tag ghcr.io/${{ github.repository }}:latest \
-            ${{ steps.login-ecr.outputs.registry }}/ramayac/mdblog:latest
-          docker push ${{ steps.login-ecr.outputs.registry }}/ramayac/mdblog:latest
+          docker tag ghcr.io/${{ github.repository }}:latest "${ECR_REPO}:latest"
+          PUSH_OUT=$(docker push "${ECR_REPO}:latest")
+          echo "$PUSH_OUT"
+          DIGEST=$(echo "$PUSH_OUT" | grep -oE 'sha256:[0-9a-f]{64}' | tail -n 1)
+          if [ -z "$DIGEST" ]; then
+            echo "Failed to extract ECR image digest" >&2
+            exit 1
+          fi
+          echo "image_uri=${ECR_REPO}@${DIGEST}" >> "$GITHUB_OUTPUT"
 
-      - name: Update Lambda Function
+      - name: Update Lambda Function and Wait
         run: |
           aws lambda update-function-code \
             --function-name mdblog-function \
-            --image-uri ${{ steps.login-ecr.outputs.registry }}/ramayac/mdblog:latest
+            --image-uri "${{ steps.push-ecr.outputs.image_uri }}"
+          aws lambda wait function-updated-v2 \
+            --function-name mdblog-function
+          aws lambda get-function \
+            --function-name mdblog-function \
+            --query '{LastUpdateStatus:Configuration.LastUpdateStatus,Reason:Configuration.LastUpdateStatusReason,LastModified:Configuration.LastModified,CodeSha256:Configuration.CodeSha256,ResolvedImageUri:Code.ResolvedImageUri}'
+          STATUS=$(aws lambda get-function-configuration \
+            --function-name mdblog-function \
+            --query 'LastUpdateStatus' --output text)
+          if [ "$STATUS" != "Successful" ]; then
+            echo "Lambda update did not succeed: status=$STATUS" >&2
+            exit 1
+          fi
