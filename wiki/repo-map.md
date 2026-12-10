@@ -1,8 +1,8 @@
-# MDBlog Repo Map
+# Ramayac's Markdown Blog Engine (`mdblog`) — Repo Map
 
 ## Purpose
 
-MDBlog is a flat-file blog engine written in Go 1.26. It serves Markdown posts and standalone pages, generates a metadata index for listing and search, and can run locally or as an AWS Lambda container image.
+Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine written in Go 1.26, powering [ramayac.com](https://ramayac.com). It is a personal project where engine code, themes, config, pages, and posts live in one repository. It serves Markdown posts and standalone pages, generates build-time artifacts (`content.index.json`, `feed.xml`, `sitemap.xml`, `robots.txt`, `stats.json`), and runs locally or as a non-root `FROM scratch` AWS Lambda container image.
 
 ## High-Signal Areas
 

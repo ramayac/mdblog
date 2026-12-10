@@ -339,25 +339,45 @@ func (b *Blog) menuOrderForSlug(slug string) int {
 	return 9999
 }
 
+// countDirectMarkdownFiles counts .md files directly inside dir (non-recursive).
+func countDirectMarkdownFiles(dir string) int {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return 0
+	}
+	count := 0
+	for _, e := range entries {
+		if !e.IsDir() && strings.EqualFold(filepath.Ext(e.Name()), ".md") {
+			count++
+		}
+	}
+	return count
+}
+
 // GetCategories returns all categories that have at least one post,
 // ordered by MenuOrder (ascending), then slug for ties.
+// Parent categories include post counts from their configured sub-categories,
+// ignoring unconfigured subfolders on disk.
 func (b *Blog) GetCategories() map[string]*CategoryInfo {
 	b.categoriesOnce.Do(func() {
+		directCounts := make(map[string]int, len(b.cfg.Categories))
+		for slug := range b.cfg.Categories {
+			dir := filepath.Join(b.cfg.PostsDir, b.cfg.CategoryFolder(slug))
+			directCounts[slug] = countDirectMarkdownFiles(dir)
+		}
+
 		cats := make(map[string]*CategoryInfo)
 		for slug, cat := range b.cfg.Categories {
-			dir := filepath.Join(b.cfg.PostsDir, cat.Folder)
-			count := 0
-			err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
-				if err != nil {
-					return err
+			folder := b.cfg.CategoryFolder(slug)
+			prefix := folder + "/"
+			count := directCounts[slug]
+			for otherSlug := range b.cfg.Categories {
+				if otherSlug == slug {
+					continue
 				}
-				if !d.IsDir() && strings.EqualFold(filepath.Ext(d.Name()), ".md") {
-					count++
+				if strings.HasPrefix(b.cfg.CategoryFolder(otherSlug), prefix) {
+					count += directCounts[otherSlug]
 				}
-				return nil
-			})
-			if err != nil {
-				continue
 			}
 			if count > 0 {
 				cats[slug] = &CategoryInfo{

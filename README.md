@@ -1,9 +1,8 @@
-# Markdown Blog
+# Ramayac's Markdown Blog Engine
 
-A Markdown-based blog engine written in **Go**, deployed as a Docker container on AWS Lambda. The idea behind it is this workflow: Write → Commit → Publish.
+Personal Markdown blog engine (`mdblog`) written in **Go** and deployed as a minimal Docker container on AWS Lambda, powering [ramayac.com](https://ramayac.com).
 
-This used to be a generic project, but I ended up keeping my posts and configuration here.
-Eventually, I will work on a general release :)
+This is a **personal project**, not a general-purpose blog framework. The engine, themes, configuration, standalone pages, and blog posts all live together in this repository around one workflow: **Write → Commit → Publish**.
 
 Author: [@ramayac](https://x.com/ramayac).
 
@@ -26,16 +25,16 @@ Author: [@ramayac](https://x.com/ramayac).
 - Minimal `FROM scratch` Docker image, read-only filesystem, all capabilities dropped
 - AWS Lambda ready via [algnhsa](https://github.com/akrylysov/algnhsa)
 
-## Quick Start
+## Workflow
 
-MDBlog is deployed as a Docker container image on AWS Lambda behind API Gateway.
+The site runs as a container image on AWS Lambda behind API Gateway and Cloudflare.
 
-1. Clone the repo and configure `config.toml` (blog name, author, categories)
-2. Add `.md` file to `content/<category>/` directories
-3. Build and push the Docker image: `make docker-build && make docker-push`
-4. Deploy the image to AWS Lambda as a container image function behind API Gateway
+1. Add or edit a Markdown post under `content/<category>/`.
+2. Preview locally with `make serve` (and run `make test` / `make lint`).
+3. Commit and push to `master` (or publish a GitHub release).
+4. GitHub Actions builds the `FROM scratch` Docker image, scans it with Trivy, pushes it to GHCR, mirrors it to Amazon ECR, and updates the Lambda function.
 
-For local development, see [Running Locally](#running-locally) below.
+For local commands, see [Running Locally](#running-locally) below.
 
 ## Running Locally
 
@@ -58,8 +57,8 @@ make request URL="/" # Simulate a GET request to "/" and print to stdout
 make clean-urls      # Replace absolute srbyte.com URLs with relative root paths
 ```
 
-> **Tip:** Run `make build-index`, `make build-feed`, and `make build-sitemap` whenever you add or edit posts
-> locally so that paginated listings, the RSS feed, and the sitemap reflect your changes immediately.
+> **Tip:** Run `make build-index`, `make build-feed`, `make build-sitemap`, and `make build-stats` (or `go run ./cmd/mdblog build`) whenever you add or edit posts
+> locally so listings, RSS, sitemap, and `/api/stats` reflect your changes immediately.
 
 ## Repository Wiki
 
@@ -87,13 +86,13 @@ make docker-build-debug   # Build the debug-variant image
 
 ### Continuous Deployment (CI/CD)
 
-MDBlog includes GitHub Actions for automated deployment. Pushing any `.md` file in `content/` to `master` triggers a Docker build. Once pushed to GHCR, a secondary workflow propagates the image to Amazon ECR and updates the Lambda function.
+GitHub Actions automates validation and deployment:
+- **CI** (`ci.yml`): runs `go mod verify`, `go vet`, link/style/layout linters, `go test -race ./...`, `govulncheck`, `gosec`, and Trivy filesystem/secret scanning.
+- **Release & Deploy** (`ghcr-release.yml` → `aws-deploy.yml`): pushing a `.md` file under `content/` to `master` or publishing a GitHub release builds the Docker image, scans it with Trivy (`HIGH,CRITICAL`), pushes to GHCR, mirrors to Amazon ECR, and updates the Lambda function.
 
 ### Caching on Lambda
 
-There is no file-based cache. The container filesystem is read-only; the pre-built JSON index is baked into the image, and both the parsed index and static page chrome (nav menu, footer, CSS version, index blurb) are cached in memory across warm Lambda invocations.
-
-**Recommended caching strategy:** (big todo!) place **CloudFront** in front of the Lambda function. Since posts change only on redeploy, a CloudFront TTL of hours or days is safe. Invalidate the distribution after each `make docker-push`.
+There is no file-based cache. The container filesystem is read-only; the pre-built JSON index and artifacts are baked into the image, and both the parsed index and static page chrome (nav menu, footer, CSS version, index blurb) are cached in memory across warm Lambda invocations. HTTP `Cache-Control` headers are controlled via `[cache]` in `config.toml`.
 
 ## Creating a New Post
 
@@ -111,14 +110,14 @@ Create a `.md` file in a category subfolder under `content/` with front matter:
 ```yaml
 ---
 title: My Post
-date: 2024-01-15
-author: Your Name
+date: 2026-01-15
+author: Rodrigo Amaya
 tags: tag1, tag2
 description: Optional meta description
 js: optional-script.js   # loaded from assets/js/
 ---
 
-Your markdown content here.
+Markdown content here.
 ```
 
 ## Navigation Menu
@@ -195,7 +194,7 @@ Configure the feed in `config.toml`:
 ```toml
 [feed]
 enabled     = true
-base_url    = "https://your-domain.com"   # required — used for absolute URLs in the XML
+base_url    = "https://ramayac.com"   # required — used for absolute URLs in the XML
 max_items   = 50
 output_file = "feed.xml"
 ```
@@ -250,9 +249,7 @@ make build-index    # must run first
 make build-sitemap  # writes sitemap.xml and robots.txt
 ```
 
-`make docker-build` runs all three steps (`build-index`, `build-feed`, `build-sitemap`) automatically.
-
-**After deploying**, submit `https://your-domain.com/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) to accelerate indexing.
+`make docker-build` runs `mdblog build` (`build-index`, `build-feed`, `build-sitemap`, `build-stats`) automatically inside the Docker build stage.
 
 ## Categories
 
@@ -308,24 +305,29 @@ Edit `config.toml` to customize all settings. Key fields:
 | `[[menu_links]]` | Static nav links |
 | `[categories.<slug>]` | Category definitions |
 | `[csp]` | Content Security Policy (`enabled`, `header`) |
+| `[cache]` | HTTP `Cache-Control` max-age settings |
+| `[feed]` | RSS 2.0 feed settings (`enabled`, `base_url`, `max_items`, `output_file`) |
+| `[sitemap]` | Sitemap and `robots.txt` generation settings |
+| `[stats]` | Public JSON stats endpoint (`enabled`, `output_file`) |
 | `[labels]` | All user-visible UI strings |
 
 ## Architecture
 
 ```
 cmd/
-  mdblog/           # CLI: serve | build | build-index | build-feed | build-sitemap | render | request | lint-links | content-count | version
+  mdblog/           # CLI: serve | build | build-index | build-feed | build-sitemap | build-stats | render | request | lint-links | content-count | version
   lambda/           # AWS Lambda entry point (disk-based templates/assets)
   lambda-embed/     # AWS Lambda entry point (templates+assets in binary)
 internal/
-  blog/             # Core domain: posts, pages, pagination, menu, search, cached index
+  blog/             # Core domain: posts, pages, pagination, menu, search, stats, cached index
   buildfeed/        # Build-time RSS 2.0 feed generator
   buildindex/       # Build-time metadata index generator
   buildsitemap/     # Build-time sitemap.xml and robots.txt generator
+  buildstats/       # Build-time public stats.json generator
   config/           # TOML config loader + canonical URL helpers
   markdown/         # Front matter parser + Goldmark renderer
   render/           # CLI render and request subcommands
-  server/           # net/http ServeMux handler: routing, FileServerFS, templates, gzip, CSP, SEO
+  server/           # net/http ServeMux handler: routing, FileServerFS, templates, gzip, CSP, SEO, /api/stats
 templates/          # Go html/template files (*.html)
 assets/css/         # CSS themes (base, simple, anthropic, default)
 assets/js/          # site.js (theme toggle + dropdown dismiss) and optional per-post JS
@@ -333,7 +335,7 @@ content/            # All blog post content (organized in category subfolders)
 pages/              # Standalone pages (about.md, etc.) — no category, no date
 embed.go            # go:embed declarations
 config.toml         # Runtime configuration
-Dockerfile          # Production Lambda image (embedded templates+assets, FROM scratch)
+Dockerfile          # Production Lambda image (embedded templates+assets, FROM scratch, non-root USER 65532:65532)
 Dockerfile.debug    # Debug variant (binary + content + pages + templates + assets + config)
 ```
 
