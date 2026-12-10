@@ -1,6 +1,6 @@
 # Wiki
 
-This directory is the repository-local knowledge base for MDBlog.
+This directory is the repository-local knowledge base for Ramayac's Markdown Blog Engine (`mdblog`).
 
 The wiki is the working memory for repo analysis, architectural summaries, operating procedures, and durable answers that should survive beyond a single chat session. It is meant to be updated incrementally instead of regenerated from zero.
 

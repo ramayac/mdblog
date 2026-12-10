@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ramayac's Markdown Blog Engine (`mdblog`) is a lightweight, flat-file personal blog engine written in **Go 1.26**, powering [ramayac.com](https://ramayac.com). Posts are Markdown files with YAML-style front matter. There is no database, no build step, and no JavaScript framework. Keep it that way.
+Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine written in **Go 1.26**, powering [ramayac.com](https://ramayac.com). This is a personal project (not a general-purpose framework): engine code, themes, config, pages, and posts live together in one repository. Posts are Markdown files with YAML-style front matter. There is no database, no build step, and no JavaScript framework. Keep it that way.
 
 ## Architecture
 
