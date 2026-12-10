@@ -1,8 +1,8 @@
-# MDBlog — Agent Instructions (Wiki)
+# Ramayac's Markdown Blog Engine (`mdblog`) — Agent Instructions (Wiki)
 
 ## Project Overview
 
-MDBlog is a lightweight, flat-file blog engine written in **Go 1.26**. Posts are Markdown files with YAML-style front matter. There is no database, no build step, and no JavaScript framework. Keep it that way.
+Ramayac's Markdown Blog Engine (`mdblog`) is a lightweight, flat-file personal blog engine written in **Go 1.26**, powering [ramayac.com](https://ramayac.com). Posts are Markdown files with YAML-style front matter. There is no database, no build step, and no JavaScript framework. Keep it that way.
 
 ## Architecture
 

@@ -1,4 +1,4 @@
-# MDBlog Agent Shim
+# Ramayac's Markdown Blog Engine (`mdblog`) — Agent Shim
 
 This repository uses a persistent wiki for architecture documentation, agent instructions, and operational logs.
 
