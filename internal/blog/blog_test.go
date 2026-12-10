@@ -315,6 +315,36 @@ func TestGetSubCategories(t *testing.T) {
 	}
 }
 
+func TestGetCategories_IgnoresUnconfiguredSubfolders(t *testing.T) {
+	dir := t.TempDir()
+	writePost(t, filepath.Join(dir, "projects/tools"), "tool1.md", "---\ntitle: Tool 1\n---\nBody.")
+	writePost(t, filepath.Join(dir, "projects/android"), "orphan.md", "---\ntitle: Orphan\n---\nBody.")
+
+	cfg := &config.Config{
+		BlogName:      "Test",
+		PostsDir:      dir,
+		PostIndexFile: filepath.Join(dir, "content.index.json"),
+		PostsPerPage:  10,
+		Categories: map[string]config.Category{
+			"projects": {BlogName: "Projects", Folder: "projects", Index: true},
+			"tools":    {BlogName: "Tools", Folder: "projects/tools", Index: false},
+		},
+	}
+	b := New(cfg)
+
+	cats := b.GetCategories()
+	proj, ok := cats["projects"]
+	if !ok {
+		t.Fatal("expected 'projects' category to be present")
+	}
+	if proj.Count != 1 {
+		t.Errorf("projects Count = %d, want 1 (unconfigured subfolder projects/android must not be counted)", proj.Count)
+	}
+	if tools, ok := cats["tools"]; !ok || tools.Count != 1 {
+		t.Errorf("tools = %+v, want Count 1", tools)
+	}
+}
+
 func TestGetCategoryBySlug_NotFound(t *testing.T) {
 	cfg := makeTestConfig(t.TempDir())
 	b := New(cfg)
