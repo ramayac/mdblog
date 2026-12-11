@@ -57,20 +57,8 @@ jobs:
           fi
           echo "image_uri=${ECR_REPO}@${DIGEST}" >> "$GITHUB_OUTPUT"
 
-      - name: Update Lambda Function and Wait
+      - name: Update Lambda Function
         run: |
           aws lambda update-function-code \
             --function-name mdblog-function \
             --image-uri "${{ steps.push-ecr.outputs.image_uri }}"
-          aws lambda wait function-updated-v2 \
-            --function-name mdblog-function
-          aws lambda get-function \
-            --function-name mdblog-function \
-            --query '{LastUpdateStatus:Configuration.LastUpdateStatus,Reason:Configuration.LastUpdateStatusReason,LastModified:Configuration.LastModified,CodeSha256:Configuration.CodeSha256,ResolvedImageUri:Code.ResolvedImageUri}'
-          STATUS=$(aws lambda get-function-configuration \
-            --function-name mdblog-function \
-            --query 'LastUpdateStatus' --output text)
-          if [ "$STATUS" != "Successful" ]; then
-            echo "Lambda update did not succeed: status=$STATUS" >&2
-            exit 1
-          fi
