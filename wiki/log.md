@@ -1,5 +1,11 @@
 # Wiki Log
 
+## [2026-12-11] ingest | immutable ECR digest deploy and Lambda waiter IAM requirement
+
+- Updated `.github/workflows/aws-deploy.yml` (PR #36) to deploy by immutable ECR digest (`ramayac/mdblog@sha256:...`) instead of mutable `:latest`, add `workflow_dispatch`, and run `aws lambda wait function-updated-v2` + `LastUpdateStatus` verification.
+- Verified `0.7.4` (`6ced0bf`) rolled out live to `ramayac.com` with the digest-pinned update (`Projects` card count fixed from `2` to `1` after PR #35).
+- Documented in `wiki/repo-map.md` that the deploy IAM user (`github-actions-publisher`) requires `lambda:GetFunction` and `lambda:GetFunctionConfiguration` on `mdblog-function` in addition to `lambda:UpdateFunctionCode` for the waiter/verification steps to pass.
+
 ## [2026-11-22] lint | validated README.md and recorded audit/theme lessons learned
 
 - Fixed 6 minor drift items in `README.md`: removed nonexistent `[feed].title`/`description` and top-level `header_content`, updated `[categories]` example (`index` = homepage cards, nav via `[[menu.*]]`), noted standalone pages in `/sitemap.xml`, updated `assets/js/` description (`site.js`), and noted warm Lambda in-memory caching.
