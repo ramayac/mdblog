@@ -2,87 +2,26 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
+  schedule:
+    - cron: '0 6 * * 1'
 
 permissions: {}
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  ci:
     permissions:
       contents: read
-
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-
-    - name: Set up Go
-      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-      with:
-        go-version: '1.27.x'
-        check-latest: true
-        cache: true
-
-    - name: Verify Go modules
-      run: go mod verify
-
-    - name: Build all packages
-      run: go build ./...
-
-    - name: Vet
-      run: go vet ./...
-
-    - name: Lint config
-      run: go run ./cmd/mdblog version > /dev/null
-
-    - name: Build post index
-      run: go run ./cmd/mdblog build-index
-
-    - name: Lint links
-      run: go run ./cmd/mdblog lint-links
-
-    - name: Run tests with race detector
-      run: go test -race ./...
-
-  security:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-
-    - name: Set up Go
-      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-      with:
-        go-version: '1.27.x'
-        check-latest: true
-        cache: true
-
-    - name: Run govulncheck
-      run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-
-    - name: Run gosec
-      # Run gosec with the runner's Go 1.27.x toolchain (the Docker action bundles an older patch with GOTOOLCHAIN=local).
-      # Exclude intentional flat-file reads (G304/G703, guarded by path-traversal checks),
-      # safe-mode template.HTML casts (G203), non-crypto CLI preview RNG (G404), and
-      # validated relative redirects (G710).
-      run: go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -exclude=G203,G304,G404,G703,G710 ./...
-
-    - name: Run Trivy filesystem and secret scan
-      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-      with:
-        scan-type: fs
-        scan-ref: .
-        scanners: vuln,misconfig,secret
-        severity: HIGH,CRITICAL
-        ignore-unfixed: true
-        exit-code: 1
+    uses: ramayac/go-ci/.github/workflows/go-ci.yml@04c68ab5765bd562218c91cfd93b3d3099cfdf0b
+    with:
+      go-version: '1.27.x'
+      extra-cmd: |
+        go run ./cmd/mdblog version > /dev/null
+        go run ./cmd/mdblog build-index
+        go run ./cmd/mdblog lint-links
+      gosec-args: '-exclude=G203,G304,G404,G703,G710 ./...'
 
   layout-lint:
     runs-on: ubuntu-latest
@@ -90,26 +29,26 @@ jobs:
       contents: read
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-    - name: Set up Go
-      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-      with:
-        go-version: '1.27.x'
-        check-latest: true
-        cache: true
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache: true
 
-    - name: Set up Node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      with:
-        node-version: 22
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
 
-    - name: Install Playwright Chromium
-      run: |
-        npm install --no-save playwright
-        npx playwright install --with-deps chromium
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
 
-    - name: Run deterministic layout checks
-      run: make lint-layout
+      - name: Run deterministic layout checks
+        run: make lint-layout
