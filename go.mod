@@ -1,6 +1,6 @@
 module github.com/ramayac/mdblog
 
-go 1.26
+go 1.27.5
 
 require (
 	github.com/akrylysov/algnhsa v1.1.0
