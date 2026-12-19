@@ -2,7 +2,7 @@
 title: ¿Que mata los equipos de desarrollo de Software?
 date: 2009-02-20
 author: Rodrigo A.
-tags: patrones, software, desarrollo, equipos
+tags: patrones, software, programacion, equipos
 draft: false
 post_id: blog-3515952828243908885.post-7850185181651535657
 ---

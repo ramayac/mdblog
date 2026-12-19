@@ -2,7 +2,7 @@
 title: El Dios de la Guerra de Vuelta al PSP
 date: 2010-05-09
 author: Rodrigo A.
-tags: Sony, juegos, PSP
+tags: sony, juegos, psp
 draft: false
 post_id: blog-3515952828243908885.post-4922125217011585851
 ---

@@ -2,7 +2,7 @@
 title: Depurando CSS y Javascript con Internet Explorer
 date: 2008-10-13
 author: Robertux
-tags: navegador, complementos, herramienta, chrome, safari, addon, firefox, microsoft, diseño, desarrollo, Opera, internet
+tags: navegador, complementos, herramienta, chrome, safari, addon, firefox, microsoft, diseno, programacion, opera, internet
 draft: false
 post_id: blog-3515952828243908885.post-6191280296556684679
 ---

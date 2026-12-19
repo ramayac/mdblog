@@ -2,7 +2,7 @@
 title: Instalando Hardware Desconocido
 date: 2007-10-09
 author: Rodrigo A.
-tags: divertido, bad, tonto, foolish, windows, microsoft, fun
+tags: tonto, foolish, windows, microsoft
 draft: false
 post_id: blog-3515952828243908885.post-6736436532577147687
 ---

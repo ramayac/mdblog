@@ -2,7 +2,7 @@
 title: Feliz Navidad al mejor estilo "Geek"
 date: 2011-12-26
 author: None
-tags: navidad, geek, The North Point iBand, música, ipad, iphone
+tags: navidad, geek, the-north-point-iband, musica, ipad, iphone
 draft: false
 post_id: blog-3515952828243908885.post-7071449682000922400
 ---

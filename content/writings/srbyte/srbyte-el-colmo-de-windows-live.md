@@ -2,7 +2,7 @@
 title: El colmo de Windows Live...
 date: 2007-10-08
 author: Rodrigo A.
-tags: hotmail, bad, windows, microsoft, email
+tags: hotmail, windows, microsoft, email
 draft: false
 post_id: blog-3515952828243908885.post-1990564756905365085
 ---

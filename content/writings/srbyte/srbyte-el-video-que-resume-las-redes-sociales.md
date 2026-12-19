@@ -2,7 +2,7 @@
 title: El video que resume las redes sociales
 date: 2008-05-26
 author: Rodrigo A.
-tags: social, video, fun, network
+tags: redes-sociales, video, network
 draft: false
 post_id: blog-3515952828243908885.post-8839732286666599950
 ---

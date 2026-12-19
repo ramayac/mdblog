@@ -2,7 +2,7 @@
 title: Opera... una nueva experiencia.
 date: 2007-09-25
 author: Rodrigo A.
-tags: software, freeware, Opera
+tags: software, freeware, opera
 draft: false
 post_id: blog-3515952828243908885.post-8066792271417583778
 ---

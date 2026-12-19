@@ -2,7 +2,7 @@
 title: Visual Attention Service
 date: 2011-07-12
 author: None
-tags: Publicidad, marketing, VAS, Visual Atention Service, diseño
+tags: publicidad, marketing, vas, visual-atention-service, diseno
 draft: false
 post_id: blog-3515952828243908885.post-5444377322286981295
 ---

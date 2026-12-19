@@ -2,7 +2,7 @@
 title: TEDx San Salvador (Encuesta)
 date: 2011-07-05
 author: Rodrigo A.
-tags: ted, tedx, tedx san salvador
+tags: ted, tedx, tedx-san-salvador
 draft: false
 post_id: blog-3515952828243908885.post-5154694238754325501
 ---

@@ -2,7 +2,7 @@
 title: Las 11 tendencias tecnológicas que dominarán el 2011
 date: 2011-03-28
 author: Rodrigo A.
-tags: nokia, #nokiatalk, tendencias
+tags: nokia, nokiatalk, tendencias
 draft: false
 post_id: blog-3515952828243908885.post-6116930231356039053
 ---

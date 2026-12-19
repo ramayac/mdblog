@@ -2,7 +2,7 @@
 title: La mejor idea que he visto... PlayPumps
 date: 2008-03-03
 author: Rodrigo A.
-tags: el salvador, tecnologia, fantastico, idea, interesante
+tags: el-salvador, tecnologia, idea
 draft: false
 post_id: blog-3515952828243908885.post-8118566739252648579
 ---

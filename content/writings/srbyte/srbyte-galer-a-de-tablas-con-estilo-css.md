@@ -2,7 +2,7 @@
 title: Galería de Tablas con Estilo CSS
 date: 2011-09-21
 author: Robertux
-tags: firebug, development, css, web, diseño, design, programacion, html, gallery
+tags: firebug, development, css, web, diseno, design, programacion, html, gallery
 draft: false
 post_id: blog-3515952828243908885.post-5355419200473976719
 ---

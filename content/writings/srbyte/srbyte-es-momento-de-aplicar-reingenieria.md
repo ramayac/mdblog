@@ -2,7 +2,7 @@
 title: Es Momento de Aplicar Reingenieria
 date: 2009-09-15
 author: Rodrigo A.
-tags: gmail, codigo, agil, desarrollo, productividad, programacion, empresa, fox, calidad, computadoras
+tags: gmail, programacion, agil, productividad, empresa, fox, calidad, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-5203338670272389230
 ---

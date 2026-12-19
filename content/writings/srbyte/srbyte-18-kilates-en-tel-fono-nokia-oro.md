@@ -2,7 +2,7 @@
 title: 18 Kilates en Teléfono: Nokia Oro
 date: 2011-05-26
 author: None
-tags: nokia, Marketing de Productos, lanzamientos, nokia Oro
+tags: nokia, marketing, lanzamientos, nokia-oro
 draft: false
 post_id: blog-3515952828243908885.post-4970352006802772464
 ---

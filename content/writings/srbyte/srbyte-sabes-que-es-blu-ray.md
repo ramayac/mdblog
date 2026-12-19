@@ -2,7 +2,7 @@
 title: ¿Sabes que es Blu-ray?
 date: 2008-02-19
 author: Rodrigo A.
-tags: tecnologia, dvd, hd-dvd, Bluray
+tags: tecnologia, dvd, hd-dvd, bluray
 draft: false
 post_id: blog-3515952828243908885.post-7899316841578283300
 ---

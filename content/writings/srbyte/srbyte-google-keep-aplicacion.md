@@ -2,7 +2,7 @@
 title: Google Keep [APLICACION]
 date: 2013-03-22
 author: Rodrigo A.
-tags: android, keep, google play, evernote, google, google keep
+tags: android, keep, google-play, evernote, google, google-keep
 draft: false
 post_id: blog-3515952828243908885.post-3849140270489507020
 ---

@@ -2,7 +2,7 @@
 title: Una Dosis de Normalización
 date: 2012-03-06
 author: Rodrigo A.
-tags: colaborador, entidades, boyce-codd, normalización, base de datos, modelo
+tags: colaborador, entidades, boyce-codd, normalizacion, base-de-datos, modelo
 draft: false
 post_id: blog-3515952828243908885.post-2402810206304774467
 ---

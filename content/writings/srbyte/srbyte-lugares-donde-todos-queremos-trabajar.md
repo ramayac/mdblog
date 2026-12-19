@@ -2,7 +2,7 @@
 title: Lugares donde todos queremos trabajar!
 date: 2008-04-03
 author: Rodrigo A.
-tags: fantastico, administrar, arquitectura, util, diseño, educacion, google, interesante
+tags: administrar, arquitectura, diseno, educacion, google
 draft: false
 post_id: blog-3515952828243908885.post-4061665807181981257
 ---

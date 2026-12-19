@@ -2,7 +2,7 @@
 title: Google Chrome: Speedbots
 date: 2011-06-24
 author: None
-tags: Publicidad, Comerciales, Marketing de Productos
+tags: publicidad, comerciales, marketing
 draft: false
 post_id: blog-3515952828243908885.post-1314032960925858074
 ---

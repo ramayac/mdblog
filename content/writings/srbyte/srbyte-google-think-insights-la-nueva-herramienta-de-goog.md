@@ -2,7 +2,7 @@
 title: Google Think Insights: la nueva herramienta de Google para los Publicistas
 date: 2011-08-08
 author: None
-tags: ventas, marketing, Google Think Insights, google
+tags: ventas, marketing, google-think-insights, google
 draft: false
 post_id: blog-3515952828243908885.post-954519411195867951
 ---

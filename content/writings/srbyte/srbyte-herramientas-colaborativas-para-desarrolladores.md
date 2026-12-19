@@ -2,7 +2,7 @@
 title: Herramientas Colaborativas Para Desarrolladores
 date: 2009-11-25
 author: Robertux
-tags: diseño, colaborativo, desarrollo, google, microsoft, real time, internet
+tags: diseno, colaborativo, programacion, google, microsoft, real-time, internet
 draft: false
 post_id: blog-3515952828243908885.post-7766568471977048028
 ---

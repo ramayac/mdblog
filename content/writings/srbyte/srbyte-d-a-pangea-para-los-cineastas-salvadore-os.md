@@ -2,7 +2,7 @@
 title: Día Pangea (para los cineastas Salvadoreños)
 date: 2007-09-13
 author: Rodrigo A.
-tags: pangea day, cineastas, fantastico, Salvadoreños, day, pangea
+tags: pangea-day, cine, salvadorenos, pangea
 draft: false
 post_id: blog-3515952828243908885.post-5405177100520313943
 ---

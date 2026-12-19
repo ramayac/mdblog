@@ -2,7 +2,7 @@
 title: DrupalCamp Centroamerica 2010
 date: 2010-06-08
 author: Gaby
-tags: GPL, Drupal, evento, software, CMS, libre, free
+tags: gpl, drupal, evento, software, cms, libre, free
 draft: false
 post_id: blog-3515952828243908885.post-9217636376260254701
 ---

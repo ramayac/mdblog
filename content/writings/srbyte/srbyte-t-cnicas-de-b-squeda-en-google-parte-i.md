@@ -2,7 +2,7 @@
 title: Técnicas de Búsqueda en Google (parte I)
 date: 2008-02-21
 author: Rodrigo A.
-tags: youtube, buscar, guia, google, tips, trucos
+tags: youtube, guia, google, tips
 draft: false
 post_id: blog-3515952828243908885.post-4880664489865195388
 ---

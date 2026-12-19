@@ -2,7 +2,7 @@
 title: Stop-motion: Fácil y divertido
 date: 2008-11-13
 author: Rodrigo A.
-tags: cineastas, divertido, cine, curioso, idea, animacion, diseño, fotografía, tips, interesante
+tags: cine, idea, animacion, diseno, fotografia, tips
 draft: false
 post_id: blog-3515952828243908885.post-9212192941046749338
 ---

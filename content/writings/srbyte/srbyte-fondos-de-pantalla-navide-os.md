@@ -2,7 +2,7 @@
 title: Fondos de Pantalla Navideños
 date: 2008-12-22
 author: Robertux
-tags: navidad, twitter, escritorio, wallpaper, año nuevo, blog
+tags: navidad, twitter, escritorio, wallpaper, ano-nuevo, blog
 draft: false
 post_id: blog-3515952828243908885.post-6704300456622742813
 ---

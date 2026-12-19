@@ -2,7 +2,7 @@
 title: ONU HABITAT Hack Day de El Salvador [EVENTO]
 date: 2013-05-14
 author: Rodrigo A.
-tags: hack, habitat, hack day, onu, desarrollo, hackaton, ccse, tigomoney, bitcoin
+tags: hack, habitat, hack-day, onu, programacion, hackaton, ccse, tigomoney, bitcoin
 draft: false
 post_id: blog-3515952828243908885.post-3404068407928056100
 ---

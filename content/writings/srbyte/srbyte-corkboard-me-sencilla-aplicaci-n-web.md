@@ -2,7 +2,7 @@
 title: Corkboard.me (Sencilla Aplicación Web)
 date: 2011-04-26
 author: Rodrigo A.
-tags: web apps, corcho, corkboard
+tags: web-apps, corcho, corkboard
 draft: false
 post_id: blog-3515952828243908885.post-2021966379337286956
 ---

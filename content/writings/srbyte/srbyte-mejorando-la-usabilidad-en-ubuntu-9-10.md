@@ -2,7 +2,7 @@
 title: Mejorando la usabilidad en Ubuntu 9.10
 date: 2009-06-19
 author: Rodrigo A.
-tags: usabilidad, ubuntu, desarrollo, karmic koala
+tags: usabilidad, ubuntu, programacion, karmic-koala
 draft: false
 post_id: blog-3515952828243908885.post-8991668396684908650
 ---

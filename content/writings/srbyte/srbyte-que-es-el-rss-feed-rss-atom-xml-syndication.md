@@ -2,7 +2,7 @@
 title: ¿Que es el RSS Feed? (RSS/Atom/XML/Syndication)
 date: 2008-03-22
 author: Rodrigo A.
-tags: web 2.0, internet, informatico
+tags: web-2.0, internet, informatico
 draft: false
 post_id: blog-3515952828243908885.post-8060644711762694341
 ---

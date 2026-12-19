@@ -2,7 +2,7 @@
 title: Todo mundo debería aprender a programar... [DOCUMENTAL]
 date: 2013-02-27
 author: Rodrigo A.
-tags: code.org, codigo, aprender, code, programar, leer, escribir
+tags: code.org, programacion, aprender, code, leer, escribir
 draft: false
 post_id: blog-3515952828243908885.post-4538548624537958803
 ---

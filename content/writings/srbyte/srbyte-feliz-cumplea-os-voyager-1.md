@@ -2,7 +2,7 @@
 title: ¡Feliz cumpleaños Voyager 1!
 date: 2012-09-05
 author: Rodrigo A.
-tags: nasa, voyager, carl sagan
+tags: nasa, voyager, carl-sagan
 draft: false
 post_id: blog-3515952828243908885.post-2616126581652910156
 ---

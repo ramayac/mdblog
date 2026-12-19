@@ -2,7 +2,7 @@
 title: Instalaciones automáticas en Windows con Ninite.
 date: 2013-03-23
 author: Rodrigo A.
-tags: instalador, automatizado, ninite, instalacion automatizada, instalacion, windows
+tags: instalador, automatizado, ninite, instalacion-automatizada, instalacion, windows
 draft: false
 post_id: blog-3515952828243908885.post-8862282196885701185
 ---

@@ -2,7 +2,7 @@
 title: El primer Automóvil Libre!
 date: 2007-03-30
 author: Rodrigo A.
-tags: carro, fantastico, libre, free
+tags: carro, libre, free
 draft: false
 post_id: blog-3515952828243908885.post-6171618802835121475
 ---

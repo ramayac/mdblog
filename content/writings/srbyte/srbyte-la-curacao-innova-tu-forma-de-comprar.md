@@ -2,7 +2,7 @@
 title: La Curacao: Innova tu forma de comprar
 date: 2011-11-13
 author: Carlos Peña
-tags: twitter, redes sociales, web, internet, facebook
+tags: twitter, redes-sociales, web, internet, facebook
 draft: false
 post_id: blog-3515952828243908885.post-612129690933355574
 ---

@@ -2,7 +2,7 @@
 title: Musica Legalmente Gratuita
 date: 2008-07-25
 author: Rodrigo A.
-tags: util, Creative Commons, buscar, propietario, musica, libre, web 2.0, free, internet, last.fm, interesante
+tags: creative-commons, propietario, musica, libre, web-2.0, free, internet, last.fm
 draft: false
 post_id: blog-3515952828243908885.post-6008383681075501913
 ---

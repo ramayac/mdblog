@@ -2,7 +2,7 @@
 title: En una empresa: el codigo es el enemigo.
 date: 2009-01-05
 author: Rodrigo A.
-tags: codigo, desarrollo, programacion, programador, empresa, opinion
+tags: programacion, empresa, opinion
 draft: false
 post_id: blog-3515952828243908885.post-7890007720728715217
 ---

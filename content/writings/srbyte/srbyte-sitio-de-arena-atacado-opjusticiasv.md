@@ -2,7 +2,7 @@
 title: Sitio de ARENA atacado (#OPJusticiaSV)
 date: 2011-10-19
 author: Rodrigo A.
-tags: anonymous, arena, #opjusticiasv, web
+tags: anonymous, arena, opjusticiasv, web
 draft: false
 post_id: blog-3515952828243908885.post-2582970721933762588
 ---

@@ -2,7 +2,7 @@
 title: LXDE: ¡Acelera Tu Escritorio!
 date: 2010-03-16
 author: Carlos Peña
-tags: entorno de escritorio, lxde, linux
+tags: entorno-de-escritorio, lxde, linux
 draft: false
 post_id: blog-3515952828243908885.post-4305769475039519518
 ---

@@ -2,7 +2,7 @@
 title: Aprendiendo de "Bing"
 date: 2009-06-16
 author: Rodrigo A.
-tags: buscadores, google, microsoft, bing
+tags: buscador, google, microsoft, bing
 draft: false
 post_id: blog-3515952828243908885.post-4776834246760037601
 ---

@@ -2,7 +2,7 @@
 title: Busquedas de Google: Popularidad o Relevancia?
 date: 2008-06-09
 author: Robertux
-tags: tecnicas, firefox, google, blog, computadoras, twitter, buscar, correo, debian, email, internet, interesante
+tags: tecnicas, firefox, google, blog, computadoras, twitter, correo, debian, email, internet
 draft: false
 post_id: blog-3515952828243908885.post-5363505763925015445
 ---

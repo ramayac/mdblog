@@ -2,7 +2,7 @@
 title: Robot de Wall-E usando EZ-B Robot
 date: 2011-07-25
 author: Rodrigo A.
-tags: wall-e, robot, robotica, dj-sure, ez-b robot
+tags: wall-e, robot, robotica, dj-sure, ez-b-robot
 draft: false
 post_id: blog-3515952828243908885.post-4778897241331056386
 ---

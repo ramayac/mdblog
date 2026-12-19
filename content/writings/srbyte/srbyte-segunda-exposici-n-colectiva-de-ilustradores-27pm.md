@@ -2,7 +2,7 @@
 title: Segunda Exposición Colectiva de Ilustradores 27PM
 date: 2011-09-14
 author: Rodrigo A.
-tags: ilustradores, 27pm, diseño, arte
+tags: ilustradores, 27pm, diseno, arte
 draft: false
 post_id: blog-3515952828243908885.post-1952416962502034216
 ---

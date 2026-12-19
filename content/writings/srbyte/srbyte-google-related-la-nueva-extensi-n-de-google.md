@@ -2,7 +2,7 @@
 title: Google Related, la Nueva Extensión de Google
 date: 2011-08-23
 author: None
-tags: buscadores, extension, google, Google Related, chrome
+tags: buscador, extension, google, google-related, chrome
 draft: false
 post_id: blog-3515952828243908885.post-1809088836730540533
 ---

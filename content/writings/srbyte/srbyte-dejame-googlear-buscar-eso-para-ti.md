@@ -2,7 +2,7 @@
 title: Dejame Googlear (buscar) eso para ti....
 date: 2008-11-20
 author: Rodrigo A.
-tags: divertido, util, google, funny, fun
+tags: google, funny
 draft: false
 post_id: blog-3515952828243908885.post-7721058780445280693
 ---

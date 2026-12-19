@@ -2,7 +2,7 @@
 title: Google y su sistema operativo
 date: 2009-11-30
 author: Rodrigo A.
-tags: google os, google, chromium, chrome
+tags: google-os, google, chromium, chrome
 draft: false
 post_id: blog-3515952828243908885.post-3063941147229584264
 ---

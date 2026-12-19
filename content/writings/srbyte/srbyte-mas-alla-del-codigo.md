@@ -2,7 +2,7 @@
 title: Mas Alla del Codigo
 date: 2009-01-19
 author: Robertux
-tags: tecnologia, codigo, tecnicas, diseño, desarrollo, productividad, programacion, empresa
+tags: tecnologia, programacion, tecnicas, diseno, productividad, empresa
 draft: false
 post_id: blog-3515952828243908885.post-6666859612758395412
 ---

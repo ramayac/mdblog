@@ -2,7 +2,7 @@
 title: Review Nokia N97
 date: 2010-03-19
 author: Robertux
-tags: juegos, nokia, youtube, ovi, movil, nokia n97, Opera
+tags: juegos, nokia, youtube, ovi, movil, nokia-n97, opera
 draft: false
 post_id: blog-3515952828243908885.post-3164450502222063937
 ---

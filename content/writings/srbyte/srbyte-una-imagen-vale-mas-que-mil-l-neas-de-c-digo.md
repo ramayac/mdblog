@@ -2,7 +2,7 @@
 title: Una Imagen Vale Mas Que Mil Líneas de Código
 date: 2011-01-22
 author: Robertux
-tags: programacion, programador
+tags: programacion
 draft: false
 post_id: blog-3515952828243908885.post-4408711151775461262
 ---

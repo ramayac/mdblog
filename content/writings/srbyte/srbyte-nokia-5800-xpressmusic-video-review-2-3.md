@@ -2,7 +2,7 @@
 title: Nokia 5800 XpressMusic - Video review (2/3)
 date: 2009-06-23
 author: Rodrigo A.
-tags: nokia, navegador, twitter, herramienta, gadget, review, nokia 5800, musica, 5800, video, iphone, opinion
+tags: nokia, navegador, twitter, herramienta, gadget, review, nokia-5800, musica, 5800, video, iphone, opinion
 draft: false
 post_id: blog-3515952828243908885.post-8007806096253700381
 ---

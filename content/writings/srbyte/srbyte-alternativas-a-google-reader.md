@@ -2,7 +2,7 @@
 title: Alternativas a Google Reader
 date: 2013-03-19
 author: Rodrigo A.
-tags: rss, opml, reader, feeds, google reader, google liberation
+tags: rss, opml, reader, feeds, google-reader, google-liberation
 draft: false
 post_id: blog-3515952828243908885.post-5482689056256166501
 ---

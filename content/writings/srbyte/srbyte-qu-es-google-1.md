@@ -2,7 +2,7 @@
 title: ¿Qué es Google +1?
 date: 2011-04-05
 author: Rodrigo A.
-tags: google, social, +1
+tags: google, redes-sociales, +1
 draft: false
 post_id: blog-3515952828243908885.post-4835581735986283852
 ---

@@ -2,7 +2,7 @@
 title: Mas Alla del Codigo: Escalabilidad
 date: 2009-01-20
 author: Rodrigo A.
-tags: cloud, codigo, twitter, el salvador, desarrollo, programacion, elecciones, empresa, computadoras, politica
+tags: cloud, programacion, twitter, el-salvador, elecciones, empresa, computadoras, politica
 draft: false
 post_id: blog-3515952828243908885.post-4967399230400904716
 ---

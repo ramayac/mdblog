@@ -2,7 +2,7 @@
 title: Mente Sana en Cuerpo Sano
 date: 2008-03-18
 author: Rodrigo A.
-tags: semana santa, playa, geek, vacaciones
+tags: semana-santa, playa, geek, vacaciones
 draft: false
 post_id: blog-3515952828243908885.post-8121869469087906449
 ---

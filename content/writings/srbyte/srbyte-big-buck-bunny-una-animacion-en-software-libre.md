@@ -2,7 +2,7 @@
 title: Big Buck Bunny (Una animacion en Software Libre)
 date: 2008-06-03
 author: Rodrigo A.
-tags: divertido, software, animacion, libre, fun, interesante
+tags: software, animacion, libre
 draft: false
 post_id: blog-3515952828243908885.post-1729185054356572499
 ---

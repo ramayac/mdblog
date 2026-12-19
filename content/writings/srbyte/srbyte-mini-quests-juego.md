@@ -2,7 +2,7 @@
 title: Mini Quests [JUEGO]
 date: 2013-03-08
 author: Rodrigo A.
-tags: game, juego android, mini quests, mini, android, juegos para android, quest, juego
+tags: game, juego-android, mini-quests, mini, android, juegos-para-android, quest, juegos
 draft: false
 post_id: blog-3515952828243908885.post-3781109538523285395
 ---

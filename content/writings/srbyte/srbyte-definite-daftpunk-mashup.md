@@ -2,7 +2,7 @@
 title: Definite - DaftPunk mashup
 date: 2011-05-13
 author: Rodrigo A.
-tags: música, mashup, mp3, daftpunk, html5
+tags: musica, mashup, mp3, daftpunk, html5
 draft: false
 post_id: blog-3515952828243908885.post-8239204858416157572
 ---

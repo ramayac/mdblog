@@ -2,7 +2,7 @@
 title: Constructor de Expresiones Regulares
 date: 2011-04-07
 author: Rodrigo A.
-tags: adobe, regex, expresion regular, air, rfc
+tags: adobe, regex, expresion-regular, air, rfc
 draft: false
 post_id: blog-3515952828243908885.post-6175725184031211824
 ---

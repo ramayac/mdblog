@@ -2,7 +2,7 @@
 title: Programemos Mejor
 date: 2008-03-25
 author: Robertux
-tags: codigo, programacion, tecnicas
+tags: programacion, tecnicas
 draft: false
 post_id: blog-3515952828243908885.post-6113201256585132819
 ---

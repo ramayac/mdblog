@@ -2,7 +2,7 @@
 title: Freelancer = trabajador independiente = $$$
 date: 2008-05-25
 author: Rodrigo A.
-tags: dinero, programacion, programador, free, informatico, interesante
+tags: dinero, programacion, free, informatico
 draft: false
 post_id: blog-3515952828243908885.post-7464460030002636026
 ---

@@ -2,7 +2,7 @@
 title: Review Nokia X6
 date: 2010-11-01
 author: Rodrigo A.
-tags: nokia, nokia x6, symbian, x6
+tags: nokia, nokia-x6, symbian, x6
 draft: false
 post_id: blog-3515952828243908885.post-7599617890470187726
 ---

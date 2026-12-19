@@ -2,7 +2,7 @@
 title: Introducción a la Inteligencia Artificial (Curso Online Stanford)
 date: 2011-08-16
 author: Rodrigo A.
-tags: inteligencia artificial, stanford, ai, cs221, online, artificial intelligence
+tags: inteligencia-artificial, stanford, ai, cs221, online, artificial-intelligence
 draft: false
 post_id: blog-3515952828243908885.post-7710164839249198603
 ---

@@ -2,7 +2,7 @@
 title: ¿Qué es Ignite?
 date: 2011-06-01
 author: Rodrigo A.
-tags: Ignite, charlas, google io
+tags: ignite, charlas, google-io
 draft: false
 post_id: blog-3515952828243908885.post-8243578327976561932
 ---

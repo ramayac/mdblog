@@ -2,7 +2,7 @@
 title: GTUG para desarrolladores
 date: 2010-10-25
 author: Rodrigo A.
-tags: google, gtug el salvador, gtug
+tags: google, gtug-el-salvador, gtug
 draft: false
 post_id: blog-3515952828243908885.post-3976194646180985064
 ---

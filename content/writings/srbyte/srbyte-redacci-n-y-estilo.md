@@ -2,7 +2,7 @@
 title: Redacción y estilo
 date: 2009-02-14
 author: Rodrigo A.
-tags: texto, lenguaje, redacción, herramienta, agil, identidad
+tags: texto, lenguaje, redaccion, herramienta, agil, identidad
 draft: false
 post_id: blog-3515952828243908885.post-6949200077925487097
 ---

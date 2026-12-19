@@ -2,7 +2,7 @@
 title: BOOM! - Ilustración en El Salvador
 date: 2011-02-01
 author: Rodrigo A.
-tags: el salvador, ilustradores, 27pm, exposicion, boom
+tags: el-salvador, ilustradores, 27pm, exposicion, boom
 draft: false
 post_id: blog-3515952828243908885.post-915815896196677805
 ---

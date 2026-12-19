@@ -2,7 +2,7 @@
 title: Técnicas de redacción
 date: 2009-03-15
 author: Rodrigo A.
-tags: texto, lenguaje, redacción, herramienta, agil
+tags: texto, lenguaje, redaccion, herramienta, agil
 draft: false
 post_id: blog-3515952828243908885.post-8890145065636309691
 ---

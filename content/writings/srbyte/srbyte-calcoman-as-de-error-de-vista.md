@@ -2,7 +2,7 @@
 title: Calcomanías de Error de Vista
 date: 2007-03-27
 author: Rodrigo A.
-tags: fantastico, humor, propietario, microsoft, windows, vista
+tags: humor, propietario, microsoft, windows, vista
 draft: false
 post_id: blog-3515952828243908885.post-7127322435579545579
 ---

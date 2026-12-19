@@ -2,7 +2,7 @@
 title: Twestival San Salvador 2011
 date: 2011-03-18
 author: Rodrigo A.
-tags: el salvador, donar, twitter
+tags: el-salvador, donar, twitter
 draft: false
 post_id: blog-3515952828243908885.post-8817139989824309569
 ---

@@ -2,7 +2,7 @@
 title: LOLCode
 date: 2008-12-17
 author: Rodrigo A.
-tags: codigo, python, curioso, hoygan, lenguaje, divertido, humor, java, lolcat, .net, desarrollo, programacion, lolcode, funny, fun
+tags: programacion, python, hoygan, lenguaje, humor, java, lolcat, .net, lolcode, funny
 draft: false
 post_id: blog-3515952828243908885.post-8172634918964379585
 ---

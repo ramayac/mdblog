@@ -2,7 +2,7 @@
 title: Tu Sitio, Compatible en Todos los Browsers!
 date: 2009-06-10
 author: Robertux
-tags: css, framework, chrome, safari, firefox, explorer, google, Opera, javascript
+tags: css, framework, chrome, safari, firefox, explorer, google, opera, javascript
 draft: false
 post_id: blog-3515952828243908885.post-8708910136689830358
 ---

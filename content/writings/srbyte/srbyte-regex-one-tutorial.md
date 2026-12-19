@@ -2,7 +2,7 @@
 title: Regex One [TUTORIAL]
 date: 2013-02-24
 author: Rodrigo A.
-tags: regex, toolbox, tutorial, regex one, expresion regular, xkcd
+tags: regex, toolbox, guia, regex-one, expresion-regular, xkcd
 draft: false
 post_id: blog-3515952828243908885.post-9111187005402690081
 ---

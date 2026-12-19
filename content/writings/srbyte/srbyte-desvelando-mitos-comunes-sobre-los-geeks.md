@@ -2,7 +2,7 @@
 title: Desvelando Mitos Comunes Sobre los Geeks
 date: 2008-03-29
 author: Robertux
-tags: tecnologia, geek, curioso, gadget, internet, interesante
+tags: tecnologia, geek, gadget, internet
 draft: false
 post_id: blog-3515952828243908885.post-1967458158855096870
 ---
