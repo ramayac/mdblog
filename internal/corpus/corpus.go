@@ -91,6 +91,12 @@ func ScanDir(root string) ([]Document, error) {
 		return nil, err
 	}
 
+	rootFS, err := os.OpenRoot(absRoot)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rootFS.Close() }()
+
 	var docs []Document
 	err = filepath.WalkDir(absRoot, func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
@@ -100,18 +106,18 @@ func ScanDir(root string) ([]Document, error) {
 			return nil
 		}
 
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-
 		rel, err := filepath.Rel(absRoot, path)
 		if err != nil {
 			return err
 		}
-		rel = filepath.ToSlash(rel)
+		relSlash := filepath.ToSlash(rel)
 
-		doc := ParseDocument(path, rel, string(raw))
+		raw, err := rootFS.ReadFile(relSlash)
+		if err != nil {
+			return err
+		}
+
+		doc := ParseDocument(path, relSlash, string(raw))
 		docs = append(docs, doc)
 		return nil
 	})
