@@ -53,7 +53,7 @@ build-sitemap: ## Generate sitemap.xml and robots.txt (requires build-index firs
 
 build-stats: ## Generate stats.json (requires build-index first)
 	@echo "Building stats.json..."
-	go run ./cmd/mdblog build-stats
+	go run -ldflags "$(LDFLAGS)" ./cmd/mdblog build-stats
 
 lint: lint-config lint-links lint-styles ## Run all code, style, and post link validation linters
 	go vet ./...

@@ -65,18 +65,25 @@ func TestBuild_WritesExpectedJSON(t *testing.T) {
 	if err := json.Unmarshal(raw, &got); err != nil {
 		t.Fatalf("unmarshal stats.json: %v", err)
 	}
-	want := blog.Stats{Status: "ok", Posts: 2, Tags: 3, Drafts: 1}
+	want := blog.Stats{
+		Status:  "ok",
+		Posts:   2,
+		Tags:    3,
+		Drafts:  1,
+		Version: blog.BuildVersion,
+		Commit:  blog.BuildCommit,
+	}
 	if got != want {
 		t.Errorf("stats = %+v, want %+v", got, want)
 	}
 
-	// Ensure only the 4 expected public keys exist in the JSON object.
+	// Ensure only the 6 expected public keys exist in the JSON object.
 	var rawMap map[string]any
 	if err := json.Unmarshal(raw, &rawMap); err != nil {
 		t.Fatalf("unmarshal raw map: %v", err)
 	}
-	if len(rawMap) != 4 {
-		t.Errorf("expected 4 JSON keys, got %d: %v", len(rawMap), rawMap)
+	if len(rawMap) != 6 {
+		t.Errorf("expected 6 JSON keys, got %d: %v", len(rawMap), rawMap)
 	}
 }
 

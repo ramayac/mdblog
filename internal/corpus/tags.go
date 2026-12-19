@@ -195,7 +195,7 @@ func ApplyTagPlan(plan TagPlan, allowEmpty bool) (int, error) {
 		if next == string(raw) {
 			continue
 		}
-		if err := os.WriteFile(ch.Path, []byte(next), 0o644); err != nil {
+		if err := os.WriteFile(ch.Path, []byte(next), 0o600); err != nil {
 			return updated, fmt.Errorf("write %s: %w", ch.RelPath, err)
 		}
 		updated++
