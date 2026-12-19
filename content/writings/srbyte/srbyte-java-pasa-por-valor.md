@@ -2,7 +2,7 @@
 title: Java "pasa por valor"
 date: 2010-02-23
 author: Rodrigo A.
-tags: pasar por valor, java, pasar por referencia
+tags: pasar-por-valor, java, pasar-por-referencia
 draft: false
 post_id: blog-3515952828243908885.post-5560485587392938322
 ---

@@ -2,7 +2,7 @@
 title: Joeffice (Java Open Source Office Suite)
 date: 2013-06-05
 author: Rodrigo A.
-tags: open source, java, suite ofimatica, ofimatica, opensource, joeffice
+tags: open-source, java, suite-ofimatica, ofimatica, opensource, joeffice
 draft: false
 post_id: blog-3515952828243908885.post-7452801942743234435
 ---

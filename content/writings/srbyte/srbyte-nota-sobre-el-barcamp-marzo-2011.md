@@ -2,7 +2,7 @@
 title: Nota sobre el BarCamp (Marzo 2011)
 date: 2011-03-07
 author: Rodrigo A.
-tags: el salvador, barcamp, evento
+tags: el-salvador, barcamp, evento
 draft: false
 post_id: blog-3515952828243908885.post-8976026961266214767
 ---

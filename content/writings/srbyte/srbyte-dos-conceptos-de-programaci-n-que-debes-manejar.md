@@ -2,7 +2,7 @@
 title: Dos conceptos de programación que debes manejar.
 date: 2010-06-17
 author: Rodrigo A.
-tags: programacion, programador, conceptos
+tags: programacion, conceptos
 draft: false
 post_id: blog-3515952828243908885.post-8539672075263535794
 ---

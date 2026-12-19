@@ -2,7 +2,7 @@
 title: PlayStation 2: 10 Años De Éxito.
 date: 2010-03-04
 author: Rodrigo A.
-tags: Sony, juegos, PlayStation 2, PS2
+tags: sony, juegos, playstation-2, ps2
 draft: false
 post_id: blog-3515952828243908885.post-6384549405202965710
 ---

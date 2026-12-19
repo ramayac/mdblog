@@ -2,7 +2,7 @@
 title: Tertulia 1.0 (El Salvador)
 date: 2007-04-21
 author: Rodrigo A.
-tags: fantastico, humor, blog, tertulia
+tags: humor, blog, tertulia
 draft: false
 post_id: blog-3515952828243908885.post-5417517946186469399
 ---

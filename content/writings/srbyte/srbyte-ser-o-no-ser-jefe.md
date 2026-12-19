@@ -2,7 +2,7 @@
 title: Ser o no ser... jefe?
 date: 2011-08-01
 author: Robertux
-tags: programacion, programador
+tags: programacion
 draft: false
 post_id: blog-3515952828243908885.post-4427478790484058378
 ---

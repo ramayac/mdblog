@@ -2,7 +2,7 @@
 title: jQuery Mobile Al Fin!
 date: 2010-10-19
 author: Robertux
-tags: movil, web, desarrollo, programacion, ios, javascript, jquery
+tags: movil, web, programacion, ios, javascript, jquery
 draft: false
 post_id: blog-3515952828243908885.post-5748740416201666990
 ---

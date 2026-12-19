@@ -2,7 +2,7 @@
 title: QA&TEST 09 España
 date: 2009-08-11
 author: Rodrigo A.
-tags: pruebas, test, españa
+tags: pruebas, test, espana
 draft: false
 post_id: blog-3515952828243908885.post-6400698714951165891
 ---

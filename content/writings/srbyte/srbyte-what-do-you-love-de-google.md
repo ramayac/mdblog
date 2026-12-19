@@ -2,7 +2,7 @@
 title: "What do you Love?" de Google
 date: 2011-06-28
 author: Rodrigo A.
-tags: google, servicio, what do you love
+tags: google, servicio, what-do-you-love
 draft: false
 post_id: blog-3515952828243908885.post-2240785788477182007
 ---

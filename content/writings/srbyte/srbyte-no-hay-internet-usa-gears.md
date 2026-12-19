@@ -2,7 +2,7 @@
 title: No hay internet? usa Gears!
 date: 2008-08-06
 author: Robertux
-tags: complementos, herramienta, software, addon, firefox, google, tips, computadoras, network, offline, tecnologia, recomendado, base de datos, web 2.0, fun, internet, interesante
+tags: complementos, herramienta, software, addon, firefox, google, tips, computadoras, network, offline, tecnologia, base-de-datos, web-2.0, internet
 draft: false
 post_id: blog-3515952828243908885.post-8504320822733563080
 ---

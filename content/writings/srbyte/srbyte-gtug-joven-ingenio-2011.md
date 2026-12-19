@@ -2,7 +2,7 @@
 title: GTUG - Joven Ingenio 2011
 date: 2011-08-17
 author: Carlos Peña
-tags: gtug el salvador, joven ingenio, gtug
+tags: gtug-el-salvador, joven-ingenio, gtug
 draft: false
 post_id: blog-3515952828243908885.post-885330644123441240
 ---

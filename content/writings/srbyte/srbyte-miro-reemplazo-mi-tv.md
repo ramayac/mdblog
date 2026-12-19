@@ -2,7 +2,7 @@
 title: Miro reemplazo mi TV
 date: 2010-03-28
 author: Rodrigo A.
-tags: tv, rss, torrent, Miro
+tags: tv, rss, torrent, miro
 draft: false
 post_id: blog-3515952828243908885.post-6982778296082609918
 ---

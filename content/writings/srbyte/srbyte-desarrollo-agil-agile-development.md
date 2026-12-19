@@ -2,7 +2,7 @@
 title: Desarrollo Agil (Agile Development)
 date: 2008-10-20
 author: Rodrigo A.
-tags: agil, desarrollo, programacion, opinion
+tags: agil, programacion, opinion
 draft: false
 post_id: blog-3515952828243908885.post-5934857454014713447
 ---

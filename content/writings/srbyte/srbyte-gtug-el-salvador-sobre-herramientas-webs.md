@@ -2,7 +2,7 @@
 title: Gtug El Salvador sobre Herramientas Webs
 date: 2010-11-24
 author: Rodrigo A.
-tags: gtug el salvador, gtug
+tags: gtug-el-salvador, gtug
 draft: false
 post_id: blog-3515952828243908885.post-8938734201525802561
 ---

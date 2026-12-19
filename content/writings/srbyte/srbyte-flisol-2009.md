@@ -2,7 +2,7 @@
 title: FLISOL 2009
 date: 2009-04-12
 author: Rodrigo A.
-tags: el salvador, libre, flisol, software, linux
+tags: el-salvador, libre, flisol, software, linux
 draft: false
 post_id: blog-3515952828243908885.post-5442908029826623873
 ---

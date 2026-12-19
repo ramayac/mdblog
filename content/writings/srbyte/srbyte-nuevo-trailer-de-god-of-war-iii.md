@@ -2,7 +2,7 @@
 title: Nuevo Trailer De God Of War III
 date: 2010-02-13
 author: Rodrigo A.
-tags: juegos, Playstation 3
+tags: juegos, playstation-3
 draft: false
 post_id: blog-3515952828243908885.post-8867914236026276055
 ---

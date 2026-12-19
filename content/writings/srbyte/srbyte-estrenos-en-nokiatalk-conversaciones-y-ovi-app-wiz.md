@@ -2,7 +2,7 @@
 title: Estrenos en #NokiaTalk (Conversaciones y Ovi App Wizard)
 date: 2010-05-28
 author: Rodrigo A.
-tags: nokia, #nokiatalk, ovi, blog, conversations
+tags: nokia, nokiatalk, ovi, blog, conversations
 draft: false
 post_id: blog-3515952828243908885.post-5935476885702396291
 ---

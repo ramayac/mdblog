@@ -2,7 +2,7 @@
 title: Resumen #NokiaTalk (la mañana).
 date: 2010-05-29
 author: Rodrigo A.
-tags: nokia, #nokiatalk, juanes
+tags: nokia, nokiatalk, juanes
 draft: false
 post_id: blog-3515952828243908885.post-8532084824514417825
 ---

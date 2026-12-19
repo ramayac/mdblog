@@ -2,7 +2,7 @@
 title: The Hunt for Gollum (Cine Independiente)
 date: 2009-05-17
 author: Rodrigo A.
-tags: hunt, gollum, LoTR, film
+tags: hunt, gollum, lotr, film
 draft: false
 post_id: blog-3515952828243908885.post-6484476156984380727
 ---

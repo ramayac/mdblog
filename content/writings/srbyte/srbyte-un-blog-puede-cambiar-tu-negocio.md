@@ -2,7 +2,7 @@
 title: Un blog puede cambiar tu negocio.
 date: 2008-10-17
 author: Rodrigo A.
-tags: recomendado, blog, opinion
+tags: blog, opinion
 draft: false
 post_id: blog-3515952828243908885.post-4251852590223210621
 ---

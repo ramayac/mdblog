@@ -2,7 +2,7 @@
 title: Algo de Entrenamiento Mental
 date: 2008-02-07
 author: Rodrigo A.
-tags: entrenamiento, matematica, c++, curioso, puzzle, vacaciones, lisp, acertijo, einstein, interesante
+tags: entrenamiento, matematica, c++, puzzle, vacaciones, lisp, acertijo, einstein
 draft: false
 post_id: blog-3515952828243908885.post-8403671632442515166
 ---

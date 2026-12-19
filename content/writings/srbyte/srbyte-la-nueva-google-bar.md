@@ -2,7 +2,7 @@
 title: La nueva "Google Bar"
 date: 2011-12-01
 author: None
-tags: Google Bar, google
+tags: google-bar, google
 draft: false
 post_id: blog-3515952828243908885.post-3053060627499356842
 ---

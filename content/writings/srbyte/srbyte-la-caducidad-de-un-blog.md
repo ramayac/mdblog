@@ -2,7 +2,7 @@
 title: La caducidad de un blog...
 date: 2008-07-16
 author: Rodrigo A.
-tags: blog, interesante
+tags: blog
 draft: false
 post_id: blog-3515952828243908885.post-6812343774820780096
 ---

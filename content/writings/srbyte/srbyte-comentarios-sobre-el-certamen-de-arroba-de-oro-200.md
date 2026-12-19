@@ -2,7 +2,7 @@
 title: Comentarios sobre el certamen de Arroba de Oro 2008 [1/2]
 date: 2008-10-23
 author: Rodrigo A.
-tags: el salvador, arroba
+tags: el-salvador, arroba
 draft: false
 post_id: blog-3515952828243908885.post-5139784420296621984
 ---

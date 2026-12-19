@@ -2,7 +2,7 @@
 title: XGL para Windows... (Yod'm 3D)
 date: 2007-04-02
 author: Rodrigo A.
-tags: fantastico, free, windows
+tags: free, windows
 draft: false
 post_id: blog-3515952828243908885.post-4367936812775147870
 ---

@@ -2,7 +2,7 @@
 title: Un breve paseo por Adobe Audition
 date: 2008-11-24
 author: Wendy Aparicio
-tags: fusion, herramienta, informacion, curioso, recomendado, adobe, musica, tutorial, opinion
+tags: fusion, herramienta, informacion, adobe, musica, guia, opinion
 draft: false
 post_id: blog-3515952828243908885.post-3956211021153766016
 ---

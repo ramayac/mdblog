@@ -2,7 +2,7 @@
 title: Descubriendo Anime Studio Pro v5.5
 date: 2008-10-27
 author: Wendy Aparicio
-tags: divertido, informacion, software, animacion, adobe, manga, anime, flash
+tags: informacion, software, animacion, adobe, manga, anime, flash
 draft: false
 post_id: blog-3515952828243908885.post-8568108239776860512
 ---

@@ -2,7 +2,7 @@
 title: Un Vistazo al Sony PlayStation Vita
 date: 2011-09-19
 author: Carlos Peña
-tags: juegos, Sony, PSVita
+tags: juegos, sony, psvita
 draft: false
 post_id: blog-3515952828243908885.post-3718635173025695283
 ---

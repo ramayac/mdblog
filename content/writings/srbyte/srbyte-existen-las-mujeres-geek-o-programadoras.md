@@ -2,7 +2,7 @@
 title: ¿Existen las mujeres Geek, o programadoras?
 date: 2008-02-06
 author: Rodrigo A.
-tags: geek, programacion, fotos, mujeres, computadoras, futbol
+tags: geek, programacion, fotografia, mujeres, computadoras, futbol
 draft: false
 post_id: blog-3515952828243908885.post-6077347748211245454
 ---

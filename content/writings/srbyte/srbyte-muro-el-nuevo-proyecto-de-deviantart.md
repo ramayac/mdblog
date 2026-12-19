@@ -2,7 +2,7 @@
 title: Muro, El Nuevo Proyecto de DeviantART
 date: 2010-08-23
 author: Rodrigo A.
-tags: deviantart, html5, muro, diseño, ipad, arte
+tags: deviantart, html5, muro, diseno, ipad, arte
 draft: false
 post_id: blog-3515952828243908885.post-8756919299218142083
 ---

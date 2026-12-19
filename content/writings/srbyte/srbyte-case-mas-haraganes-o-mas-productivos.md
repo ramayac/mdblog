@@ -2,7 +2,7 @@
 title: CASE: Mas haraganes o mas productivos?
 date: 2008-07-05
 author: Robertux
-tags: c++, codigo, java, diseño, .net, personal, programacion, programador, lenguajes, computadoras
+tags: c++, programacion, java, diseno, .net, personal, lenguaje, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-3951194780353313481
 ---

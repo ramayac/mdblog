@@ -2,7 +2,7 @@
 title: ¿Esta versionada tu Base de Datos?
 date: 2008-05-14
 author: Rodrigo A.
-tags: subversion, programacion, svn
+tags: svn, programacion
 draft: false
 post_id: blog-3515952828243908885.post-8350298337140928899
 ---

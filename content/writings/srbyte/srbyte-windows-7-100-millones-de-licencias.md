@@ -2,7 +2,7 @@
 title: Windows 7: 100 Millones De Licencias
 date: 2010-04-28
 author: Carlos Peña
-tags: microsoft, windows 7
+tags: microsoft, windows-7
 draft: false
 post_id: blog-3515952828243908885.post-3749411244639156794
 ---

@@ -2,7 +2,7 @@
 title: Administra tus finanzas online
 date: 2008-12-04
 author: Rodrigo A.
-tags: administrar, herramienta, dinero, recomendado, economia, productividad, web 2.0, internet
+tags: administrar, herramienta, dinero, economia, productividad, web-2.0, internet
 draft: false
 post_id: blog-3515952828243908885.post-8748772547168395017
 ---

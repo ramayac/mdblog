@@ -2,7 +2,7 @@
 title: Cambios en los terminos de uso de Google (Shared Endorsments).
 date: 2013-10-14
 author: Rodrigo A.
-tags: service terms, terminos, service, shared endorsments, legal, google
+tags: service-terms, terminos, service, shared-endorsments, legal, google
 draft: false
 post_id: blog-3515952828243908885.post-199516079793647450
 ---

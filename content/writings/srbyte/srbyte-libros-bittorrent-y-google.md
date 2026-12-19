@@ -2,7 +2,7 @@
 title: Libros, Bittorrent y Google
 date: 2007-03-28
 author: Rodrigo A.
-tags: Creative Commons, google, libre, bittorrent, free
+tags: creative-commons, google, libre, bittorrent, free
 draft: false
 post_id: blog-3515952828243908885.post-8576138414138779392
 ---

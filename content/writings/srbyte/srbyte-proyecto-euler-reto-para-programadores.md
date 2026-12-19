@@ -2,7 +2,7 @@
 title: Proyecto Euler (Reto para programadores)
 date: 2010-06-24
 author: Rodrigo A.
-tags: reto, programador
+tags: reto, programacion
 draft: false
 post_id: blog-3515952828243908885.post-7109521695232727112
 ---

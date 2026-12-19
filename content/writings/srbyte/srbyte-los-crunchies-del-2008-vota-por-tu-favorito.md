@@ -2,7 +2,7 @@
 title: Los Crunchies del 2008 - Vota por tu Favorito!
 date: 2009-01-07
 author: Robertux
-tags: gadget, android, facebook, premios, google, blog, iphone, evento, twitter, techcrunch, web 2.0, internet
+tags: gadget, android, facebook, premios, google, blog, iphone, evento, twitter, techcrunch, web-2.0, internet
 draft: false
 post_id: blog-3515952828243908885.post-7320871329116710262
 ---

@@ -2,7 +2,7 @@
 title: Hexagon (BitTorrent Social)
 date: 2009-12-05
 author: Rodrigo A.
-tags: isohunt, social, tracker, hexagon, redes sociales, bittorrent
+tags: isohunt, redes-sociales, tracker, hexagon, bittorrent
 draft: false
 post_id: blog-3515952828243908885.post-7375509271132513888
 ---

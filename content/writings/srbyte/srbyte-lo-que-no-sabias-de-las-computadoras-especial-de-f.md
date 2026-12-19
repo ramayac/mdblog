@@ -2,7 +2,7 @@
 title: Lo que no sabias de las computadoras... (Especial de Fin de Año)
 date: 2008-01-01
 author: Rodrigo A.
-tags: año nuevo, computadoras
+tags: ano-nuevo, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-6806206835893854178
 ---

@@ -2,7 +2,7 @@
 title: Recordando...¿Qué es DRM? y una solución
 date: 2007-03-02
 author: Rodrigo A.
-tags: Creative Commons, libre, drm
+tags: creative-commons, libre, drm
 draft: false
 post_id: blog-3515952828243908885.post-3138883341113424737
 ---

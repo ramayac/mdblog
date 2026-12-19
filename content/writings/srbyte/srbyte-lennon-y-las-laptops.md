@@ -2,7 +2,7 @@
 title: Lennon y las laptops
 date: 2009-01-03
 author: Rodrigo A.
-tags: agil, social, video, laptop
+tags: agil, redes-sociales, video, laptop
 draft: false
 post_id: blog-3515952828243908885.post-8844090574189665855
 ---

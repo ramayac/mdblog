@@ -2,7 +2,7 @@
 title: FlashBlock (Complemento de FireFox recomendada)
 date: 2008-10-07
 author: Rodrigo A.
-tags: complementos, util, addon, firefox, recomendado, flash
+tags: complementos, addon, firefox, flash
 draft: false
 post_id: blog-3515952828243908885.post-6677972324405315073
 ---

@@ -2,7 +2,7 @@
 title: Compañías Donde un Geek Sueña Trabajar
 date: 2008-03-28
 author: Rodrigo A.
-tags: tecnologia, programacion, google, interesante
+tags: tecnologia, programacion, google
 draft: false
 post_id: blog-3515952828243908885.post-2562861556598501622
 ---

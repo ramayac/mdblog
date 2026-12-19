@@ -2,7 +2,7 @@
 title: La Maquina de Turing...
 date: 2007-12-31
 author: Rodrigo A.
-tags: teoria, alan turing
+tags: teoria, alan-turing
 draft: false
 post_id: blog-3515952828243908885.post-8978933511008269033
 ---

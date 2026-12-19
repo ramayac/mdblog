@@ -2,7 +2,7 @@
 title: Consejos practicos de desarrollo de software...
 date: 2008-07-26
 author: Rodrigo A.
-tags: codigo, util, programacion, programador
+tags: programacion
 draft: false
 post_id: blog-3515952828243908885.post-1286650227634257416
 ---

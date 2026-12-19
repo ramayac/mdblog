@@ -2,7 +2,7 @@
 title: Demonoid esta de vuelta!
 date: 2008-04-16
 author: Rodrigo A.
-tags: fantastico, bittorrent, happy
+tags: bittorrent
 draft: false
 post_id: blog-3515952828243908885.post-7144242287170066197
 ---

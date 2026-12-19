@@ -2,7 +2,7 @@
 title: 6 Herramientas Utiles Para Olvidadizos
 date: 2008-09-16
 author: Robertux
-tags: gmail, clave, herramienta, productividad, iphone, computadoras, evento, twitter, administrar, util, correo, recomendado, einstein, web 2.0, free, fun, internet, interesante
+tags: gmail, clave, herramienta, productividad, iphone, computadoras, evento, twitter, administrar, correo, einstein, web-2.0, free, internet
 draft: false
 post_id: blog-3515952828243908885.post-9056523539031941718
 ---

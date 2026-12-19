@@ -2,7 +2,7 @@
 title: Blog Action Day: Combatiendo la Pobreza con Tecnologia
 date: 2008-10-15
 author: Rodrigo A.
-tags: pobreza, software, energia, dinero, blogger, personal, blog, mac, opinion, computadoras, administrar, economia, programacion, free, day
+tags: pobreza, software, energia, dinero, blogger, personal, blog, mac, opinion, computadoras, administrar, economia, programacion, free
 draft: false
 post_id: blog-3515952828243908885.post-7236701584944107442
 ---

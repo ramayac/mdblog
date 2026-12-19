@@ -2,7 +2,7 @@
 title: El Cliente Ideal de Control de Versiones
 date: 2011-09-05
 author: Robertux
-tags: subversion, programacion
+tags: svn, programacion
 draft: false
 post_id: blog-3515952828243908885.post-7676674249316431975
 ---

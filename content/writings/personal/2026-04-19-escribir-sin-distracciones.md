@@ -2,7 +2,7 @@
 title: Escribir sin distracciones
 date: 2026-04-19
 author: Rodrigo Amaya
-tags: escritura, productividad, gadgets
+tags: escritura, productividad, gadget
 description: A veces escribir más no requiere un dispositivo nuevo, sino tomar una decisión práctica con lo que ya tienes.
 ---
 

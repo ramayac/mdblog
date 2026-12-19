@@ -2,7 +2,7 @@
 title: Steve Jobs, 1955 – 2011
 date: 2011-10-06
 author: Rodrigo A.
-tags: rip, apple, steve jobs
+tags: rip, apple, steve-jobs
 draft: false
 post_id: blog-3515952828243908885.post-184330380980948366
 ---

@@ -2,7 +2,7 @@
 title: El Proceso Creativo de Apple [VIDEO]
 date: 2013-06-12
 author: Rodrigo A.
-tags: apple, filosofía, video, diseño
+tags: apple, filosofia, video, diseno
 draft: false
 post_id: blog-3515952828243908885.post-6413122948197049676
 ---

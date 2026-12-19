@@ -2,7 +2,7 @@
 title: Software Freedom Day 2011
 date: 2011-09-13
 author: Robertux
-tags: software freedom day, programacion, software libre, linux
+tags: software-freedom-day, programacion, software-libre, linux
 draft: false
 post_id: blog-3515952828243908885.post-8652498325221447722
 ---

@@ -2,7 +2,7 @@
 title: The Transactel Challenge (El Salvador)
 date: 2011-02-26
 author: Rodrigo A.
-tags: el salvador, trabajo
+tags: el-salvador, trabajo
 draft: false
 post_id: blog-3515952828243908885.post-7183057153932903887
 ---

@@ -2,7 +2,7 @@
 title: Ayudemos a la Wikipedia!
 date: 2008-11-16
 author: Robertux
-tags: donar, buscar, dinero, economia, libre, wikipedia, free, internet, interesante
+tags: donar, dinero, economia, libre, wikipedia, free, internet
 draft: false
 post_id: blog-3515952828243908885.post-3239012981398112830
 ---

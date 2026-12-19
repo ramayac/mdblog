@@ -2,7 +2,7 @@
 title: Explotando Firebug
 date: 2010-01-19
 author: Robertux
-tags: firebug, debug, firefox, programacion, javascript, unit test
+tags: firebug, debug, firefox, programacion, javascript, unit-test
 draft: false
 post_id: blog-3515952828243908885.post-8123051320625798973
 ---

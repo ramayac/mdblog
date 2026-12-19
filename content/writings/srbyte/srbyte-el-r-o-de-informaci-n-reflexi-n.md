@@ -2,7 +2,7 @@
 title: El Río de Información (Reflexión)
 date: 2008-08-15
 author: Rodrigo A.
-tags: informacion, internet, interesante, opinion
+tags: informacion, internet, opinion
 draft: false
 post_id: blog-3515952828243908885.post-5854878211398427562
 ---

@@ -2,7 +2,7 @@
 title: Rendimiento Actual vs. Rendimiento Percibido
 date: 2008-03-05
 author: Rodrigo A.
-tags: bad, programacion, programador, microsoft, vista, interesante
+tags: programacion, microsoft, vista
 draft: false
 post_id: blog-3515952828243908885.post-2477388422239409630
 ---

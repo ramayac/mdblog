@@ -2,7 +2,7 @@
 title: 40 Cheat Sheets para Diseñadores
 date: 2008-12-03
 author: Rodrigo A.
-tags: tecnicas, diseño, referencia
+tags: tecnicas, diseno, referencia
 draft: false
 post_id: blog-3515952828243908885.post-9067186136787647962
 ---

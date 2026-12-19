@@ -2,7 +2,7 @@
 title: Hackaton en El Salvador, contra la Violencia Doméstica [EVENTO]
 date: 2013-01-18
 author: Rodrigo A.
-tags: el salvador, violencia domestica, hackaton
+tags: el-salvador, violencia-domestica, hackaton
 draft: false
 post_id: blog-3515952828243908885.post-601970174988729115
 ---

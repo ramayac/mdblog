@@ -2,7 +2,7 @@
 title: ¿Otro punto de vista o falta de ideas?
 date: 2008-12-21
 author: Wendy Aparicio
-tags: cineastas, divertido, cine, agil, curioso, presentacion, identidad, charla, arte
+tags: cine, agil, presentacion, identidad, charla, arte
 draft: false
 post_id: blog-3515952828243908885.post-7261630493529981303
 ---

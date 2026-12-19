@@ -2,7 +2,7 @@
 title: Pruebas de Uso (Usability Test)
 date: 2009-03-05
 author: Rodrigo A.
-tags: pruebas, desarrollo, practicas, usabilidad, util
+tags: pruebas, programacion, practicas, usabilidad
 draft: false
 post_id: blog-3515952828243908885.post-3466889532297221442
 ---

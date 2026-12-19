@@ -2,7 +2,7 @@
 title: Fecha Establecida. Conteo Iniciado: The Shutdown Day 2008
 date: 2008-04-17
 author: Rodrigo A.
-tags: divertido, geek, curioso, idea, programador, day, fun, interesante, computadoras
+tags: geek, idea, programacion, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-4844741908420403216
 ---

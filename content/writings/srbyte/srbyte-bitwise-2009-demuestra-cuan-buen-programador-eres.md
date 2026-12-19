@@ -2,7 +2,7 @@
 title: Bitwise 2009: Demuestra cuan buen programador eres!
 date: 2009-02-07
 author: Robertux
-tags: c++, codigo, lenguaje, matematica, gcc, premios, programacion
+tags: c++, programacion, lenguaje, matematica, gcc, premios
 draft: false
 post_id: blog-3515952828243908885.post-7492151323197734901
 ---

@@ -2,7 +2,7 @@
 title: Anna y el Futuro de Symbian
 date: 2011-10-03
 author: Robertux
-tags: nokia, nokia c3, smartphone, android, nokia n8, rim, meego, ios, anna, symbian
+tags: nokia, nokia-c3, smartphone, android, nokia-n8, rim, meego, ios, anna, symbian
 draft: false
 post_id: blog-3515952828243908885.post-4953194001083525057
 ---

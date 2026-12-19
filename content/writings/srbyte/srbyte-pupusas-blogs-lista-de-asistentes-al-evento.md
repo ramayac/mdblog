@@ -2,7 +2,7 @@
 title: Pupusas & Blogs - Lista de asistentes al evento
 date: 2008-12-13
 author: Robertux
-tags: evento, twitter, humor, social, wordpress, campus, blogger, blog, charla, tertulia, fun
+tags: evento, twitter, humor, redes-sociales, wordpress, campus, blogger, blog, charla, tertulia
 draft: false
 post_id: blog-3515952828243908885.post-8843771815144534157
 ---

@@ -2,7 +2,7 @@
 title: GTUG Desarrollando con Android
 date: 2011-05-02
 author: Rodrigo A.
-tags: uca, gtug el salvador, android, gtug
+tags: uca, gtug-el-salvador, android, gtug
 draft: false
 post_id: blog-3515952828243908885.post-6768706236650443834
 ---

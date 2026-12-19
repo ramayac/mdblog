@@ -2,7 +2,7 @@
 title: Hover Zoom (Extensión para Chrome)
 date: 2011-11-02
 author: Rodrigo A.
-tags: hover zoom, hover, extension, imagenes, chrome, zoom
+tags: hover-zoom, hover, extension, imagen, chrome, zoom
 draft: false
 post_id: blog-3515952828243908885.post-4853025398957816883
 ---

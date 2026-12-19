@@ -2,7 +2,7 @@
 title: Nuevo Diseño en FriendFeed
 date: 2008-08-30
 author: Rodrigo A.
-tags: feed, web 2.0, social, internet
+tags: feed, web-2.0, redes-sociales, internet
 draft: false
 post_id: blog-3515952828243908885.post-5781633996282921344
 ---

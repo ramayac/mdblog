@@ -2,7 +2,7 @@
 title: Social Media Day 2011 - El Salvador
 date: 2011-06-24
 author: Rodrigo A.
-tags: el salvador, evento, redes sociales, social media
+tags: el-salvador, evento, redes-sociales, social-media
 draft: false
 post_id: blog-3515952828243908885.post-394057697928331481
 ---
