@@ -2,7 +2,7 @@
 title: Google tiene 1 Trillon de paginas indexadas... ¿Cuál es el secreto de este suceso?
 date: 2008-07-26
 author: Rodrigo A.
-tags: google, interesante, opinion
+tags: google, opinion
 draft: false
 post_id: blog-3515952828243908885.post-8889489162584052151
 ---

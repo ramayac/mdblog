@@ -2,7 +2,7 @@
 title: Clientes de Twitter para todos los gustos y sabores
 date: 2008-07-16
 author: Robertux
-tags: herramienta, software, addon, gadget, social, firefox, blog, computadoras, twitter, geek, web 2.0, fun, internet, interesante
+tags: herramienta, software, addon, gadget, redes-sociales, firefox, blog, computadoras, twitter, geek, web-2.0, internet
 draft: false
 post_id: blog-3515952828243908885.post-6355890823443189582
 ---

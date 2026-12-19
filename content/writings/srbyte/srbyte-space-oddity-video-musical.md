@@ -2,7 +2,7 @@
 title: Space Oddity [VIDEO MUSICAL]
 date: 2013-05-13
 author: Rodrigo A.
-tags: youtube, David Bowie, estacion espacial, astronauta, Chris Hadfield, ISS, video, space
+tags: youtube, david-bowie, estacion-espacial, astronauta, chris-hadfield, iss, video, space
 draft: false
 post_id: blog-3515952828243908885.post-9185436194821796921
 ---

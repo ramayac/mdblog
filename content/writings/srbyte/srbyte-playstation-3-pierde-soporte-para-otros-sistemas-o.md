@@ -2,7 +2,7 @@
 title: PlayStation 3 Pierde Soporte Para "Otros Sistemas Operativos"
 date: 2010-03-30
 author: Carlos Peña
-tags: juegos, Sony, PS3
+tags: juegos, sony, ps3
 draft: false
 post_id: blog-3515952828243908885.post-7862321157243272181
 ---

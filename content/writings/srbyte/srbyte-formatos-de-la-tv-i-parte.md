@@ -2,7 +2,7 @@
 title: Formatos de la TV (I parte)
 date: 2008-09-09
 author: Rodrigo A.
-tags: tv, video, interesante
+tags: tv, video
 draft: false
 post_id: blog-3515952828243908885.post-6929752519816586241
 ---

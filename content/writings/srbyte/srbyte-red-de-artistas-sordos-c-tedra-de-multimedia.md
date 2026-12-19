@@ -2,7 +2,7 @@
 title: Red de Artistas Sordos (Cátedra de Multimedia)
 date: 2008-11-18
 author: Rodrigo A.
-tags: lenguaje, señas, musica, video
+tags: lenguaje, senas, musica, video
 draft: false
 post_id: blog-3515952828243908885.post-1887937418289184200
 ---

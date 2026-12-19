@@ -2,7 +2,7 @@
 title: Google lanza g.co, su nuevo acortador de páginas internas
 date: 2011-07-26
 author: None
-tags: google, url shortners, g.co, goo.gl
+tags: google, url-shortners, g.co, goo.gl
 draft: false
 post_id: blog-3515952828243908885.post-1913550676304461900
 ---

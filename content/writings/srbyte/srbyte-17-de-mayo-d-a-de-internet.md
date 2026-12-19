@@ -2,7 +2,7 @@
 title: 17 de Mayo, ¿Día de internet?
 date: 2010-05-14
 author: Rodrigo A.
-tags: el salvador, internet
+tags: el-salvador, internet
 draft: false
 post_id: blog-3515952828243908885.post-6471933678608154835
 ---

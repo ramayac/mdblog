@@ -2,7 +2,7 @@
 title: Cosas que todo Desarrollador Web debe saber
 date: 2008-10-24
 author: Rodrigo A.
-tags: software, web, desarrollo, tips
+tags: software, web, programacion, tips
 draft: false
 post_id: blog-3515952828243908885.post-4233864346734014638
 ---

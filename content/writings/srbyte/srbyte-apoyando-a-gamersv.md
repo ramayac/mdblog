@@ -2,7 +2,7 @@
 title: Apoyando a GamerSV
 date: 2009-09-20
 author: Rodrigo A.
-tags: gamersv, el salvador, gamer, apoyo
+tags: gamersv, el-salvador, gamer, apoyo
 draft: false
 post_id: blog-3515952828243908885.post-2569732489766696642
 ---

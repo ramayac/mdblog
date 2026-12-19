@@ -2,7 +2,7 @@
 title: 3 Excelentes Anuncios de Productos de Google
 date: 2011-06-29
 author: Rodrigo A.
-tags: google, google+, google web fonts, swiffy, google swiffy
+tags: google, google+, google-web-fonts, swiffy, google-swiffy
 draft: false
 post_id: blog-3515952828243908885.post-8676988999559589092
 ---

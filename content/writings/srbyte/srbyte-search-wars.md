@@ -2,7 +2,7 @@
 title: Search Wars...
 date: 2009-06-02
 author: Rodrigo A.
-tags: buscar, buscadores, google, cuil, wolfram, bing
+tags: buscador, google, cuil, wolfram, bing
 draft: false
 post_id: blog-3515952828243908885.post-8096485242286520046
 ---

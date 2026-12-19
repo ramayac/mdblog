@@ -2,7 +2,7 @@
 title: Arena.Xlsm [JUEGO]
 date: 2013-06-03
 author: Rodrigo A.
-tags: excel, juego en excel, arena.xlsm, contador, arena, excel game, juego
+tags: excel, juego-en-excel, arena.xlsm, contador, arena, excel-game, juegos
 draft: false
 post_id: blog-3515952828243908885.post-8262221895534730217
 ---

@@ -2,7 +2,7 @@
 title: Bienvenido sea 2009
 date: 2009-01-02
 author: Rodrigo A.
-tags: bienvenida, año nuevo
+tags: bienvenida, ano-nuevo
 draft: false
 post_id: blog-3515952828243908885.post-7474913038386805248
 ---

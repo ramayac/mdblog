@@ -2,7 +2,7 @@
 title: Firefox + Google = Libertad ( y Movilidad)
 date: 2007-04-10
 author: Rodrigo A.
-tags: fantastico, java, yahoo, musica, google, libre, web 2.0, free, last.fm
+tags: java, yahoo, musica, google, libre, web-2.0, free, last.fm
 draft: false
 post_id: blog-3515952828243908885.post-5122013833915782880
 ---

@@ -2,7 +2,7 @@
 title: Las 10 reglas de Oro del Social Media
 date: 2010-05-29
 author: Rodrigo A.
-tags: reglas, #nokiatalk, social, blogger, media, redes sociales, social media
+tags: reglas, nokiatalk, redes-sociales, blogger, media, social-media
 draft: false
 post_id: blog-3515952828243908885.post-5728737420295125261
 ---

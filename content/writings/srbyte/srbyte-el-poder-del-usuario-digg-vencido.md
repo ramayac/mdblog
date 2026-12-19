@@ -2,7 +2,7 @@
 title: El poder del usuario (Digg vencido)
 date: 2007-05-04
 author: Rodrigo A.
-tags: digg, fantastico, libre, web 2.0
+tags: digg, libre, web-2.0
 draft: false
 post_id: blog-3515952828243908885.post-4433045982229097771
 ---

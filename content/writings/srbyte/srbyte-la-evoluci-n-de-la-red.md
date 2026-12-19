@@ -2,7 +2,7 @@
 title: "La evolución de la red"
 date: 2011-09-01
 author: Rodrigo A.
-tags: appengine, webapp, netscape, chrome, safari, web, internet explorer, firefox, mosaic, Opera, internet
+tags: appengine, webapp, netscape, chrome, safari, web, internet-explorer, firefox, mosaic, opera, internet
 draft: false
 post_id: blog-3515952828243908885.post-6549149501041543104
 ---

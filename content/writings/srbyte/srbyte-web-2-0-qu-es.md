@@ -2,7 +2,7 @@
 title: Web 2.0 (¿Qué es?)
 date: 2007-04-16
 author: Rodrigo A.
-tags: youtube, fantastico, Creative Commons, web 2.0
+tags: youtube, creative-commons, web-2.0
 draft: false
 post_id: blog-3515952828243908885.post-6855881593526727869
 ---

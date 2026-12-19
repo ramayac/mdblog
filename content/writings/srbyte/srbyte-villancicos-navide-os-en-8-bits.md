@@ -2,7 +2,7 @@
 title: Villancicos Navideños en 8 Bits
 date: 2008-12-27
 author: Rodrigo A.
-tags: juegos, divertido, nintendo, geek, musica, 8bits, fun, interesante
+tags: juegos, nintendo, geek, musica, 8bits
 draft: false
 post_id: blog-3515952828243908885.post-7086049153037675608
 ---

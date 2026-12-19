@@ -2,7 +2,7 @@
 title: ¡¡¡Destruye el Sr. Byte!!!
 date: 2010-10-26
 author: Rodrigo A.
-tags: asteroids, javascript, easter egg, juego
+tags: asteroids, javascript, easter-egg, juegos
 draft: false
 post_id: blog-3515952828243908885.post-6156197172519140694
 ---

@@ -2,7 +2,7 @@
 title: Google Takeout
 date: 2011-11-07
 author: None
-tags: backup, google, Google Takeout
+tags: backup, google, google-takeout
 draft: false
 post_id: blog-3515952828243908885.post-1007377901121344875
 ---

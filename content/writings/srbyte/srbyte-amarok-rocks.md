@@ -2,7 +2,7 @@
 title: Amarok... rocks!
 date: 2007-03-25
 author: Rodrigo A.
-tags: software, linux, amarok, musica, libre, web 2.0, free, last.fm
+tags: software, linux, amarok, musica, libre, web-2.0, free, last.fm
 draft: false
 post_id: blog-3515952828243908885.post-8912245146214367140
 ---

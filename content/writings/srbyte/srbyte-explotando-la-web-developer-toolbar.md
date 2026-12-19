@@ -2,7 +2,7 @@
 title: Explotando la Web Developer Toolbar
 date: 2009-11-20
 author: Robertux
-tags: toolbar, desarrollo, addon, web, firefox
+tags: toolbar, programacion, addon, web, firefox
 draft: false
 post_id: blog-3515952828243908885.post-3871582453194179268
 ---

@@ -2,7 +2,7 @@
 title: Comprendiendo archivos .dmp de Windows [GUIA]
 date: 2013-02-06
 author: Rodrigo A.
-tags: kd.exe, dump file, dmp, process_name, bsod, windows 8, debuggin tools
+tags: kd.exe, dump-file, dmp, process-name, bsod, windows-8, debuggin-tools
 draft: false
 post_id: blog-3515952828243908885.post-4572855165538979596
 ---

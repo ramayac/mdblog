@@ -2,7 +2,7 @@
 title: ESET Security Day (El Salvador)
 date: 2011-08-24
 author: Rodrigo A.
-tags: eset, eset security, charla, seguridad
+tags: eset, eset-security, charla, seguridad
 draft: false
 post_id: blog-3515952828243908885.post-4041155318505386496
 ---

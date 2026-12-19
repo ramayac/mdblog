@@ -2,7 +2,7 @@
 title: Verifica tus Datos TSE
 date: 2011-10-20
 author: Rodrigo A.
-tags: el salvador, 2011, consulta, tse, votaciones
+tags: el-salvador, 2011, consulta, tse, votaciones
 draft: false
 post_id: blog-3515952828243908885.post-5018457027392508587
 ---

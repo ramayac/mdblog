@@ -2,7 +2,7 @@
 title: Last.fm se renueva
 date: 2008-07-08
 author: Rodrigo A.
-tags: gmail, entrenamiento, social, diseño, musica, personal, web 2.0, email, internet, last.fm, interesante
+tags: gmail, entrenamiento, redes-sociales, diseno, musica, personal, web-2.0, email, internet, last.fm
 draft: false
 post_id: blog-3515952828243908885.post-4810805374595805886
 ---

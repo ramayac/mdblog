@@ -2,7 +2,7 @@
 title: Seguridad vs. Usabilidad
 date: 2010-08-05
 author: Robertux
-tags: programacion, usabilidad, web, seguridad, diseño
+tags: programacion, usabilidad, web, seguridad, diseno
 draft: false
 post_id: blog-3515952828243908885.post-3380693066006441941
 ---

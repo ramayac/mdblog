@@ -2,7 +2,7 @@
 title: Tarjetas online: Buena opción
 date: 2008-12-24
 author: Rodrigo A.
-tags: amor, hotmail, agil, idea, happy, año nuevo, divertido, humor, informacion, correo, recomendado, amistad, referencia, trucos
+tags: amor, hotmail, agil, idea, ano-nuevo, humor, informacion, correo, amistad, referencia, tips
 draft: false
 post_id: blog-3515952828243908885.post-5842049549484337484
 ---

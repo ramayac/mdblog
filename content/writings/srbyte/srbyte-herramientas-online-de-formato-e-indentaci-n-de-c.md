@@ -2,7 +2,7 @@
 title: Herramientas Online de Formato e Indentación de Código
 date: 2010-04-21
 author: Robertux
-tags: codigo, css, herramienta, java, xml, json, online, html, javascript, sql
+tags: programacion, css, herramienta, java, xml, json, online, html, javascript, sql
 draft: false
 post_id: blog-3515952828243908885.post-4503273520819917409
 ---

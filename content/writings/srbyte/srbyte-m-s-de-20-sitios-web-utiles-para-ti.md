@@ -2,7 +2,7 @@
 title: Más de 20 sitios web utiles para Ti...
 date: 2008-03-14
 author: Rodrigo A.
-tags: divertido, fantastico, util, curioso, guia, educacion, fun, last.fm
+tags: guia, educacion, last.fm
 draft: false
 post_id: blog-3515952828243908885.post-3402231312185141840
 ---

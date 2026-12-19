@@ -2,7 +2,7 @@
 title: WebConf Latino 2011 - Honduras y Panamá
 date: 2011-03-23
 author: Carlos Peña
-tags: web apps, webconf, evento, web
+tags: web-apps, webconf, evento, web
 draft: false
 post_id: blog-3515952828243908885.post-67320256245437142
 ---

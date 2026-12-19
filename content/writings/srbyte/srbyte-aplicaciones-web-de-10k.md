@@ -2,7 +2,7 @@
 title: Aplicaciones web de 10K
 date: 2010-11-17
 author: Rodrigo A.
-tags: web apps, mini, web, 10k, javascript, apps
+tags: web-apps, mini, web, 10k, javascript, apps
 draft: false
 post_id: blog-3515952828243908885.post-3727293985553828489
 ---

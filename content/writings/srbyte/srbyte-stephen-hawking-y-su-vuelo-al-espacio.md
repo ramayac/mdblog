@@ -2,7 +2,7 @@
 title: Stephen Hawking y su vuelo al espacio...
 date: 2007-05-01
 author: Rodrigo A.
-tags: cero, gravedad, fantastico, libre, free
+tags: cero, gravedad, libre, free
 draft: false
 post_id: blog-3515952828243908885.post-3766757162631034680
 ---

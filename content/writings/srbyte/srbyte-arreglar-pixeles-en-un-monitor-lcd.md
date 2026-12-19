@@ -2,7 +2,7 @@
 title: Arreglar pixeles en un monitor LCD
 date: 2008-02-16
 author: Rodrigo A.
-tags: tecnologia, fantastico, geek, util, curioso, tutorial, lcd, interesante
+tags: tecnologia, geek, guia, lcd
 draft: false
 post_id: blog-3515952828243908885.post-8081549705641177960
 ---

@@ -2,7 +2,7 @@
 title: Nokia E7 y Nokia C6-01 en El Salvador
 date: 2011-05-25
 author: Rodrigo A.
-tags: nokia, el salvador, nokia c6, nokia e7
+tags: nokia, el-salvador, nokia-c6, nokia-e7
 draft: false
 post_id: blog-3515952828243908885.post-9114245044729633968
 ---

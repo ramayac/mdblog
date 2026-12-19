@@ -2,7 +2,7 @@
 title: Resumen #NokiaTalk (la tarde).
 date: 2010-05-29
 author: Rodrigo A.
-tags: nokia, #nokiatalk, meego, moblin, symbian
+tags: nokia, nokiatalk, meego, moblin, symbian
 draft: false
 post_id: blog-3515952828243908885.post-6980838726575721103
 ---

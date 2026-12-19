@@ -2,7 +2,7 @@
 title: Opera Unite: La Vision del Futuro, Hoy
 date: 2009-06-17
 author: Rodrigo A.
-tags: navegador, unite, web, ubiquity, firefox, google, wave, internet, Opera
+tags: navegador, unite, web, ubiquity, firefox, google, wave, internet, opera
 draft: false
 post_id: blog-3515952828243908885.post-8945247119487180194
 ---

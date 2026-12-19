@@ -2,7 +2,7 @@
 title: ¿Qué es Creative Commons?
 date: 2007-03-08
 author: Rodrigo A.
-tags: Creative Commons, libre
+tags: creative-commons, libre
 draft: false
 post_id: blog-3515952828243908885.post-6896909722601748062
 ---

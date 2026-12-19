@@ -2,7 +2,7 @@
 title: Nuevos Temas para el iGoogle
 date: 2008-04-30
 author: Rodrigo A.
-tags: youtube, twitter, hotmail, herramienta, util, google, interesante, computadoras
+tags: youtube, twitter, hotmail, herramienta, google, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-6581263820563612807
 ---

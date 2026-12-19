@@ -2,7 +2,7 @@
 title: Microsoft Office 2010 a la Venta en Junio
 date: 2010-05-13
 author: Rodrigo A.
-tags: windows 7, office, windows, microsoft
+tags: windows-7, office, windows, microsoft
 draft: false
 post_id: blog-3515952828243908885.post-4308620513815321816
 ---

@@ -2,7 +2,7 @@
 title: BarCamp El Salvador
 date: 2011-02-10
 author: Rodrigo A.
-tags: el salvador, barcamp
+tags: el-salvador, barcamp
 draft: false
 post_id: blog-3515952828243908885.post-7528525873720665499
 ---

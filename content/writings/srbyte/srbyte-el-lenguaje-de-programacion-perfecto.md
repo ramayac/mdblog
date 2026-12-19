@@ -2,7 +2,7 @@
 title: El lenguaje de programacion perfecto...
 date: 2007-01-13
 author: Rodrigo A.
-tags: linux, programacion, lenguajes, gnu
+tags: linux, programacion, lenguaje, gnu
 draft: false
 post_id: blog-3515952828243908885.post-8115435367020773834
 ---

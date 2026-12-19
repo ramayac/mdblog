@@ -2,7 +2,7 @@
 title: ¿Que es FriendFeed?
 date: 2008-08-26
 author: Rodrigo A.
-tags: feed, twitter, google, web 2.0
+tags: feed, twitter, google, web-2.0
 draft: false
 post_id: blog-3515952828243908885.post-6032394584995400372
 ---

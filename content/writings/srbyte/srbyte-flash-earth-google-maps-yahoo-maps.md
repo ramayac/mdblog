@@ -2,7 +2,7 @@
 title: Flash Earth = Google Maps + Yahoo Maps + ...
 date: 2007-04-27
 author: Rodrigo A.
-tags: fantastico, yahoo, tierra, google, microsoft, flash
+tags: yahoo, tierra, google, microsoft, flash
 draft: false
 post_id: blog-3515952828243908885.post-7759728794199761855
 ---

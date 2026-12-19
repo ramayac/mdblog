@@ -2,7 +2,7 @@
 title: Deprecated Code (Codigo Obsoleto)
 date: 2009-04-19
 author: Rodrigo A.
-tags: codigo, practicas, documentacion
+tags: programacion, practicas, documentacion
 draft: false
 post_id: blog-3515952828243908885.post-7115482776056479711
 ---

@@ -2,7 +2,7 @@
 title: Amarok2, ahora para Windows tambien ...
 date: 2007-05-14
 author: Rodrigo A.
-tags: fantastico, software, linux, amarok, libre, windows, free
+tags: software, linux, amarok, libre, windows, free
 draft: false
 post_id: blog-3515952828243908885.post-5048429236935370344
 ---

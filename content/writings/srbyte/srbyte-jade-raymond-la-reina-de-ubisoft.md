@@ -2,7 +2,7 @@
 title: Jade Raymond: La Reina de Ubisoft
 date: 2010-05-26
 author: Rodrigo A.
-tags: juegos, programador
+tags: juegos, programacion
 draft: false
 post_id: blog-3515952828243908885.post-9190758831814458531
 ---

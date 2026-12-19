@@ -13,7 +13,7 @@ GOBUILDFLAGS := -trimpath -buildvcs=false
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout vuln content-count test new-post render request \
+.PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout vuln content-count tags-report test new-post render request \
 	wiki-list wiki-headings wiki-log-tail wiki-search wiki-changed wiki-candidates wiki-lint wiki-refresh \
         docker-build docker-build-debug docker-run docker-run-release \
         docker-stop docker-push docker-pull clean-urls benchmark
@@ -53,7 +53,7 @@ build-sitemap: ## Generate sitemap.xml and robots.txt (requires build-index firs
 
 build-stats: ## Generate stats.json (requires build-index first)
 	@echo "Building stats.json..."
-	go run ./cmd/mdblog build-stats
+	go run -ldflags "$(LDFLAGS)" ./cmd/mdblog build-stats
 
 lint: lint-config lint-links lint-styles ## Run all code, style, and post link validation linters
 	go vet ./...
@@ -75,6 +75,9 @@ vuln: ## Run govulncheck for reachable Go stdlib and dependency vulnerabilities
 
 content-count: ## Show a treeview directory listing of markdown file counts
 	go run ./cmd/mdblog content-count
+
+tags-report: ## Show corpus stats and moderate tag cleanup dry-run report
+	go run ./cmd/mdblog tags --stats --dry-run
 
 clean-urls: ## Replace absolute srbyte.com URLs with relative root paths in markdown files
 	@python3 bin/clean-srbyte-urls

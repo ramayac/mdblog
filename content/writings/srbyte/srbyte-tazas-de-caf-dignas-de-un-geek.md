@@ -2,7 +2,7 @@
 title: Tazas de Café Dignas de un Geek
 date: 2010-02-10
 author: Robertux
-tags: cafe, programador, geek
+tags: cafe, programacion, geek
 draft: false
 post_id: blog-3515952828243908885.post-3630306456799442185
 ---

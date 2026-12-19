@@ -2,7 +2,7 @@
 title: Download Leak: Windows 8 Milestone 1
 date: 2011-04-13
 author: Rodrigo A.
-tags: windows, windows 8
+tags: windows, windows-8
 draft: false
 post_id: blog-3515952828243908885.post-4247059871351315077
 ---

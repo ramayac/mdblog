@@ -2,7 +2,7 @@
 title: & Teller... (humor)
 date: 2008-03-16
 author: Rodrigo A.
-tags: divertido, humor, fun
+tags: humor
 draft: false
 post_id: blog-3515952828243908885.post-5618662340465247133
 ---

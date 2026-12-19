@@ -2,7 +2,7 @@
 title: Coca-Cola "My Can"
 date: 2011-09-09
 author: None
-tags: Coca-Cola, marketing, Facebook Connect, Marketing de Productos, facebook
+tags: coca-cola, marketing, facebook-connect, facebook
 draft: false
 post_id: blog-3515952828243908885.post-3476418053274816088
 ---

@@ -2,7 +2,7 @@
 title: Depura el envió de correos con "smtp4dev" [HERRAMIENTA]
 date: 2013-02-07
 author: Rodrigo A.
-tags: smtp, herramienta, mail, smtp4dev, correo, programacion, programador, codeplex
+tags: smtp, herramienta, mail, smtp4dev, correo, programacion, codeplex
 draft: false
 post_id: blog-3515952828243908885.post-8291044391070901596
 ---

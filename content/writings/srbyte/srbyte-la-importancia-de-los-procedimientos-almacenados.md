@@ -2,7 +2,7 @@
 title: La importancia de los procedimientos almacenados
 date: 2009-04-13
 author: Rodrigo A.
-tags: procedimientos almacenados, practicas, programacion, base de datos
+tags: procedimientos-almacenados, practicas, programacion, base-de-datos
 draft: false
 post_id: blog-3515952828243908885.post-3533771959719215532
 ---

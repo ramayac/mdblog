@@ -2,7 +2,7 @@
 title: Modelos, Objetos y UML [ Parte II ]
 date: 2007-04-25
 author: Rodrigo A.
-tags: youtube, programacion, UML
+tags: youtube, programacion, uml
 draft: false
 post_id: blog-3515952828243908885.post-8997891708762868638
 ---

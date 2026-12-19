@@ -713,7 +713,7 @@ func TestSearchXSSAutoEscaped(t *testing.T) {
 func TestStatsEndpoint_PrebuiltFile(t *testing.T) {
 	h := testSetup(t)
 	statsFile := filepath.Join(t.TempDir(), "stats.json")
-	payload := "{\n  \"status\": \"ok\",\n  \"posts\": 42,\n  \"tags\": 15,\n  \"drafts\": 3\n}\n"
+	payload := "{\n  \"status\": \"ok\",\n  \"posts\": 42,\n  \"tags\": 15,\n  \"drafts\": 3,\n  \"version\": \"v1.2.3\",\n  \"commit\": \"abc1234\"\n}\n"
 	if err := os.WriteFile(statsFile, []byte(payload), 0644); err != nil {
 		t.Fatal(err)
 	}
@@ -730,7 +730,7 @@ func TestStatsEndpoint_PrebuiltFile(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil {
 		t.Fatalf("invalid JSON response: %v", err)
 	}
-	want := blog.Stats{Status: "ok", Posts: 42, Tags: 15, Drafts: 3}
+	want := blog.Stats{Status: "ok", Posts: 42, Tags: 15, Drafts: 3, Version: "v1.2.3", Commit: "abc1234"}
 	if got != want {
 		t.Errorf("stats = %+v, want %+v", got, want)
 	}

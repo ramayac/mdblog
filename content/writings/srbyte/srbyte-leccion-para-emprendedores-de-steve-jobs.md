@@ -2,7 +2,7 @@
 title: Leccion para emprendedores (de Steve Jobs)
 date: 2007-04-14
 author: Rodrigo A.
-tags: youtube, apple, fantastico, ipod, iphone, mac
+tags: youtube, apple, ipod, iphone, mac
 draft: false
 post_id: blog-3515952828243908885.post-8266261751288783353
 ---

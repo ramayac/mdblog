@@ -2,7 +2,7 @@
 title: Los precios de Windows 7
 date: 2009-06-25
 author: Rodrigo A.
-tags: ubuntu, seven, windows 7, windows, vista
+tags: ubuntu, seven, windows-7, windows, vista
 draft: false
 post_id: blog-3515952828243908885.post-8950248742717002689
 ---

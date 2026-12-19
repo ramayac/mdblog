@@ -2,7 +2,7 @@
 title: PepsiCo Social Vending System™
 date: 2011-05-18
 author: None
-tags: marketing, Marketing de Productos, lanzamientos, Pepsi
+tags: marketing, lanzamientos, pepsi
 draft: false
 post_id: blog-3515952828243908885.post-7655317749712683521
 ---

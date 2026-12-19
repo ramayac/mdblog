@@ -2,7 +2,7 @@
 title: Centenario del nacimiento de Alan Turing.
 date: 2012-06-24
 author: Carlos Peña
-tags: turing, alan turing, test, xkcd
+tags: turing, alan-turing, test, xkcd
 draft: false
 post_id: blog-3515952828243908885.post-6682807602207991280
 ---

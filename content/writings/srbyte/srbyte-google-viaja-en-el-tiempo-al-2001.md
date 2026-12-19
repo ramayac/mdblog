@@ -2,7 +2,7 @@
 title: Google viaja en el tiempo (al 2001)
 date: 2008-10-01
 author: Rodrigo A.
-tags: divertido, google, fun
+tags: google
 draft: false
 post_id: blog-3515952828243908885.post-3574590840933142005
 ---

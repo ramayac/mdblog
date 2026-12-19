@@ -2,7 +2,7 @@
 title: Apoyando a Happy Punk Panda
 date: 2009-10-16
 author: Rodrigo A.
-tags: luto, happy punk panda, hpp
+tags: luto, happy-punk-panda, hpp
 draft: false
 post_id: blog-3515952828243908885.post-3488534763453712914
 ---

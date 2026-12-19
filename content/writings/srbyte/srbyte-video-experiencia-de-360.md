@@ -2,7 +2,7 @@
 title: Video/Experiencia de 360º
 date: 2011-11-17
 author: Rodrigo A.
-tags: experiencia interactiva, video 360, recorrido, 360, helicoptero
+tags: experiencia-interactiva, video-360, recorrido, 360, helicoptero
 draft: false
 post_id: blog-3515952828243908885.post-4561424130079963807
 ---

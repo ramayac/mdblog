@@ -2,7 +2,7 @@
 title: Qué Motiva a un Equipo de IT?
 date: 2010-08-08
 author: Rodrigo A.
-tags: proyecto, programacion, it, programador, informatica, motivacion
+tags: proyecto, programacion, it, informatica, motivacion
 draft: false
 post_id: blog-3515952828243908885.post-3887325753020959162
 ---

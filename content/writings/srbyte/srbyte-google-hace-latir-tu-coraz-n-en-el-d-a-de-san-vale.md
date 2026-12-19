@@ -2,7 +2,7 @@
 title: Google hace Latir tu Corazón en el Día de San Valentín
 date: 2012-02-14
 author: None
-tags: Publicidad, google, easter egg, San Valentín
+tags: publicidad, google, easter-egg, san-valentin
 draft: false
 post_id: blog-3515952828243908885.post-4992737181760207277
 ---

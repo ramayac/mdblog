@@ -2,7 +2,7 @@
 title: Clickjacking Que es? Como protegernos?
 date: 2008-10-08
 author: Robertux
-tags: navegador, complementos, chrome, safari, addon, seguridad, firefox, computadoras, network, java, clickjacking, iframe, Opera, internet
+tags: navegador, complementos, chrome, safari, addon, seguridad, firefox, computadoras, network, java, clickjacking, iframe, opera, internet
 draft: false
 post_id: blog-3515952828243908885.post-9135386661346630577
 ---

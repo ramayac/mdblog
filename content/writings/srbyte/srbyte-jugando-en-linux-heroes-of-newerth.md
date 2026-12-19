@@ -2,7 +2,7 @@
 title: Jugando en Linux: Heroes of Newerth
 date: 2010-05-10
 author: Rodrigo A.
-tags: juegos, divertido, linux
+tags: juegos, linux
 draft: false
 post_id: blog-3515952828243908885.post-4570816451209111516
 ---
