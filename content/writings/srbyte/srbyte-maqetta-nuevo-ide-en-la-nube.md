@@ -2,7 +2,7 @@
 title: Maqetta, Nuevo IDE en la Nube
 date: 2011-04-25
 author: Robertux
-tags: maquetta, ibm, html5, desarrollo, programacion, html, dojo
+tags: maquetta, ibm, html5, programacion, html, dojo
 draft: false
 post_id: blog-3515952828243908885.post-3999661433713332914
 ---

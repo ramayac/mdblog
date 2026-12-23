@@ -2,7 +2,7 @@
 title: ¿Qué es Cloud Computing?
 date: 2008-10-15
 author: Rodrigo A.
-tags: cloud, programacion, internet, interesante, computadoras
+tags: cloud, programacion, internet, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-8844603055002071159
 ---

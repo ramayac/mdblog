@@ -2,7 +2,7 @@
 title: Invitación para asistir al FLISoL 2010
 date: 2010-04-23
 author: Gaby
-tags: evento, software, linux, el salvador, libre, flisol, gnu
+tags: evento, software, linux, el-salvador, libre, flisol, gnu
 draft: false
 post_id: blog-3515952828243908885.post-6791010763266601127
 ---

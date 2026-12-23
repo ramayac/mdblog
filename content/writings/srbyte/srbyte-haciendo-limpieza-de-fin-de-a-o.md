@@ -2,7 +2,7 @@
 title: Haciendo Limpieza de Fin de Año
 date: 2008-12-29
 author: Robertux
-tags: desorden, administrar, desktop, herramienta, escritorio, buscar, ubuntu, debian, año nuevo
+tags: desorden, administrar, desktop, herramienta, escritorio, ubuntu, debian, ano-nuevo
 draft: false
 post_id: blog-3515952828243908885.post-8676424220067513930
 ---

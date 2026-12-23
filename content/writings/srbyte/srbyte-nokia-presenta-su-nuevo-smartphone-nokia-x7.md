@@ -2,7 +2,7 @@
 title: Nokia Presenta su nuevo Smartphone: Nokia X7
 date: 2011-07-08
 author: None
-tags: nokia, Marketing de Productos, Nokia X7
+tags: nokia, marketing, nokia-x7
 draft: false
 post_id: blog-3515952828243908885.post-6516951683386156461
 ---

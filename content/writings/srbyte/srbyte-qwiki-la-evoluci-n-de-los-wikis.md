@@ -2,7 +2,7 @@
 title: QWiki la evolución de los Wikis
 date: 2011-02-07
 author: Rodrigo A.
-tags: qwiki, wikipedia, wow
+tags: qwiki, wikipedia
 draft: false
 post_id: blog-3515952828243908885.post-4668805172346584219
 ---

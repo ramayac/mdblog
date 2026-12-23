@@ -2,7 +2,7 @@
 title: Medios Sociales, Sitios Web a lo 2.0
 date: 2008-06-01
 author: Robertux
-tags: social, tutorial, web 2.0, internet, interesante, network
+tags: redes-sociales, guia, web-2.0, internet, network
 draft: false
 post_id: blog-3515952828243908885.post-8797746415153448249
 ---

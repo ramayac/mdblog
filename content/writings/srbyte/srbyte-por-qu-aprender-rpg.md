@@ -2,7 +2,7 @@
 title: ¿Por qué Aprender RPG?
 date: 2009-10-07
 author: Rodrigo A.
-tags: lenguaje, java, ibm, final fantasy, rpg, as400, programacion
+tags: lenguaje, java, ibm, final-fantasy, rpg, as400, programacion
 draft: false
 post_id: blog-3515952828243908885.post-4935704099068834336
 ---

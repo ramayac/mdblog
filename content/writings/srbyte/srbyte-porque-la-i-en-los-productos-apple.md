@@ -2,7 +2,7 @@
 title: ¿Porque la "i" en los Productos Apple?
 date: 2008-05-07
 author: Rodrigo A.
-tags: iloveyou, apple, idea, diseño, homenaje, internet, mac, computadoras
+tags: iloveyou, apple, idea, diseno, homenaje, internet, mac, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-8108791751544809008
 ---

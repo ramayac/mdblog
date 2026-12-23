@@ -2,7 +2,7 @@
 title: Después de las barras vienen las cortinillas
 date: 2009-01-04
 author: Wendy Aparicio
-tags: divertido, tv, cine, animacion, diseño, video
+tags: tv, cine, animacion, diseno, video
 draft: false
 post_id: blog-3515952828243908885.post-6726524978148075221
 ---

@@ -2,7 +2,7 @@
 title: Google hará un Rebranding de Picasa y Blogger
 date: 2011-07-06
 author: None
-tags: Top of  Mind, blogger, google, google+, Nombre de Marca, Picasa, Marketing de Productos
+tags: top-of-mind, blogger, google, google+, nombre-de-marca, picasa, marketing
 draft: false
 post_id: blog-3515952828243908885.post-6822580860478462961
 ---

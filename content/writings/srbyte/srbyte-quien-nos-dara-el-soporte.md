@@ -2,7 +2,7 @@
 title: Quien nos dara el soporte...
 date: 2010-01-08
 author: Rodrigo A.
-tags: myeclipse, licencia, software, rad, desarrollo, ide, libre, soporte
+tags: myeclipse, licencia, software, rad, programacion, ide, libre, soporte
 draft: false
 post_id: blog-3515952828243908885.post-8413269925624818200
 ---

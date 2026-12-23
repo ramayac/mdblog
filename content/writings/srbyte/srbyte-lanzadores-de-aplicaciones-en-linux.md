@@ -2,7 +2,7 @@
 title: Lanzadores de Aplicaciones en Linux
 date: 2008-12-23
 author: Robertux
-tags: desktop, herramienta, escritorio, software, buscar, linux, productividad, kde, gnome
+tags: desktop, herramienta, escritorio, software, linux, productividad, kde, gnome
 draft: false
 post_id: blog-3515952828243908885.post-4266851654623863945
 ---

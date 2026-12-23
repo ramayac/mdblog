@@ -2,7 +2,7 @@
 title: TPB AFK [DOCUMENTAL]
 date: 2013-02-18
 author: Rodrigo A.
-tags: tpb afk, documental, bittorrent, the pirate bay, tpb
+tags: tpb-afk, documental, bittorrent, the-pirate-bay, tpb
 draft: false
 post_id: blog-3515952828243908885.post-2568561640281338538
 ---

@@ -2,7 +2,7 @@
 title: El fin del "impuesto" Microsoft
 date: 2007-05-25
 author: Rodrigo A.
-tags: fantastico, ubuntu, linux, libre, microsoft, dell, gnu
+tags: ubuntu, linux, libre, microsoft, dell, gnu
 draft: false
 post_id: blog-3515952828243908885.post-4973075302312129535
 ---

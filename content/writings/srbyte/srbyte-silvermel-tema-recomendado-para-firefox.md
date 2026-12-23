@@ -2,7 +2,7 @@
 title: Silvermel, tema recomendado para FireFox.
 date: 2008-07-18
 author: Rodrigo A.
-tags: tema, firefox, recomendado
+tags: tema, firefox
 draft: false
 post_id: blog-3515952828243908885.post-7046315106885892656
 ---

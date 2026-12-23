@@ -2,7 +2,7 @@
 title: KendoUI: Mas Allá de jQuery
 date: 2011-12-02
 author: Robertux
-tags: GPL, css, kendoui, html5, programacion, kendo, javascript, jquery, dojo
+tags: gpl, css, kendoui, html5, programacion, kendo, javascript, jquery, dojo
 draft: false
 post_id: blog-3515952828243908885.post-804884071985647501
 ---

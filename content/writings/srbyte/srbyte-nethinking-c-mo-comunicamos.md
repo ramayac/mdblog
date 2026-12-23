@@ -2,7 +2,7 @@
 title: #NeThinking ¿Cómo comunicamos?
 date: 2011-03-30
 author: Rodrigo A.
-tags: #nethinking, redes sociales, social media
+tags: nethinking, redes-sociales, social-media
 draft: false
 post_id: blog-3515952828243908885.post-2104568718847846520
 ---

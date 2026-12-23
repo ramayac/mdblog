@@ -2,7 +2,7 @@
 title: ¡Feliz BlogDay! (I Parte)
 date: 2008-08-31
 author: Rodrigo A.
-tags: happy, el salvador, personal, blog, computadoras, divertido, geek, linux, debian, diseño, desarrollo, day, fun, internet, interesante
+tags: el-salvador, personal, blog, computadoras, geek, linux, debian, diseno, programacion, internet
 draft: false
 post_id: blog-3515952828243908885.post-5287297264566811610
 ---

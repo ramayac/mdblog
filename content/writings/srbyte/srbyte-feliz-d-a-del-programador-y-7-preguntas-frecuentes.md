@@ -2,7 +2,7 @@
 title: Feliz día del programador ( y 7 preguntas frecuentes )
 date: 2010-09-14
 author: Rodrigo A.
-tags: preguntas, programacion, programador, programar
+tags: preguntas, programacion
 draft: false
 post_id: blog-3515952828243908885.post-2498074983867165416
 ---

@@ -2,7 +2,7 @@
 title: Compra Windows 8 a $14.99 [OFERTA]
 date: 2013-01-29
 author: Rodrigo A.
-tags: promocion, windows 8, comprar
+tags: promocion, windows-8, comprar
 draft: false
 post_id: blog-3515952828243908885.post-2290496280838763444
 ---

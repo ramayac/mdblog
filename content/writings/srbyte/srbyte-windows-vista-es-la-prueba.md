@@ -2,7 +2,7 @@
 title: Windows Vista es la prueba.
 date: 2007-02-10
 author: Rodrigo A.
-tags: bad, linux, windows, vista, drm, gnu
+tags: linux, windows, vista, drm, gnu
 draft: false
 post_id: blog-3515952828243908885.post-2645898940237152488
 ---

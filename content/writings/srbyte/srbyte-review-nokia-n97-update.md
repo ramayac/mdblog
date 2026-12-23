@@ -2,7 +2,7 @@
 title: Review Nokia N97 (update)
 date: 2010-01-18
 author: Rodrigo A.
-tags: nokia, n97, nokia n97, review
+tags: nokia, n97, nokia-n97, review
 draft: false
 post_id: blog-3515952828243908885.post-2048552684631951589
 ---

@@ -2,7 +2,7 @@
 title: ¡Feliz BlogDay! (II Parte)
 date: 2008-08-31
 author: Rodrigo A.
-tags: divertido, geek, happy, el salvador, personal, blog, day, fun, internet, interesante
+tags: geek, el-salvador, personal, blog, internet
 draft: false
 post_id: blog-3515952828243908885.post-2999799878222584853
 ---

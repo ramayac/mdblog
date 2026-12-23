@@ -91,10 +91,12 @@ type VersionInfo struct {
 
 // Stats holds non-sensitive, public blog metadata served by /api/stats.
 type Stats struct {
-	Status string `json:"status"`
-	Posts  int    `json:"posts"`
-	Tags   int    `json:"tags"`
-	Drafts int    `json:"drafts"`
+	Status  string `json:"status"`
+	Posts   int    `json:"posts"`
+	Tags    int    `json:"tags"`
+	Drafts  int    `json:"drafts"`
+	Version string `json:"version"`
+	Commit  string `json:"commit"`
 }
 
 // IndexPost represents a post metadata entry stored in content.index.json.
@@ -511,10 +513,12 @@ func ComputeStats(posts []IndexPost) Stats {
 		}
 	}
 	return Stats{
-		Status: "ok",
-		Posts:  published,
-		Tags:   len(uniqueTags),
-		Drafts: drafts,
+		Status:  "ok",
+		Posts:   published,
+		Tags:    len(uniqueTags),
+		Drafts:  drafts,
+		Version: BuildVersion,
+		Commit:  BuildCommit,
 	}
 }
 

@@ -2,7 +2,7 @@
 title: Arrancando el #NokiaTalk
 date: 2010-05-26
 author: Rodrigo A.
-tags: nokia, #nokiatalk
+tags: nokia, nokiatalk
 draft: false
 post_id: blog-3515952828243908885.post-8442682078388601886
 ---

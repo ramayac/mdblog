@@ -2,7 +2,7 @@
 title: Aprender ACCESS ¿para qué?...
 date: 2008-08-25
 author: Rodrigo A.
-tags: desarrollo, base de datos, libre, microsoft
+tags: programacion, base-de-datos, libre, microsoft
 draft: false
 post_id: blog-3515952828243908885.post-5235056442898263809
 ---

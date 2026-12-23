@@ -2,7 +2,7 @@
 title: Charlas de Google IO 2011 (II parte)
 date: 2011-05-23
 author: Rodrigo A.
-tags: appengine, charlas, io, google, videos, google io
+tags: appengine, charlas, io, google, video, google-io
 draft: false
 post_id: blog-3515952828243908885.post-377077415244164665
 ---

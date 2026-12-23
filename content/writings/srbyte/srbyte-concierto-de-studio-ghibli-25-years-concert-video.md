@@ -2,7 +2,7 @@
 title: Concierto de Studio Ghibli (25 Years Concert) [VIDEO]
 date: 2013-03-04
 author: Rodrigo A.
-tags: youtube, ghibli, studio ghibli, concierto, joe hisaishi
+tags: youtube, ghibli, studio-ghibli, concierto, joe-hisaishi
 draft: false
 post_id: blog-3515952828243908885.post-2990469460734781108
 ---

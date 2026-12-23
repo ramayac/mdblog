@@ -2,7 +2,7 @@
 title: Flisol 2011 en El Salvador
 date: 2011-04-07
 author: Robertux
-tags: software libre, flisol, linux
+tags: software-libre, flisol, linux
 draft: false
 post_id: blog-3515952828243908885.post-2878463838393788039
 ---

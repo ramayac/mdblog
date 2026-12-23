@@ -2,7 +2,7 @@
 title: Nuevo Nokia C3
 date: 2010-10-22
 author: Rodrigo A.
-tags: nokia, c3, nokia c3
+tags: nokia, c3, nokia-c3
 draft: false
 post_id: blog-3515952828243908885.post-8571593788054032020
 ---

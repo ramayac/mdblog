@@ -2,7 +2,7 @@
 title: 200 tweets en un Comic
 date: 2011-09-29
 author: Kelly Martinez
-tags: el salvador, happy punk panda, twitter, ElFaro.net
+tags: el-salvador, happy-punk-panda, twitter, elfaro.net
 draft: false
 post_id: blog-3515952828243908885.post-305288615404785056
 ---

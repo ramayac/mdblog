@@ -2,7 +2,7 @@
 title: Internet a traves del Mail: Es posible?
 date: 2009-02-09
 author: Robertux
-tags: gmail, youtube, tecnicas, google, cloud, tecnologia, twitter, util, web 2.0, empresa, email, internet
+tags: gmail, youtube, tecnicas, google, cloud, tecnologia, twitter, web-2.0, empresa, email, internet
 draft: false
 post_id: blog-3515952828243908885.post-7065079011726946705
 ---

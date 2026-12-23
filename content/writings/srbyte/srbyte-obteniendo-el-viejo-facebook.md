@@ -2,7 +2,7 @@
 title: Obteniendo el "viejo" FaceBook
 date: 2008-09-18
 author: Rodrigo A.
-tags: social, tips, trucos
+tags: redes-sociales, tips
 draft: false
 post_id: blog-3515952828243908885.post-7755961144550561538
 ---

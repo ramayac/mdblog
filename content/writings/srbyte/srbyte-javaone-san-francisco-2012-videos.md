@@ -2,7 +2,7 @@
 title: JavaOne San Francisco 2012 [VIDEOS]
 date: 2013-03-02
 author: Rodrigo A.
-tags: youtube, conferencia, videos, java, javaone
+tags: youtube, conferencia, video, java, javaone
 draft: false
 post_id: blog-3515952828243908885.post-630562616141380626
 ---

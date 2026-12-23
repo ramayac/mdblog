@@ -2,7 +2,7 @@
 title: Google Wallet
 date: 2011-06-07
 author: None
-tags: marketing, Marketing de Productos, lanzamientos, Google Wallet
+tags: marketing, lanzamientos, google-wallet
 draft: false
 post_id: blog-3515952828243908885.post-3406069408141966632
 ---

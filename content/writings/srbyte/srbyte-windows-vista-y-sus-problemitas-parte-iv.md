@@ -2,7 +2,7 @@
 title: Windows Vista y sus "problemitas" [Parte IV]
 date: 2007-02-08
 author: Rodrigo A.
-tags: bad, windows, ipod, vista, drm, mac
+tags: windows, ipod, vista, drm, mac
 draft: false
 post_id: blog-3515952828243908885.post-4945014083461302673
 ---

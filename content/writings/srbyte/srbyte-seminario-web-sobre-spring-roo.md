@@ -2,7 +2,7 @@
 title: Seminario Web sobre Spring ROO
 date: 2010-05-19
 author: Gaby
-tags: SpringROO, rad, SpringSource, webinar
+tags: springroo, rad, springsource, webinar
 draft: false
 post_id: blog-3515952828243908885.post-8839287252402342731
 ---

@@ -2,7 +2,7 @@
 title: ¿Que es el BlogDay?
 date: 2008-08-31
 author: Rodrigo A.
-tags: divertido, blog, day
+tags: blog
 draft: false
 post_id: blog-3515952828243908885.post-7254401207092491172
 ---

@@ -2,7 +2,7 @@
 title: ¡Java 7 SE aprobado!
 date: 2011-07-20
 author: Rodrigo A.
-tags: JSR, java, Java 7, JCP
+tags: jsr, java, java-7, jcp
 draft: false
 post_id: blog-3515952828243908885.post-4853344833643782642
 ---

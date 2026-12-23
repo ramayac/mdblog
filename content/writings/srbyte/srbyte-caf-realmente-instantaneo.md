@@ -2,7 +2,7 @@
 title: Café REALMENTE instantaneo...
 date: 2007-03-25
 author: Rodrigo A.
-tags: youtube, fantastico, laser
+tags: youtube, laser
 draft: false
 post_id: blog-3515952828243908885.post-6619594983999779715
 ---

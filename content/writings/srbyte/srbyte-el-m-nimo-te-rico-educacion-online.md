@@ -2,7 +2,7 @@
 title: El mínimo teórico [EDUCACION ONLINE]
 date: 2013-05-17
 author: Rodrigo A.
-tags: educacion online, agujeros negros, stanford, minimo teorico, educacion, videos, einstein, fisica, newton
+tags: educacion-online, agujeros-negros, stanford, minimo-teorico, educacion, video, einstein, fisica, newton
 draft: false
 post_id: blog-3515952828243908885.post-5577657386698168950
 ---

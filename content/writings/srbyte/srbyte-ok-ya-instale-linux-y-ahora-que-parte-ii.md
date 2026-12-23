@@ -2,7 +2,7 @@
 title: OK Ya Instale Linux. Y ahora que? (Parte II)
 date: 2008-11-28
 author: Rodrigo A.
-tags: gmail, herramienta, ubuntu, gadget, linux, recomendado, debian, google, tutorial, screenlet, gnome, gnu
+tags: gmail, herramienta, ubuntu, gadget, linux, debian, google, guia, screenlet, gnome, gnu
 draft: false
 post_id: blog-3515952828243908885.post-8532126731644485549
 ---

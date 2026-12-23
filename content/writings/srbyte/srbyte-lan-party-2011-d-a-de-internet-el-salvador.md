@@ -2,7 +2,7 @@
 title: LAN Party 2011 (Día de Internet - El Salvador)
 date: 2011-05-10
 author: Rodrigo A.
-tags: el salvador, internet
+tags: el-salvador, internet
 draft: false
 post_id: blog-3515952828243908885.post-8286580749986992385
 ---

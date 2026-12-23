@@ -2,7 +2,7 @@
 title: Windows 8 - Video #1
 date: 2011-06-02
 author: Rodrigo A.
-tags: gui, windows 8, windows, microsoft
+tags: gui, windows-8, windows, microsoft
 draft: false
 post_id: blog-3515952828243908885.post-10943408616221749
 ---

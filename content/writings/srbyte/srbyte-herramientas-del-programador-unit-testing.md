@@ -2,7 +2,7 @@
 title: Herramientas del Programador: Unit Testing
 date: 2008-12-11
 author: Rodrigo A.
-tags: codigo, lenguaje, herramienta, software, tecnicas, .net, desarrollo, programacion
+tags: programacion, lenguaje, herramienta, software, tecnicas, .net
 draft: false
 post_id: blog-3515952828243908885.post-5032663546368890754
 ---

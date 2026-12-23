@@ -2,7 +2,7 @@
 title: Bad Motherf*cker [VIDEO]
 date: 2013-04-15
 author: Rodrigo A.
-tags: vimeo, musica, bad motherfucker, video, escape, espia
+tags: vimeo, musica, bad-motherfucker, video, escape, espia
 draft: false
 post_id: blog-3515952828243908885.post-1246984210414656518
 ---

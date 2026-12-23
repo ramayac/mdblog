@@ -2,7 +2,7 @@
 title: RIP Dennis Ritchie
 date: 2011-10-13
 author: Robertux
-tags: c++, c, java, rip, programacion, dennis ritchie, unix
+tags: c++, c, java, rip, programacion, dennis-ritchie, unix
 draft: false
 post_id: blog-3515952828243908885.post-3576120161107596555
 ---

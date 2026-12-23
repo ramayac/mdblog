@@ -2,7 +2,7 @@
 title: Slingbox en El Salvador
 date: 2013-07-24
 author: Rodrigo A.
-tags: Televisión, el salvador, streaming, Slingbox
+tags: television, el-salvador, streaming, slingbox
 draft: false
 post_id: blog-3515952828243908885.post-9045290232466989616
 ---

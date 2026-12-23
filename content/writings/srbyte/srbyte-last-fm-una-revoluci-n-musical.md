@@ -2,7 +2,7 @@
 title: Last.fm, una revolución musical.
 date: 2007-03-21
 author: Rodrigo A.
-tags: musica, libre, web 2.0, free
+tags: musica, libre, web-2.0, free
 draft: false
 post_id: blog-3515952828243908885.post-7211448494017383648
 ---

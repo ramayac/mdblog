@@ -2,7 +2,7 @@
 title: Un vistazo al código de Google Chrome (Opinión)
 date: 2008-09-14
 author: Rodrigo A.
-tags: codigo, open source, software, google, libre, programador, opinion
+tags: programacion, open-source, software, google, libre, opinion
 draft: false
 post_id: blog-3515952828243908885.post-8311296546419745089
 ---

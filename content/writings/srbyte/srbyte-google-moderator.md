@@ -2,7 +2,7 @@
 title: Google Moderator
 date: 2008-09-26
 author: Rodrigo A.
-tags: google, servicio, web 2.0
+tags: google, servicio, web-2.0
 draft: false
 post_id: blog-3515952828243908885.post-8496322193693124791
 ---

@@ -2,7 +2,7 @@
 title: Screener, DvdRip, TS, KVCD... ¿Qué es todo eso?
 date: 2008-02-09
 author: Rodrigo A.
-tags: dvd, Salvadoreños, propietario, guia, educacion, bittorrent, fun, drm, interesante
+tags: dvd, salvadorenos, propietario, guia, educacion, bittorrent, drm
 draft: false
 post_id: blog-3515952828243908885.post-3864991394385198814
 ---

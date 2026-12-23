@@ -2,7 +2,7 @@
 title: Tildación y acentuación II
 date: 2010-07-20
 author: Wendy Aparicio
-tags: reglas, agil, tecnicas, escritos, aplicacion, tips, lenguaje, informacion, redacción, exposicion, conceptos, recomendado, documentacion, interesante
+tags: reglas, agil, tecnicas, escritos, aplicacion, tips, lenguaje, informacion, redaccion, exposicion, conceptos, documentacion
 draft: false
 post_id: blog-3515952828243908885.post-5262682626387303843
 ---

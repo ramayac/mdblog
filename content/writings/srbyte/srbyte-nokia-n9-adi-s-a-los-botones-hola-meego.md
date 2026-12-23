@@ -2,7 +2,7 @@
 title: Nokia N9 (Adiós a los botones, ¡Hola Meego!)
 date: 2011-06-22
 author: Rodrigo A.
-tags: nokia, n9, nokia n9
+tags: nokia, n9, nokia-n9
 draft: false
 post_id: blog-3515952828243908885.post-1609394854583218425
 ---

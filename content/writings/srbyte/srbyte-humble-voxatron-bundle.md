@@ -2,7 +2,7 @@
 title: Humble Voxatron Bundle
 date: 2011-11-02
 author: Rodrigo A.
-tags: games, humble, humble bundle, voxatron
+tags: games, humble, humble-bundle, voxatron
 draft: false
 post_id: blog-3515952828243908885.post-4730825850824856131
 ---

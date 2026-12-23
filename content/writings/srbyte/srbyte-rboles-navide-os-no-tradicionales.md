@@ -2,7 +2,7 @@
 title: Árboles Navideños No Tradicionales
 date: 2008-12-24
 author: Robertux
-tags: arbol, matematica, navidad, lego, energia, solar, año nuevo, pacman, proyector
+tags: arbol, matematica, navidad, lego, energia, solar, ano-nuevo, pacman, proyector
 draft: false
 post_id: blog-3515952828243908885.post-8395457015994463954
 ---

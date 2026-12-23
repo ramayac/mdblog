@@ -2,7 +2,7 @@
 title: Energia Renovable y Barata Para las Fiestas
 date: 2008-12-15
 author: Robertux
-tags: luz, tecnologia, green, buscar, dinero, energia, economia, solar, año nuevo
+tags: luz, tecnologia, green, dinero, energia, economia, solar, ano-nuevo
 draft: false
 post_id: blog-3515952828243908885.post-1474971236922812077
 ---

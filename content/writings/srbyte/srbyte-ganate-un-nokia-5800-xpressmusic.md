@@ -2,7 +2,7 @@
 title: ¡Ganate un Nokia 5800 XpressMusic!
 date: 2009-06-17
 author: Rodrigo A.
-tags: nokia, el salvador, nokia 5800, 5800
+tags: nokia, el-salvador, nokia-5800, 5800
 draft: false
 post_id: blog-3515952828243908885.post-3909528218121138616
 ---

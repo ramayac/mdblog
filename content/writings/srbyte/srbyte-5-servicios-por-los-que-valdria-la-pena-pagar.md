@@ -2,7 +2,7 @@
 title: 5 Servicios por los Que Valdria la Pena Pagar
 date: 2008-09-07
 author: Rodrigo A.
-tags: codigo, software, im, wordpress, flicrk, blogger, google, blog, last.fm, skype, limitar, util, voip, recomendado, diseño, web 2.0, free, rapidshare, fotos
+tags: programacion, software, im, wordpress, flickr, blogger, google, blog, last.fm, skype, limitar, voip, diseno, web-2.0, free, rapidshare, fotografia
 draft: false
 post_id: blog-3515952828243908885.post-5131587172520738696
 ---

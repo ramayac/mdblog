@@ -2,7 +2,7 @@
 title: Asegura tus Sitios Web con OWASP
 date: 2011-12-16
 author: Robertux
-tags: XSS, programacion, java, seguridad
+tags: xss, programacion, java, seguridad
 draft: false
 post_id: blog-3515952828243908885.post-5224065773591661222
 ---

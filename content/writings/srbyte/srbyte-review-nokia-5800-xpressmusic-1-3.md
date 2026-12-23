@@ -2,7 +2,7 @@
 title: Review Nokia 5800 XpressMusic (1/3)
 date: 2009-06-08
 author: Rodrigo A.
-tags: nokia, review, nokia 5800, 5800
+tags: nokia, review, nokia-5800, 5800
 draft: false
 post_id: blog-3515952828243908885.post-2972176669042049213
 ---

@@ -61,6 +61,8 @@ func main() {
 		runLintLinks(cfg)
 	case "content-count":
 		runContentCount(cfg)
+	case "tags":
+		runTags(cfg, os.Args[2:])
 	case "version":
 		fmt.Printf("mdblog %s (%s) built %s\n", version, commit, date)
 	default:
@@ -84,6 +86,7 @@ func printUsage() {
 	fmt.Println("  request        Simulate a GET request to a relative URL and print to stdout")
 	fmt.Println("  lint-links     Verify all internal post/page markdown links resolve successfully")
 	fmt.Println("  content-count  Show a treeview directory listing of markdown file counts")
+	fmt.Println("  tags           Analyze corpus word/tag stats and preview or apply tag cleanup")
 	fmt.Println("  version        Print version information")
 }
 

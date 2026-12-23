@@ -2,7 +2,7 @@
 title: Algunos consejos para el uso de Zoom
 date: 2008-12-12
 author: Wendy Aparicio
-tags: agil, tecnicas, curioso, fotografía, personal, video, divertido, cine, informacion, recomendado, educacion, fotos
+tags: agil, tecnicas, fotografia, personal, video, cine, informacion, educacion
 draft: false
 post_id: blog-3515952828243908885.post-3811696505705140241
 ---

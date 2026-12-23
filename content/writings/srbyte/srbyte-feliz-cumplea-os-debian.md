@@ -2,7 +2,7 @@
 title: Feliz Cumpleaños Debian!
 date: 2008-08-16
 author: Robertux
-tags: ubuntu, computadoras, gnu, informatico, tecnologia, evento, desktop, geek, debian, linux, recomendado, programacion, free, day, internet, interesante
+tags: ubuntu, computadoras, gnu, informatico, tecnologia, evento, desktop, geek, debian, linux, programacion, free, internet
 draft: false
 post_id: blog-3515952828243908885.post-5743602935186279806
 ---

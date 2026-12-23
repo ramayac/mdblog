@@ -2,7 +2,7 @@
 title: Alternativas Libres: Encuentralas Tu Mismo
 date: 2008-10-28
 author: Rodrigo A.
-tags: 2d, open source, herramienta, buscar, animacion, diseño, libre, free, anime, flash
+tags: 2d, open-source, herramienta, animacion, diseno, libre, free, anime, flash
 draft: false
 post_id: blog-3515952828243908885.post-815902414223276064
 ---

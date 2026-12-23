@@ -2,7 +2,7 @@
 title: Ciencia Ficción: Despertando la imaginación
 date: 2009-09-10
 author: Rodrigo A.
-tags: entrenamiento, cineastas, cine, bienvenida, animacion
+tags: entrenamiento, cine, bienvenida, animacion
 draft: false
 post_id: blog-3515952828243908885.post-4429750853420929454
 ---

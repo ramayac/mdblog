@@ -2,7 +2,7 @@
 title: Tildación y Acentuación I
 date: 2010-03-08
 author: Wendy Aparicio
-tags: texto, lenguaje, herramienta, redacción, agil
+tags: texto, lenguaje, herramienta, redaccion, agil
 draft: false
 post_id: blog-3515952828243908885.post-7649224212799121950
 ---

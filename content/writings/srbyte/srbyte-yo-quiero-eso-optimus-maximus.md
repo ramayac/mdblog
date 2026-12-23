@@ -2,7 +2,7 @@
 title: Yo quiero ESO! ... OPTIMUS MAXIMUS
 date: 2008-02-24
 author: Rodrigo A.
-tags: apple, tecnologia, fantastico, geek, gadget, computadoras, interesante
+tags: apple, tecnologia, geek, gadget, computadoras
 draft: false
 post_id: blog-3515952828243908885.post-2657622383134251371
 ---

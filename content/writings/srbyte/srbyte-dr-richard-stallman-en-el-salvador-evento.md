@@ -2,7 +2,7 @@
 title: Dr. Richard Stallman en El Salvador [EVENTO]
 date: 2013-06-06
 author: Rodrigo A.
-tags: UGB, uca, video conferencia, dr richard stallman, free software foundation, stallman
+tags: ugb, uca, video-conferencia, dr-richard-stallman, free-software-foundation, stallman
 draft: false
 post_id: blog-3515952828243908885.post-3151236521963899454
 ---

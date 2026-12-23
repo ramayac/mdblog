@@ -2,7 +2,7 @@
 title: Youtube Live!
 date: 2008-11-29
 author: Robertux
-tags: youtube, entrenamiento, evento, streaming, video, web 2.0, fun, internet, live, interesante
+tags: youtube, entrenamiento, evento, streaming, video, web-2.0, internet, live
 draft: false
 post_id: blog-3515952828243908885.post-7787899773040694351
 ---
