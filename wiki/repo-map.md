@@ -149,6 +149,11 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 - This means post Markdown files are published by being committed and pushed to `master`, not by being uploaded directly to the running server.
 - The automatic push trigger is scoped to `content/**/*.md`; other Markdown locations such as `pages/` are not covered by that push-path filter and therefore do not use the same automatic publish trigger unless deployment is initiated through another path such as a release.
 
+## CI Pipeline
+
+- `.github/workflows/ci.yml` calls the central reusable workflow `ramayac/go-ci/.github/workflows/go-ci.yml` (`v1.2.1`), which runs `ci / verify`, `ci / govulncheck`, and `ci / security`, alongside the local `layout-lint` job.
+- `ci.yml` explicitly sets `runs-on: 'ubuntu-latest'` instead of `go-ci`'s default `ubuntu-slim`. On `ubuntu-slim` (1 vCPU, 15-minute job cap), `go build ./...` plus `CGO_ENABLED=1 go test -race ./...` can exceed 15 minutes under runner load; `ubuntu-latest` is free on public repos and finishes `ci / verify` in under 1 minute.
+
 ## Content and Persistence Model
 
 - MDBlog has no database because its source of truth is the repository content itself: posts are Markdown files under `content/`, standalone pages are Markdown files under `pages/`, and runtime settings live in `config.toml`.
