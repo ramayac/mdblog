@@ -118,7 +118,7 @@ new-post: ## Scaffold a new post: make new-post TITLE="title" [CATEGORY=slug] [T
 	@if [ -f "$(FILE)" ]; then \
 		echo "File already exists: $(FILE)"; exit 1; \
 	fi
-	@printf -- '---\ntitle: $(TITLE)\ndate: $(DATE)\nauthor: $(AUTHOR)\ntags: $(TAGS)\ndescription: \n---\n\n# $(TITLE)\n' > "$(FILE)"
+	@printf -- '---\ntitle: $(TITLE)\ndate: $(DATE)\nauthor: $(AUTHOR)\ntags: $(TAGS)\ndescription: \n---\n\n' > "$(FILE)"
 	@echo "Created: $(FILE)"
 
 # ── Wiki (powered by wiki-engine) ───────────────────────────────────────────

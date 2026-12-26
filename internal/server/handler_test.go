@@ -792,3 +792,101 @@ func TestStatsEndpoint_ReadOnlyAndHead(t *testing.T) {
 		t.Errorf("HEAD /api/stats expected empty body, got %q", w.Body.String())
 	}
 }
+
+func TestUnifiedUIBlocksAndTemplateFixes(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.MetaTags = []config.MetaTag{{Name: "msvalidate.01", Content: "TEST_TOKEN"}}
+	h.cfg.Labels.FeedTitle = "Feed Archive"
+	h.cfg.Labels.FeedSubtitle = "Subscribe in your reader"
+	h.cfg.Labels.TagsLabel = "Topics:"
+	h.cfg.Labels.ThemeToggle = "Change Theme"
+	// Rebuild handler so templates & precomputed fields use updated config
+	h = New(h.cfg, h.b)
+
+	routes := []struct {
+		path       string
+		wantStatus int
+	}{
+		{"/", http.StatusOK},
+		{"/content/projects/", http.StatusOK},
+		{"/content/srbyte/", http.StatusOK},
+		{"/content/does-not-exist", http.StatusNotFound},
+		{"/content/srbyte/linux-commands", http.StatusOK},
+		{"/pages/about", http.StatusOK},
+		{"/?search=1", http.StatusOK},
+		{"/?q=linux", http.StatusOK},
+		{"/feed", http.StatusOK},
+	}
+
+	for _, r := range routes {
+		w := get(h, r.path)
+		if w.Code != r.wantStatus {
+			t.Fatalf("GET %s: status = %d, want %d", r.path, w.Code, r.wantStatus)
+		}
+		body := w.Body.String()
+		if got := strings.Count(body, `<main class="main-content">`); got != 1 {
+			t.Errorf("GET %s: <main class=\"main-content\"> count = %d, want 1", r.path, got)
+		}
+		if got := strings.Count(body, `<header class="page-header">`); got != 1 {
+			t.Errorf("GET %s: <header class=\"page-header\"> count = %d, want 1", r.path, got)
+		}
+		if got := strings.Count(body, `<h1 class="page-title">`); got != 1 {
+			t.Errorf("GET %s: <h1 class=\"page-title\"> count = %d, want 1", r.path, got)
+		}
+		if strings.Contains(body, "</a> | <") || strings.Contains(body, "</details> | <") {
+			t.Errorf("GET %s: menu should not contain hardcoded ' | ' pipe text nodes", r.path)
+		}
+		if !strings.Contains(body, `<meta name="msvalidate.01" content="TEST_TOKEN">`) {
+			t.Errorf("GET %s: missing configured meta_tags entry", r.path)
+		}
+		if !strings.Contains(body, `aria-label="Change Theme"`) {
+			t.Errorf("GET %s: missing localized theme toggle aria-label", r.path)
+		}
+	}
+
+	// Verify /feed re-enabled header
+	feedBody := get(h, "/feed").Body.String()
+	if !strings.Contains(feedBody, "Feed Archive") || !strings.Contains(feedBody, "Subscribe in your reader") {
+		t.Errorf("/feed should render FeedTitle and FeedSubtitle in page_header")
+	}
+
+	// Verify clickable post tags and custom TagsLabel
+	postBody := get(h, "/content/srbyte/srbyte-12-34-56-7-8-9-y-el-tiempo").Body.String()
+	if !strings.Contains(postBody, `<strong>Topics:</strong>`) {
+		t.Errorf("post should render configured TagsLabel")
+	}
+	if !strings.Contains(postBody, `<a href="/?q=linux" class="tag">linux</a>`) {
+		t.Errorf("post tags should link to search query /?q=linux, got:\n%s", postBody)
+	}
+	if !strings.Contains(postBody, `January 1, 2008`) {
+		t.Errorf("post should format date with human-readable default January 2, 2006")
+	}
+}
+
+func TestUncategorizedPostShowsDateAndCustomDisplayDateFormat(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.ShowUncategorized = true
+	h.cfg.DisplayDateFormat = "Jan 2, 2006"
+
+	rootPost := "---\ntitle: Root Note\ndate: 2026-05-04\nauthor: Rodrigo Amaya\n---\nHello root."
+	if err := os.WriteFile(filepath.Join(h.cfg.PostsDir, "root-note.md"), []byte(rootPost), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := buildindex.Build(h.cfg); err != nil {
+		t.Fatal(err)
+	}
+	b := blog.New(h.cfg)
+	h = New(h.cfg, b)
+
+	w := get(h, "/content/root-note")
+	if w.Code != http.StatusOK {
+		t.Fatalf("GET /content/root-note: status = %d, want 200", w.Code)
+	}
+	body := w.Body.String()
+	if !strings.Contains(body, `<time class="post-date" datetime="2026-05-04">May 4, 2026</time>`) {
+		t.Errorf("uncategorized post must render formatted date with DisplayDateFormat, got:\n%s", body)
+	}
+	if strings.Contains(body, `post-category`) {
+		t.Errorf("uncategorized post should not render post-category link")
+	}
+}

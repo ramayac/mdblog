@@ -70,7 +70,7 @@ body {
 
 .main-content {
     flex: 1;
-    padding: 2rem 0;
+    padding: 0 0 2rem;
 }
 
 /* ── Typography ────────────────────────────────────────────────────────── */
@@ -243,7 +243,7 @@ a:hover {
     font-size: 0.9rem;
 }
 
-.post-category + .post-author::before {
+.post-author:not(:first-child)::before {
     content: " · ";
     margin: 0 0.15rem;
 }
@@ -261,23 +261,27 @@ a:hover {
     margin-top: 0.5rem;
 }
 
-/* ── Single Post & Standalone Page ─────────────────────────────────────── */
+/* ── Unified Page Header & Single Post / Standalone Page ───────────────── */
 .post { max-width: none; }
 
-.post-header {
+.page-header {
     margin-bottom: 2rem;
     text-align: center;
     border-bottom: 1px solid var(--color-border);
     padding-bottom: 1.5rem;
 }
 
-.post-header .post-title {
+.page-title {
     font-size: 2.5rem;
-    margin-bottom: 1rem;
+    margin: 0 0 0.75rem;
     color: var(--color-heading);
 }
 
-.page-description {
+.page-header > :last-child {
+    margin-bottom: 0;
+}
+
+.page-subtitle {
     margin: 0;
     font-family: var(--ui-font);
     color: var(--color-text-muted);
@@ -311,6 +315,12 @@ a:hover {
     border-radius: 4px;
     font-size: 0.8rem;
     margin: 0.25rem 0.5rem 0.25rem 0;
+    text-decoration: none;
+}
+
+.tag:hover {
+    color: var(--color-primary);
+    text-decoration: none;
 }
 
 .post-navigation {
@@ -441,7 +451,7 @@ blockquote {
     color: var(--color-text);
 }
 
-.category-card h3 {
+.category-card h2 {
     margin: 0 0 0.25rem;
     color: var(--color-heading);
     font-size: 1.15rem;
@@ -526,7 +536,7 @@ blockquote {
 
 .feed-subscribe-text { flex: 1; min-width: 0; }
 
-.feed-subscribe-card h3 {
+.feed-subscribe-card h2 {
     margin: 0 0 0.25rem;
     font-size: 1rem;
     font-weight: 700;
@@ -624,7 +634,7 @@ blockquote {
 /* ── Responsive ────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
     .container { padding: 0 15px; }
-    .post-header .post-title { font-size: 2rem; }
+    .page-title { font-size: 2rem; }
     .pagination { flex-direction: column; gap: 1rem; }
     .pagination-info { order: 1; }
     .pagination-link { width: 100%; text-align: center; }

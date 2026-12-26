@@ -1,44 +1,23 @@
-<h2 class="category-title">
-    {{ .Config.Labels.SearchTitle }}
-    {{ if .Config.Labels.SearchDescription }}
-        <br><small>{{ .Config.Labels.SearchDescription }}</small>
-    {{ end }}
-</h2>
+{{ template "page_header" (pageHeader .Config.Labels.SearchTitle .Config.Labels.SearchDescription) }}
 
-<main class="main-content">
-    <form action="/" method="GET" class="standalone-search-form">
-        <input type="text" name="q" value="{{ .Query }}" placeholder="{{ .Config.Labels.SearchPlaceholder }}" required autofocus>
-        <button type="submit">{{ .Config.Labels.SearchButton }}</button>
-    </form>
-    {{ if .Query }}
-    <p class="search-results-summary">{{ printf .Config.Labels.SearchShowingResults .Query }}</p>
-    {{ end }}
+<form action="/" method="GET" class="standalone-search-form">
+    <input type="text" name="q" value="{{ .Query }}" placeholder="{{ .Config.Labels.SearchPlaceholder }}" required autofocus>
+    <button type="submit">{{ .Config.Labels.SearchButton }}</button>
+</form>
+{{ if .Query }}
+<p class="search-results-summary">{{ printf .Config.Labels.SearchShowingResults .Query }}</p>
+{{ end }}
 
-    {{ if not .Query }}
-    <div class="no-posts">
-        <p>{{ .Config.Labels.SearchEmptyQuery }}</p>
-    </div>
-    {{ else if not .Posts }}
-    <div class="no-posts">
-        <p>{{ .Config.Labels.SearchNoResults }}</p>
-    </div>
-    {{ else }}
-    <div class="posts-grid">
-        {{ range .Posts }}
-        {{ template "post_preview" (postPreviewData . $.CategorySlug $.Config) }}
-        {{ end }}
-    </div>
+{{ if not .Query }}
+{{ template "empty_state" .Config.Labels.SearchEmptyQuery }}
+{{ else if not .Posts }}
+{{ template "empty_state" .Config.Labels.SearchNoResults }}
+{{ else }}
+<div class="posts-grid">
+    {{- range .Posts }}
+    {{ template "post_preview" (postPreviewData . $.CategorySlug $.Config) }}
+    {{- end }}
+</div>
 
-    {{ if gt .Pagination.Total 1 }}
-    <nav class="pagination">
-        {{ if .Pagination.HasPrev }}
-        <a href="?q={{ .Query | urlquery }}&page={{ .Pagination.Prev }}" class="pagination-link prev">{{ .Config.Labels.PaginationPrev }}</a>
-        {{ end }}
-        <span class="pagination-info">{{ printf .Config.Labels.PageIndicator .Pagination.Current .Pagination.Total }}</span>
-        {{ if .Pagination.HasNext }}
-        <a href="?q={{ .Query | urlquery }}&page={{ .Pagination.Next }}" class="pagination-link next">{{ .Config.Labels.PaginationNext }}</a>
-        {{ end }}
-    </nav>
-    {{ end }}
-    {{ end }}
-</main>
+{{ template "pagination" (paginationData .Pagination (searchPagePrefix .Query) .Config) }}
+{{ end }}

@@ -1,41 +1,37 @@
-<!--<h2 class="category-title">{{ .Config.Labels.FeedTitle }}<br><small>{{ .Config.Labels.FeedSubtitle }}</small></h2>-->
+{{ template "page_header" (pageHeader (.Config.Labels.FeedTitle | defaultStr "RSS Feed") .Config.Labels.FeedSubtitle) }}
 
-<main class="main-content">
-    <div class="feed-subscribe-card">
-        <div class="feed-subscribe-text">
-            <h3>{{ .Config.Labels.FeedSubscribeHeading }}</h3>
-            <p>{{ .Config.Labels.FeedSubscribeDesc }}</p>
-        </div>
-        <a href="/feed.xml" class="feed-subscribe-link" title="{{ .Config.Labels.FeedSubscribeHeading }}">{{ .Config.Labels.FeedSubscribeLink }}</a>
+<div class="feed-subscribe-card">
+    <div class="feed-subscribe-text">
+        <h2>{{ .Config.Labels.FeedSubscribeHeading }}</h2>
+        <p>{{ .Config.Labels.FeedSubscribeDesc }}</p>
     </div>
+    <a href="/feed.xml" class="feed-subscribe-link" title="{{ .Config.Labels.FeedSubscribeHeading }}">{{ .Config.Labels.FeedSubscribeLink }}</a>
+</div>
 
-    {{ if not .Posts }}
-    <div class="no-posts">
-        <p>{{ .Config.Labels.FeedNoPosts }}</p>
-    </div>
-    {{ else }}
-    <table class="feed-table">
-        <thead>
-            <tr>
-                <th>{{ .Config.Labels.FeedColDate }}</th>
-                <th>{{ .Config.Labels.FeedColCategory }}</th>
-                <th>{{ .Config.Labels.FeedColTitle }}</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{ range .Posts }}
-            <tr>
-                <td class="feed-date">{{ formatDate .Date }}</td>
-                <td class="feed-category">
-                    {{ if .Category }}<a href="/content/{{ .Category.Folder }}/">{{ .Category.BlogName }}</a>{{ end }}
-                </td>
-                <td class="feed-title">
-                    <a href="/content/{{ if .Category }}{{ .Category.Folder }}/{{ end }}{{ .Slug }}">{{ .Title }}</a>
-                </td>
-            </tr>
-            {{ end }}
-        </tbody>
-    </table>
-    <p class="feed-cap-note">{{ .Config.Labels.FeedCapNote }}</p>
-    {{ end }}
-</main>
+{{ if not .Posts }}
+{{ template "empty_state" .Config.Labels.FeedNoPosts }}
+{{ else }}
+<table class="feed-table">
+    <thead>
+        <tr>
+            <th>{{ .Config.Labels.FeedColDate }}</th>
+            <th>{{ .Config.Labels.FeedColCategory }}</th>
+            <th>{{ .Config.Labels.FeedColTitle }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{- range .Posts }}
+        <tr>
+            <td class="feed-date">{{ formatDate .Date }}</td>
+            <td class="feed-category">
+                {{ if .Category }}<a href="/content/{{ .Category.Folder }}/">{{ .Category.BlogName }}</a>{{ end }}
+            </td>
+            <td class="feed-title">
+                <a href="/content/{{ if .Category }}{{ .Category.Folder }}/{{ end }}{{ .Slug }}">{{ .Title }}</a>
+            </td>
+        </tr>
+        {{- end }}
+    </tbody>
+</table>
+<p class="feed-cap-note">{{ .Config.Labels.FeedCapNote }}</p>
+{{ end }}

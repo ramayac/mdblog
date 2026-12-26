@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ .Config.Lang }}">
 <head>
-    <meta name="msvalidate.01" content="77626057D6C61262BC210849436DAEC1" />
+    {{- range .Config.MetaTags }}
+    <meta name="{{ .Name }}" content="{{ .Content }}">
+    {{- end }}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ .PageTitle }}</title>
@@ -30,8 +32,7 @@
 <div class="container">
     <nav class="site-menu">
         <div class="menu-links">
-            {{- range $i, $item := .Menu -}}
-            {{- if $i }} | {{ end -}}
+            {{- range $item := .Menu -}}
             {{- if $item.SubItems -}}
             <details class="nav-dropdown" name="nav-dropdown">
                 <summary class="nav-dropdown-btn">{{ $item.Label }} ▾</summary>
@@ -45,11 +46,14 @@
             <a href="{{ $item.URL }}">{{ $item.Label }}</a>
             {{- end -}}
             {{- end -}}
-            {{- if .Menu }} | {{ end -}}<a href="/?search=1" title="{{ .Config.Labels.SearchTitle }}" class="search-btn">🔍</a> | <button type="button" class="theme-toggle" title="Switch Theme" aria-label="Switch Theme">🌓</button>
+            <a href="/?search=1" title="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" aria-label="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" class="search-btn">🔍</a>
+            <button type="button" class="theme-toggle" title="{{ .Config.Labels.ThemeToggle | defaultStr "Switch Theme" }}" aria-label="{{ .Config.Labels.ThemeToggle | defaultStr "Switch Theme" }}">🌓</button>
         </div>
     </nav>
 
-    {{ .Content }}
+    <main class="main-content">
+        {{ .Content }}
+    </main>
 
     <footer class="site-footer">
         {{ if .FooterHTML }}{{ .FooterHTML }}{{ end }}

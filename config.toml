@@ -10,10 +10,15 @@ uncategorized_label    = "General"
 show_render_time       = true
 posts_dir              = "content"
 pages_dir              = "pages"
-post_index_file        = "content/content.index.json"
-date_format            = "2006-01-02"
+post_index_file          = "content/content.index.json"
+date_format              = "2006-01-02"
+display_date_format      = "January 2, 2006"
 default_meta_description = "Personal blog and thoughts of @ramayac."
-css_theme              = "assets/css/simple.style.css"
+css_theme                = "assets/css/simple.style.css"
+
+[[meta_tags]]
+name    = "msvalidate.01"
+content = "77626057D6C61262BC210849436DAEC1"
 
 [csp]
 enabled = true
@@ -135,6 +140,9 @@ pagination_next        = "Older Posts →"
 page_indicator         = "Page %d of %d"
 author_by              = "By %s"
 posted_on              = "on %s"
+posted_in              = "in"
+tags_label             = "Tags:"
+theme_toggle           = "Switch Theme"
 search_title           = "Search"
 search_description     = "Search all posts for specific keywords or topics."
 search_placeholder     = "What are you looking for?"
