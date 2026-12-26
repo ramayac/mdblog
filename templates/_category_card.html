@@ -1,0 +1,7 @@
+{{ define "category_card" }}
+<a href="/content/{{ .Category.Folder }}/" class="category-card">
+    <h2>{{ .Category.BlogName }}</h2>
+    {{- if .Category.HeaderContent }}<p>{{ .Category.HeaderContent }}</p>{{ end }}
+    <span class="post-count">{{ .Category.Count }} {{ .Config.Labels.PostsLabel | defaultStr "posts" }}</span>
+</a>
+{{ end }}

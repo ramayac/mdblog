@@ -79,14 +79,17 @@ input:focus-visible {
     font-size: 0.925rem;
     font-weight: 600;
     color: var(--color-heading);
-    padding: 0.25rem 0.45rem;
-    margin: 0 0.05rem;
+    padding: 0.2rem 0.65rem;
+    margin: 0;
     border-radius: 0;
 }
 
-.site-menu .menu-links > a:first-child {
+.site-menu .menu-links > :first-child {
     padding-left: 0;
-    margin-left: 0;
+}
+
+.site-menu .menu-links > :not(:first-child) {
+    border-left: 1px solid var(--color-divider);
 }
 
 .site-menu a:hover,
@@ -127,39 +130,36 @@ input:focus-visible {
     text-decoration: underline;
 }
 
-/* ── Page & Section Headings ───────────────────────────────────────────── */
-.blog-title,
-.category-title {
-    padding: 0 0 1.5rem;
+/* ── Unified Page Header ───────────────────────────────────────────────── */
+.page-header {
+    text-align: left;
+    padding: 0 0 1.4rem;
     border-bottom: 1px solid var(--color-divider);
     margin: 0 0 1.75rem;
 }
 
-.blog-title h2,
-.category-title {
+.page-title {
     font-family: var(--body-font);
     font-size: clamp(1.85rem, 3.5vw, 2.35rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--color-heading);
-    margin-top: 0;
+    margin: 0 0 0.5rem;
 }
 
-.blog-title h2 {
-    margin: 0;
-}
-
-.blog-title h2 small,
-.category-title small {
-    display: block;
+.page-subtitle {
     font-family: var(--ui-font);
     font-size: 0.975rem;
     font-weight: 400;
     letter-spacing: 0;
     color: var(--color-text-muted);
-    margin-top: 0.45rem;
+    margin: 0;
     line-height: 1.5;
+}
+
+.page-header .post-meta {
+    margin: 0;
 }
 
 .index-content {
@@ -203,14 +203,14 @@ input:focus-visible {
     background-color: var(--color-surface);
 }
 
-.category-card h3 {
+.category-card h2 {
     font-family: var(--body-font);
     font-size: 1.15rem;
     font-weight: 600;
     margin: 0 0 0.3rem;
 }
 
-.category-card:hover h3 {
+.category-card:hover h2 {
     text-decoration: underline;
 }
 
@@ -280,34 +280,6 @@ input:focus-visible {
 /* ── Single Post & Standalone Page (flush with container) ──────────────── */
 .post {
     width: 100%;
-}
-
-.post-header {
-    text-align: left;
-    border-bottom: 1px solid var(--color-divider);
-    padding: 0 0 1.4rem;
-    margin: 0 0 1.75rem;
-}
-
-.post-header .post-title {
-    font-family: var(--body-font);
-    font-size: clamp(1.85rem, 3.5vw, 2.35rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 0 0 0.6rem;
-}
-
-.post-header .post-meta {
-    margin: 0;
-}
-
-.page-description {
-    font-family: var(--ui-font);
-    font-size: 0.975rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    margin: 0;
 }
 
 .post-content {
@@ -452,6 +424,11 @@ pre {
     font-family: var(--ui-font);
     font-size: 0.8rem;
     padding: 0.18rem 0.5rem;
+}
+
+.tag:hover {
+    border-color: var(--color-heading);
+    color: var(--color-heading);
 }
 
 /* ── Flat Hairline Buttons (klauria.tech .demos style) ─────────────────── */

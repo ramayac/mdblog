@@ -1,0 +1,13 @@
+{{ define "pagination" }}
+{{- if gt .Pagination.Total 1 }}
+<nav class="pagination">
+    {{- if .Pagination.HasPrev }}
+    <a href="{{ .URLPrefix }}{{ .Pagination.Prev }}" class="pagination-link prev">{{ .Config.Labels.PaginationPrev }}</a>
+    {{- end }}
+    <span class="pagination-info">{{ printf .Config.Labels.PageIndicator .Pagination.Current .Pagination.Total }}</span>
+    {{- if .Pagination.HasNext }}
+    <a href="{{ .URLPrefix }}{{ .Pagination.Next }}" class="pagination-link next">{{ .Config.Labels.PaginationNext }}</a>
+    {{- end }}
+</nav>
+{{- end }}
+{{ end }}

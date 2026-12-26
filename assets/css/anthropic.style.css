@@ -87,40 +87,32 @@ button {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* ── Page & Section Headings (.blog-title h2 + .category-title) ────────── */
-.blog-title {
-    padding: 3rem 0 2rem;
+/* ── Unified Page Header ───────────────────────────────────────────────── */
+.page-header {
+    text-align: left;
+    padding: 0.5rem 0 2rem;
     border-bottom: 1px solid var(--color-border);
     margin-bottom: 2.5rem;
 }
 
-.blog-title h2,
-.category-title {
+.page-title {
     font-family: var(--ui-font);
     font-size: 2.5rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--color-heading);
     line-height: 1.15;
-    margin: 0;
+    margin: 0 0 0.6rem;
 }
 
-.category-title {
-    padding: 3rem 0 2rem;
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: 2.5rem;
-}
-
-.blog-title h2 small,
-.category-title small {
-    display: block;
+.page-subtitle {
     font-family: var(--ui-font);
     font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0;
     font-style: italic;
     color: var(--color-text-muted);
-    margin-top: 0.5rem;
+    margin: 0;
 }
 
 .index-content {
@@ -175,7 +167,7 @@ button {
     z-index: 1;
 }
 
-.category-card h3,
+.category-card h2,
 .post-title {
     font-family: var(--ui-font);
     font-size: 1.1rem;
@@ -218,25 +210,6 @@ button {
 }
 
 /* ── Single Post & Prose ───────────────────────────────────────────────── */
-.post-header {
-    text-align: left;
-    padding-bottom: 2rem;
-    margin-bottom: 2.5rem;
-}
-
-.post-header .post-title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 1rem;
-}
-
-.page-description {
-    font-style: italic;
-    margin: -0.25rem 0 0;
-}
-
 .post-content {
     font-size: 1.075rem;
 }
@@ -306,7 +279,7 @@ blockquote {
     padding: 1.5rem 1.75rem;
 }
 
-.feed-subscribe-card h3 { letter-spacing: -0.02em; }
+.feed-subscribe-card h2 { letter-spacing: -0.02em; }
 .feed-subscribe-link { font-size: 0.8rem; letter-spacing: 0.02em; }
 
 .site-footer {
@@ -316,9 +289,7 @@ blockquote {
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-    .blog-title h2,
-    .category-title,
-    .post-header .post-title { font-size: 1.85rem; }
+    .page-title { font-size: 1.85rem; }
     .category-cards { grid-template-columns: 1fr; gap: 1rem; }
     .category-card { min-height: auto; }
 }

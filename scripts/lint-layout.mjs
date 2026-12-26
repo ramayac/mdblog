@@ -116,7 +116,7 @@ try {
             cspViolations: window.__cspViolations || [],
             menu: rect('.site-menu'),
             footer: rect('.site-footer'),
-            header: rect('.post-header') || rect('.blog-title') || rect('.category-title'),
+            header: rect('.page-header'),
             postNav: rect('.post-navigation'),
             contentRect: rect('.post-content'),
             contentFontSize: contentStyle ? parseFloat(contentStyle.fontSize) : null,

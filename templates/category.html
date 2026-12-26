@@ -1,42 +1,21 @@
-<h2 class="category-title">
-    {{ .CurrentCategory.BlogName }}
-    {{ if .CurrentCategory.HeaderContent }}<br><small>{{ .CurrentCategory.HeaderContent }}</small>{{ end }}
-</h2>
+{{ template "page_header" (pageHeader .CurrentCategory.BlogName .CurrentCategory.HeaderContent) }}
 
-<main class="main-content">
-    {{ if .SubCategories }}
-    <div class="category-cards subcategories-grid">
-        {{ range .SubCategories }}
-        <a href="/content/{{ .Folder }}/" class="category-card">
-            <h3>{{ .BlogName }}</h3>
-            {{ if .HeaderContent }}<p>{{ .HeaderContent }}</p>{{ end }}
-            <span class="post-count">{{ .Count }} {{ $.Config.Labels.PostsLabel | defaultStr "posts" }}</span>
-        </a>
-        {{ end }}
-    </div>
-    {{ end }}
+{{ if .SubCategories }}
+<div class="category-cards subcategories-grid">
+    {{- range .SubCategories }}
+    {{ template "category_card" (categoryCardData . $.Config) }}
+    {{- end }}
+</div>
+{{ end }}
 
-    {{ if and (not .Posts) (not .SubCategories) }}
-    <div class="no-posts">
-        <p>{{ .Config.Labels.NoPostsInCategory }}</p>
-    </div>
-    {{ else if .Posts }}
-    <div class="posts-grid">
-        {{ range .Posts }}
-        {{ template "post_preview" (postPreviewData . $.CategorySlug $.Config) }}
-        {{ end }}
-    </div>
+{{ if and (not .Posts) (not .SubCategories) }}
+{{ template "empty_state" .Config.Labels.NoPostsInCategory }}
+{{ else if .Posts }}
+<div class="posts-grid">
+    {{- range .Posts }}
+    {{ template "post_preview" (postPreviewData . $.CategorySlug $.Config) }}
+    {{- end }}
+</div>
 
-    {{ if gt .Pagination.Total 1 }}
-    <nav class="pagination">
-        {{ if .Pagination.HasPrev }}
-        <a href="/content/{{ .CurrentCategory.Folder }}/?page={{ .Pagination.Prev }}" class="pagination-link prev">{{ .Config.Labels.PaginationPrev }}</a>
-        {{ end }}
-        <span class="pagination-info">{{ printf .Config.Labels.PageIndicator .Pagination.Current .Pagination.Total }}</span>
-        {{ if .Pagination.HasNext }}
-        <a href="/content/{{ .CurrentCategory.Folder }}/?page={{ .Pagination.Next }}" class="pagination-link next">{{ .Config.Labels.PaginationNext }}</a>
-        {{ end }}
-    </nav>
-    {{ end }}
-    {{ end }}
-</main>
+{{ template "pagination" (paginationData .Pagination (categoryPagePrefix .CurrentCategory.Folder) .Config) }}
+{{ end }}

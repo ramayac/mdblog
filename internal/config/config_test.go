@@ -362,3 +362,60 @@ func TestConfigURLHelpers(t *testing.T) {
 		t.Errorf("PostPath('', root-post) = %q, want /content/root-post", got)
 	}
 }
+
+func TestLoad_DisplayDateFormatAndMetaTags(t *testing.T) {
+	// Default display_date_format when unset
+	tmpDefault := filepath.Join(t.TempDir(), "config.toml")
+	if err := os.WriteFile(tmpDefault, []byte(`blog_name = "Test"`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	cfgDefault, err := Load(tmpDefault)
+	if err != nil {
+		t.Fatalf("Load default failed: %v", err)
+	}
+	if cfgDefault.DateFormat != "2006-01-02" {
+		t.Errorf("DateFormat = %q, want 2006-01-02", cfgDefault.DateFormat)
+	}
+	if cfgDefault.DisplayDateFormat != "January 2, 2006" {
+		t.Errorf("DisplayDateFormat default = %q, want 'January 2, 2006'", cfgDefault.DisplayDateFormat)
+	}
+	if len(cfgDefault.MetaTags) != 0 {
+		t.Errorf("MetaTags default len = %d, want 0", len(cfgDefault.MetaTags))
+	}
+
+	// Custom display_date_format, meta_tags, and new labels
+	customTOML := `
+blog_name = "Test"
+display_date_format = "Jan 2, 2006"
+
+[[meta_tags]]
+name = "msvalidate.01"
+content = "ABC123"
+
+[[meta_tags]]
+name = "google-site-verification"
+content = "XYZ789"
+
+[labels]
+posted_in = "under"
+tags_label = "Topics:"
+theme_toggle = "Toggle Mode"
+`
+	tmpCustom := filepath.Join(t.TempDir(), "config.toml")
+	if err := os.WriteFile(tmpCustom, []byte(customTOML), 0644); err != nil {
+		t.Fatal(err)
+	}
+	cfgCustom, err := Load(tmpCustom)
+	if err != nil {
+		t.Fatalf("Load custom failed: %v", err)
+	}
+	if cfgCustom.DisplayDateFormat != "Jan 2, 2006" {
+		t.Errorf("DisplayDateFormat = %q, want 'Jan 2, 2006'", cfgCustom.DisplayDateFormat)
+	}
+	if len(cfgCustom.MetaTags) != 2 || cfgCustom.MetaTags[0].Name != "msvalidate.01" || cfgCustom.MetaTags[1].Content != "XYZ789" {
+		t.Errorf("MetaTags = %+v, unexpected values", cfgCustom.MetaTags)
+	}
+	if cfgCustom.Labels.PostedIn != "under" || cfgCustom.Labels.TagsLabel != "Topics:" || cfgCustom.Labels.ThemeToggle != "Toggle Mode" {
+		t.Errorf("Labels = %+v, unexpected values", cfgCustom.Labels)
+	}
+}

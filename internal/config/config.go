@@ -24,8 +24,10 @@ type Config struct {
 	PagesDir               string              `toml:"pages_dir"`
 	PostIndexFile          string              `toml:"post_index_file"`
 	DateFormat             string              `toml:"date_format"`
+	DisplayDateFormat      string              `toml:"display_date_format"`
 	DefaultMetaDescription string              `toml:"default_meta_description"`
 	CSSTheme               string              `toml:"css_theme"`
+	MetaTags               []MetaTag           `toml:"meta_tags"`
 	CSP                    CSPConfig           `toml:"csp"`
 	Cache                  CacheConfig         `toml:"cache"`
 	Feed                   FeedConfig          `toml:"feed"`
@@ -77,6 +79,12 @@ type CacheConfig struct {
 	MaxAgeAssets int  `toml:"max_age_assets"` // seconds
 }
 
+// MetaTag represents a custom <meta name="..." content="..."> tag in <head>.
+type MetaTag struct {
+	Name    string `toml:"name"`
+	Content string `toml:"content"`
+}
+
 // MenuLink is a static navigation link.
 type MenuLink struct {
 	Label string `toml:"label"`
@@ -124,6 +132,9 @@ type Labels struct {
 	PageIndicator        string `toml:"page_indicator"`
 	AuthorBy             string `toml:"author_by"`
 	PostedOn             string `toml:"posted_on"`
+	PostedIn             string `toml:"posted_in"`
+	TagsLabel            string `toml:"tags_label"`
+	ThemeToggle          string `toml:"theme_toggle"`
 	SearchTitle          string `toml:"search_title"`
 	SearchDescription    string `toml:"search_description"`
 	SearchPlaceholder    string `toml:"search_placeholder"`
@@ -170,6 +181,9 @@ func Load(path string) (*Config, error) {
 	}
 	if cfg.DateFormat == "" {
 		cfg.DateFormat = "2006-01-02"
+	}
+	if cfg.DisplayDateFormat == "" {
+		cfg.DisplayDateFormat = "January 2, 2006"
 	}
 	if cfg.PostsPerPage == 0 {
 		cfg.PostsPerPage = 10

@@ -1,28 +1,15 @@
-<header class="blog-title">
-    <h2>
-        {{ .Config.BlogName }}
-        {{ if .Config.BlogDescription }}
-            <br><small>{{ .Config.BlogDescription }}</small>
-        {{ end }}
-    </h2>
-</header>
+{{ template "page_header" (pageHeader .Config.BlogName .Config.BlogDescription) }}
 
-<main class="main-content">
-    {{ if .IndexBlurb }}
-    <div class="index-content">
-        {{ .IndexBlurb }}
-    </div>
-    {{ end }}
+{{ if .IndexBlurb }}
+<div class="index-content">
+    {{ .IndexBlurb }}
+</div>
+{{ end }}
 
-    {{ if .Categories }}
-    <div class="category-cards">
-        {{ range .Categories }}
-        <a href="/content/{{ .Folder }}/" class="category-card">
-            <h3>{{ .BlogName }}</h3>
-            {{ if .HeaderContent }}<p>{{ .HeaderContent }}</p>{{ end }}
-            <span class="post-count">{{ .Count }} {{ $.Config.Labels.PostsLabel | defaultStr "posts" }}</span>
-        </a>
-        {{ end }}
-    </div>
-    {{ end }}
-</main>
+{{ if .Categories }}
+<div class="category-cards">
+    {{- range .Categories }}
+    {{ template "category_card" (categoryCardData . $.Config) }}
+    {{- end }}
+</div>
+{{ end }}

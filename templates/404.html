@@ -1,7 +1,6 @@
-<main class="main-content">
-    <div class="no-posts">
-        <h2>{{ .Config.Labels.NotFoundTitle | safeHTML }}</h2>
-        <p>{{ .Config.Labels.NotFoundMessage | safeHTML }}</p>
-        <a href="/" class="back-to-home">{{ .Config.Labels.BackToAll | safeHTML }}</a>
-    </div>
-</main>
+{{ template "page_header" (pageHeader .Config.Labels.NotFoundTitle "") }}
+{{ template "empty_state" .Config.Labels.NotFoundMessage }}
+
+<nav class="post-navigation">
+    <a href="/" class="back-to-home">{{ .Config.Labels.BackToAll }}</a>
+</nav>

@@ -66,6 +66,27 @@ type postPreviewData struct {
 	Config  *config.Config
 }
 
+// pageHeaderData is passed to the page_header template.
+type pageHeaderData struct {
+	Title    string
+	Subtitle string
+	Post     *blog.Post
+	Config   *config.Config
+}
+
+// categoryCardViewData is passed to the category_card template.
+type categoryCardViewData struct {
+	Category blog.CategoryInfo
+	Config   *config.Config
+}
+
+// paginationViewData is passed to the pagination template.
+type paginationViewData struct {
+	Pagination blog.Pagination
+	URLPrefix  string
+	Config     *config.Config
+}
+
 // Options configures optional filesystem overrides for Handler.
 // Nil fields default to TemplateFS and AssetsFS.
 type Options struct {
@@ -108,7 +129,7 @@ func NewWithOptions(cfg *config.Config, b *blog.Blog, opts Options) *Handler {
 		assetsFS = AssetsFS
 	}
 
-	tmpl := mustLoadTemplates(tmplFS)
+	tmpl := mustLoadTemplates(tmplFS, cfg.DisplayDateFormat)
 	versionInfo := b.GetVersionInfo()
 
 	var indexBlurb template.HTML
@@ -251,9 +272,9 @@ func (h *Handler) serveIndex(w http.ResponseWriter, r *http.Request) {
 	base := h.baseTemplateData(r, "website")
 
 	if isSearch {
-		title := h.cfg.Labels.SearchTitle + " - " + h.cfg.BlogName
+		title := pageTitle(h.cfg.Labels.SearchTitle, h.cfg.BlogName)
 		if searchQuery != "" {
-			title = fmt.Sprintf(h.cfg.Labels.SearchResultsTitle, searchQuery) + " - " + h.cfg.BlogName
+			title = pageTitle(fmt.Sprintf(h.cfg.Labels.SearchResultsTitle, searchQuery), h.cfg.BlogName)
 		}
 		list := h.b.SearchPosts(searchQuery, page)
 		data := base
@@ -326,7 +347,7 @@ func (h *Handler) renderSinglePost(w http.ResponseWriter, r *http.Request, start
 	}
 
 	data := base
-	data.PageTitle = post.Title + " - " + h.cfg.BlogName
+	data.PageTitle = pageTitle(post.Title, h.cfg.BlogName)
 	data.PageDescription = post.FrontMatter.Description
 	data.Post = post
 	data.CategorySlug = categorySlug
@@ -363,8 +384,12 @@ func (h *Handler) serveFeedXML(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) serveFeedPage(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
+	feedTitle := h.cfg.Labels.FeedTitle
+	if feedTitle == "" {
+		feedTitle = "RSS Feed"
+	}
 	data := h.baseTemplateData(r, "website")
-	data.PageTitle = "Feed — " + h.cfg.BlogName
+	data.PageTitle = pageTitle(feedTitle, h.cfg.BlogName)
 	data.Posts = h.b.GetFeedPosts(h.cfg.Feed.MaxItems)
 	h.renderPage(w, r, start, "feed.html", &data)
 }
@@ -420,7 +445,7 @@ func (h *Handler) cacheControlAssets() string {
 
 func (h *Handler) serve404(w http.ResponseWriter, r *http.Request, start time.Time) {
 	data := h.baseTemplateData(r, "website")
-	data.PageTitle = h.cfg.Labels.NotFoundTitle + " — " + h.cfg.BlogName
+	data.PageTitle = pageTitle(h.cfg.Labels.NotFoundTitle, h.cfg.BlogName)
 	h.renderPageStatus(w, r, start, http.StatusNotFound, "404.html", &data)
 }
 
@@ -503,7 +528,10 @@ func responseWriter(w http.ResponseWriter, r *http.Request, status int) (io.Writ
 // Template loading
 // ─────────────────────────────────────────────────────────────────────────────
 
-func mustLoadTemplates(tmplFS fs.FS) *template.Template {
+func mustLoadTemplates(tmplFS fs.FS, displayDateFormat string) *template.Template {
+	if displayDateFormat == "" {
+		displayDateFormat = "January 2, 2006"
+	}
 	funcMap := template.FuncMap{
 		"safeHTML": func(s string) template.HTML { return template.HTML(s) },
 		"formatDate": func(dateStr string) string {
@@ -511,7 +539,7 @@ func mustLoadTemplates(tmplFS fs.FS) *template.Template {
 			if err != nil {
 				return dateStr
 			}
-			return t.Format("January 2, 2006")
+			return t.Format(displayDateFormat)
 		},
 		"printf": fmt.Sprintf,
 		"defaultStr": func(dflt, s string) string {
@@ -519,6 +547,27 @@ func mustLoadTemplates(tmplFS fs.FS) *template.Template {
 				return dflt
 			}
 			return s
+		},
+		"pageHeader": func(title, subtitle string) pageHeaderData {
+			return pageHeaderData{Title: title, Subtitle: subtitle}
+		},
+		"postHeader": func(p *blog.Post, cfg *config.Config) pageHeaderData {
+			if p == nil {
+				return pageHeaderData{Config: cfg}
+			}
+			return pageHeaderData{Title: p.Title, Post: p, Config: cfg}
+		},
+		"categoryCardData": func(c blog.CategoryInfo, cfg *config.Config) categoryCardViewData {
+			return categoryCardViewData{Category: c, Config: cfg}
+		},
+		"paginationData": func(pag blog.Pagination, urlPrefix string, cfg *config.Config) paginationViewData {
+			return paginationViewData{Pagination: pag, URLPrefix: urlPrefix, Config: cfg}
+		},
+		"categoryPagePrefix": func(folder string) string {
+			return "/content/" + folder + "/?page="
+		},
+		"searchPagePrefix": func(query string) string {
+			return "/?q=" + url.QueryEscape(query) + "&page="
 		},
 		"postPreviewData": func(p blog.Post, catSlug string, cfg *config.Config) postPreviewData {
 			slug := p.CategorySlug
@@ -555,6 +604,16 @@ func mustLoadTemplates(tmplFS fs.FS) *template.Template {
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
+
+func pageTitle(title, blogName string) string {
+	if title == "" {
+		return blogName
+	}
+	if blogName == "" {
+		return title
+	}
+	return title + " — " + blogName
+}
 
 // splitCSPHeader splits "Header-Name: value" into name, value for w.Header().Set.
 func splitCSPHeader(h string) (string, string) {
@@ -676,7 +735,7 @@ func (h *Handler) serveCleanPage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := h.baseTemplateData(r, "website")
-	data.PageTitle = page.Title + " — " + h.cfg.BlogName
+	data.PageTitle = pageTitle(page.Title, h.cfg.BlogName)
 	data.PageDescription = page.FrontMatter.Description
 	data.Page = page
 	h.renderPage(w, r, start, "page.html", &data)
@@ -704,7 +763,7 @@ func (h *Handler) serveCleanContent(w http.ResponseWriter, r *http.Request) {
 
 		list := h.b.GetPosts(page, categorySlug)
 		data := h.baseTemplateData(r, "website")
-		data.PageTitle = h.cfg.BlogName + " - " + cat.BlogName
+		data.PageTitle = pageTitle(cat.BlogName, h.cfg.BlogName)
 		data.PageDescription = cat.HeaderContent
 		data.CurrentCategory = cat
 		data.CategorySlug = categorySlug
