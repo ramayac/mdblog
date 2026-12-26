@@ -87,7 +87,7 @@ make docker-build-debug   # Build the debug-variant image
 ### Continuous Deployment (CI/CD)
 
 GitHub Actions automates validation and deployment:
-- **CI** (`ci.yml`): runs `go mod verify`, `go vet`, link/style/layout linters, `go test -race ./...`, `govulncheck`, `gosec`, and Trivy filesystem/secret scanning.
+- **CI** (`ci.yml`): runs `go mod verify`, `go vet`, link/style/layout linters, `CGO_ENABLED=0 go test ./...` on push/PR (`go test -race ./...` on biweekly schedule), `govulncheck`, `gosec`, and `gitleaks` secret scanning.
 - **Release & Deploy** (`ghcr-release.yml` → `aws-deploy.yml`): pushing a `.md` file under `content/` to `master` or publishing a GitHub release builds the Docker image, scans it with Trivy (`HIGH,CRITICAL`), pushes to GHCR, mirrors to Amazon ECR, and updates the Lambda function.
 
 ### Caching on Lambda
