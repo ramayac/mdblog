@@ -76,6 +76,14 @@ body { letter-spacing: -0.01em; }
 .site-menu a:visited { color: var(--color-text-muted); }
 .site-menu a:visited:hover { color: var(--color-heading); }
 
+.site-menu a[aria-current="page"],
+.site-menu a[aria-current="page"]:hover,
+.nav-dropdown[data-active="true"] > summary,
+.nav-dropdown[data-active="true"] > summary:hover {
+    background-color: var(--color-nav-active-bg);
+    color: var(--color-heading);
+}
+
 /* ── Page Header & Elevated Card Grids ─────────────────────────────────── */
 .page-header {
     padding: 0.5rem 0 1.85rem;

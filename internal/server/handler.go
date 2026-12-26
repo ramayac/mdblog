@@ -37,6 +37,7 @@ type templateData struct {
 	PageDescription string
 	OGType          string
 	Canonical       string
+	CurrentPath     string
 	CSSVersion      string
 	Menu            []blog.MenuLink
 	FooterHTML      template.HTML
@@ -183,14 +184,22 @@ func (h *Handler) buildMux() *http.ServeMux {
 }
 
 func (h *Handler) baseTemplateData(r *http.Request, ogType string) templateData {
+	currentPath := r.URL.Path
+	if currentPath == "/" {
+		q := r.URL.Query()
+		if q.Has("search") || q.Get("q") != "" {
+			currentPath = "/?search=1"
+		}
+	}
 	return templateData{
-		Config:     h.cfg,
-		OGType:     ogType,
-		Canonical:  buildCanonical(r),
-		CSSVersion: h.cssVersion,
-		Menu:       h.menu,
-		FooterHTML: h.footerHTML,
-		Version:    h.versionInfo,
+		Config:      h.cfg,
+		OGType:      ogType,
+		Canonical:   buildCanonical(r),
+		CurrentPath: currentPath,
+		CSSVersion:  h.cssVersion,
+		Menu:        h.menu,
+		FooterHTML:  h.footerHTML,
+		Version:     h.versionInfo,
 	}
 }
 
@@ -569,6 +578,15 @@ func mustLoadTemplates(tmplFS fs.FS, displayDateFormat string) *template.Templat
 		"searchPagePrefix": func(query string) string {
 			return "/?q=" + url.QueryEscape(query) + "&page="
 		},
+		"isNavActive": isNavActive,
+		"hasActiveChild": func(currentPath string, subItems []blog.MenuLink) bool {
+			for _, sub := range subItems {
+				if isNavActive(currentPath, sub.URL) {
+					return true
+				}
+			}
+			return false
+		},
 		"postPreviewData": func(p blog.Post, catSlug string, cfg *config.Config) postPreviewData {
 			slug := p.CategorySlug
 			if slug == "" {
@@ -661,11 +679,50 @@ func removePaginationParam(uri string) string {
 	return base + "?" + strings.Join(parts, "&")
 }
 
+func isNavActive(currentPath, itemURL string) bool {
+	if itemURL == "" || currentPath == "" {
+		return false
+	}
+	if itemURL == "/" {
+		return currentPath == "/"
+	}
+	if currentPath == itemURL {
+		return true
+	}
+	cleanItem := strings.TrimSuffix(itemURL, "/")
+	if cleanItem == "" || strings.Contains(cleanItem, "?") {
+		return false
+	}
+	return strings.HasPrefix(currentPath, cleanItem+"/")
+}
+
 func cssVersion(assetsFS fs.FS, cssPath, buildCommit string) string {
 	rel := strings.TrimPrefix(cssPath, "/assets/")
 	rel = strings.TrimPrefix(rel, "assets/")
-	if info, err := fs.Stat(assetsFS, rel); err == nil && !info.ModTime().IsZero() {
-		return strconv.FormatInt(info.ModTime().Unix(), 10)
+
+	targets := []string{"css/base.style.css", rel, "js/site.js"}
+	h := fnv.New64a()
+	found := false
+	seen := make(map[string]bool, len(targets))
+	for _, target := range targets {
+		if target == "" || seen[target] {
+			continue
+		}
+		seen[target] = true
+		data, err := fs.ReadFile(assetsFS, target)
+		if err != nil {
+			continue
+		}
+		found = true
+		_, _ = h.Write([]byte(target))
+		_, _ = h.Write([]byte{0})
+		_, _ = h.Write(data)
+		if info, statErr := fs.Stat(assetsFS, target); statErr == nil && !info.ModTime().IsZero() {
+			_, _ = h.Write([]byte(strconv.FormatInt(info.ModTime().UnixNano(), 10)))
+		}
+	}
+	if found {
+		return fmt.Sprintf("%x", h.Sum64())
 	}
 	if buildCommit != "" && buildCommit != "unknown" {
 		return buildCommit

@@ -14,25 +14,35 @@ mkdir -p bin
 CGO_ENABLED=0 go build -ldflags "-s -w" -o bin/mdblog ./cmd/mdblog
 ./bin/mdblog build > /dev/null
 
-echo "Starting server on port $PORT..."
-./bin/mdblog serve > /dev/null 2>&1 &
-SERVER_PID=$!
-
+SERVER_PID=""
 cleanup() {
-  kill "$SERVER_PID" 2>/dev/null || true
+  if [ -n "$SERVER_PID" ]; then
+    kill "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 
-for _ in {1..20}; do
-  if curl -sf "http://localhost:$PORT/" > /dev/null 2>&1; then
-    break
+for theme in assets/css/*.style.css; do
+  echo "Running layout checks for theme: $theme..."
+  MDBLOG_CSS_THEME="$theme" ./bin/mdblog serve > /dev/null 2>&1 &
+  SERVER_PID=$!
+
+  for _ in {1..25}; do
+    if curl -sf "http://localhost:$PORT/" > /dev/null 2>&1; then
+      break
+    fi
+    sleep 0.2
+  done
+
+  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    echo "Error: Server failed to start for theme $theme."
+    exit 1
   fi
-  sleep 0.2
+
+  node scripts/lint-layout.mjs "http://localhost:$PORT"
+
+  kill "$SERVER_PID" 2>/dev/null || true
+  wait "$SERVER_PID" 2>/dev/null || true
+  SERVER_PID=""
 done
-
-if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-  echo "Error: Server failed to start."
-  exit 1
-fi
-
-node scripts/lint-layout.mjs "http://localhost:$PORT"

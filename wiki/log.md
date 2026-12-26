@@ -1,5 +1,11 @@
 # Wiki Log
 
+## [2026-12-26] ingest | unified HTML UI blocks, CSS token refactor, and multi-theme guardrails
+
+- Extracted reusable Go `html/template` UI partials (`_page_header.html`, `_category_card.html`, `_pagination.html`, `_empty_state.html` alongside `_post_preview.html`), moved `<main class="main-content">` once into `templates/layout.html`, ensured every route renders one `<h1 class="page-title">`, removed hardcoded ` | ` nav text nodes, re-enabled the `/feed` page header, linked post tags to `/?q=<tag>`, fixed uncategorized post date rendering, and added `display_date_format`, `[[meta_tags]]`, and missing `[labels]` keys.
+- Refactored `assets/css/base.style.css` around semantic palette, typography (`--heading-font`), alignment (`--chrome-align`), radius, and button (`--btn-*`, `--color-on-primary`) tokens plus full Goldmark GFM prose styles (`table`, `hr`, `.footnotes`, task lists, `:focus-visible`), cutting `simple.style.css` by 61.5% and `anthropic.style.css` by 41.0% while fixing dark-mode button and muted-heading WCAG AA contrast.
+- Upgraded `cssVersion()` to hash `css/base.style.css`, the active `css_theme`, and `js/site.js` contents, added `aria-current="page"` active nav state and `aria-pressed` theme toggle state, expanded `TestCSSWCAGContrast` to 13 pairs, updated `scripts/lint-layout.sh` to check all `assets/css/*.style.css` themes via `MDBLOG_CSS_THEME`, and refreshed `prompts/new-theme.md`, `README.md`, and wiki pages.
+
 ## [2026-12-23] ingest | override mdblog CI runner to ubuntu-latest
 
 - Updated `.github/workflows/ci.yml` to pass `runs-on: 'ubuntu-latest'` to `ramayac/go-ci` (`v1.2.1`).

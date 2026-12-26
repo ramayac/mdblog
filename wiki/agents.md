@@ -85,8 +85,10 @@ All settings live in `config.toml` (TOML format). They are parsed by `internal/c
 | `posts_dir` | string | Root posts directory (default `"content"`) |
 | `pages_dir` | string | Standalone pages directory (default `"pages"`) |
 | `post_index_file` | string | Path to pre-built metadata index |
-| `date_format` | string | Go time layout for dates (default `"2006-01-02"`) |
-| `css_theme` | string | Path to active CSS theme |
+| `date_format` | string | Go time layout for stored/indexed ISO dates (default `"2006-01-02"`) |
+| `display_date_format` | string | Go time layout for human-readable UI dates (default `"January 2, 2006"`) |
+| `css_theme` | string | Path to active CSS theme (overridable via `MDBLOG_CSS_THEME`) |
+| `[[meta_tags]]` | array | Custom `<meta name="..." content="...">` verification/head tags |
 | `show_render_time` | bool | Append render-time HTML comment |
 | `default_meta_description` | string | Fallback meta description for posts and pages without one |
 | `[cache]` | struct | `enabled` + `max_age_pages` + `max_age_assets` (Cache-Control headers) |
@@ -236,11 +238,11 @@ Core domain logic. The `Blog` struct is the main service object:
 - `New(cfg *config.Config, b *blog.Blog) *Handler` — uses default `TemplateFS`/`AssetsFS`
 - `NewWithOptions(cfg *config.Config, b *blog.Blog, opts Options) *Handler` — injects `TemplateFS` and `AssetsFS` explicitly (used by `cmd/lambda-embed` without mutating globals)
 - Precomputes static chrome (`menu`, `footerHTML`, `cssVersion`, `versionInfo`, `indexBlurb`) once at startup
-- `cssVersion` reads CSS `ModTime` from `AssetsFS` and falls back to build commit hash for embedded builds
+- `cssVersion` computes an FNV-1a content hash across `css/base.style.css`, the active `css_theme`, and `js/site.js` from `AssetsFS`, falling back to build commit hash when absent
 - Routes: `/` (home/search), `/content/*` (clean category and post routes), `/pages/*` (clean standalone page routes), `/feed.xml` (RSS), `/feed` (human-readable feed page), `/sitemap.xml`, `/robots.txt`, `/api/stats` (read-only public JSON stats), `/assets/*` (via `http.FileServerFS` with traversal guard and `Cache-Control`), `/favicon.ico`. Legacy `/post`, `/page`, `/?category=`, `/search/label/`, and Blogger `/YYYY/MM/slug[.html]` URLs are 301-redirected to their clean equivalents.
 - Gzip compression via `compress/gzip` (when `Accept-Encoding: gzip` is present, skipped on Lambda; headers set before status code including on 404 responses)
 - CSP header injected per request when `csp.enabled = true`
-- Templates use `html/template` with custom functions: `safeHTML`, `formatDate`, `printf`, `postPreviewData`, `defaultStr` (stdlib `not` and `urlquery` are preserved unshadowed)
+- Templates use `html/template` with shared partials (`_page_header.html`, `_category_card.html`, `_post_preview.html`, `_pagination.html`, `_empty_state.html`) and custom functions (`safeHTML`, `formatDate`, `printf`, `defaultStr`, `pageHeader`, `postHeader`, `categoryCardData`, `paginationData`, `postPreviewData`, `isNavActive`, `hasActiveChild`)
 - **`handler.go`**: routing, template rendering, HTTP helpers
 - **`seo.go`**: JSON-LD structured data builders (`buildWebSiteJSONLD`, `buildWebPageJSONLD`, `buildArticleJSONLD`) and HTTP handlers for `/sitemap.xml` and `/robots.txt` (serves pre-built files, falls back to dynamic generation during local dev)
 
@@ -423,10 +425,10 @@ Whenever you edit `assets/css/*.css`, `assets/js/site.js`, or `templates/*.html`
 - Never add inline `style="..."` attributes, inline `<script>` blocks, or `on*=` event handlers to any template in `templates/`. Put styles in `assets/css/` and client behavior in `assets/js/site.js`.
 - Never pipe user-controlled values like `.Query` to `| safeHTML` (reflected XSS). Enforced automatically by `TestTemplateCSPAndSecurityHygiene` (`make lint-styles`).
 
-### Theme Layering, `light-dark()`, and Flush Column Alignment
+### Theme Layering, `light-dark()`, and Unified UI Partials
 
-- **No `@import` or `!important` in themes:** `layout.html` loads `base.style.css` and the active theme in parallel via `<link>` (eliminating a render-blocking RTT on cold browser loads). Use native `color-scheme: light dark` and `light-dark(#light, #dark)` tokens so dark palettes are never duplicated.
-- **Template heading placement differs:** `home.html` and `category.html` render `.blog-title` / `.category-title` *outside* `<main class="main-content">`, whereas `post.html` and `page.html` render `.post-header` *inside* `<main class="main-content">`. Keep `.main-content` top padding consistent (`0` in `simple.style.css`) and avoid capping `.post` narrower than `.container`, or post/page headers and dividers will misalign with `.site-menu` and `.site-footer`.
+- **No `@import`, `!important`, or hardcoded `#fff` outside `:root`:** `layout.html` loads `base.style.css` and the active theme in parallel via `<link>`. Use native `color-scheme: light dark`, `light-dark(#light, #dark)` tokens, and `var(--color-on-primary)` so dark palettes and contrast stay valid.
+- **Unified `<main>` and `_page_header.html`:** `layout.html` wraps all routes in one `<main class="main-content">`, and every route uses `_page_header.html` (`<header class="page-header"><h1 class="page-title">...</h1></header>`). Keep `.page-header`, `.post-content`, `.post-navigation`, and `.site-footer` flush with `.site-menu`.
 
 ### AWS Lambda Cold vs. Warm Performance
 

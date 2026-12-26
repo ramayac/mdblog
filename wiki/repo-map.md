@@ -47,9 +47,9 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 - Posts, pages, config, and generated feed and sitemap files still stay on disk in the embed image; `embed.go` is only for templates and assets.
 - Each route prepares a shared `templateData` struct that carries global page state such as `Config`, menu links, footer HTML, version info, canonical URL, JSON-LD, and page-specific fields like `Post`, `Posts`, `Page`, `Categories`, and pagination.
 - Route-specific templates such as `home.html`, `category.html`, `search.html`, `post.html`, `page.html`, `feed.html`, and `404.html` render the inner body first.
-- The handler then stores that inner HTML in `templateData.Content` and executes `layout.html` as the outer shell, so navigation, metadata, footer, theme toggles, and optional per-post JS are centralized in one layout.
-- Shared template helpers are registered in the server, including `safeHTML`, `formatDate`, `defaultStr`, and `postPreviewData`.
-- `_post_preview.html` is a reusable partial defined as the `post_preview` template and is invoked by listing pages like category and search.
+- The handler then stores that inner HTML in `templateData.Content` and executes `layout.html` as the outer shell (`<nav class="site-menu">`, `<main class="main-content">`, and `<footer class="site-footer">`).
+- Reusable UI blocks live in Go template partials: `_page_header.html` (`page_header`), `_category_card.html` (`category_card`), `_post_preview.html` (`post_preview`), `_pagination.html` (`pagination`), and `_empty_state.html` (`empty_state`).
+- Shared template helpers are registered in the server, including `safeHTML`, `formatDate` (driven by `display_date_format`), `defaultStr`, `pageHeader`, `postHeader`, `categoryCardData`, `paginationData`, `postPreviewData`, `isNavActive`, and `hasActiveChild`.
 - Post and page bodies are already rendered to HTML by the blog/markdown layer before templates receive them, so templates mostly assemble page chrome, metadata, and links around trusted rendered content.
 
 ## Footer
@@ -76,15 +76,11 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 
 ## Typography Design Decision
 
-- The site uses two typography modes by design.
-- UI surfaces use `--ui-font` (system sans-serif): menu, footer, page and card titles, headings, meta lines, tags, and listing card text.
-- Long-form reading prose uses `--body-font` (Georgia serif): paragraphs, lists, and blockquotes inside `.post-content`.
-- `body` sets `font-family: var(--body-font)`, so every element inherits serif unless a rule overrides it.
-- `.post-content` deliberately declares no `font-family`, so post prose stays serif (the "editorial" reading mode).
-- Headings inside posts (`.post-content h1` to `h4`) use `--ui-font`, so headings are sans even inside serif prose.
-- Listing card text is sans-serif: both `.category-card p` and `.post-excerpt` use `--ui-font`. The `.post-excerpt` rule changed on 2026-09-26 to match category card text (commit `9da248f`).
+- `base.style.css` sets `body { font-family: var(--ui-font) }`, `.post-content, .index-content { font-family: var(--body-font) }`, and `h1..h6 { font-family: var(--heading-font) }`.
+- UI chrome (navigation, metadata, cards, tags, buttons, tables, empty states, and footer) inherits `--ui-font` (sans-serif) automatically.
+- Long-form reading prose inside `.post-content` and `.index-content` uses `--body-font`.
+- Themes choose heading typography with one token (`--heading-font`): `simple.style.css` sets `--heading-font: var(--body-font)` (serif headings and prose), while `anthropic.style.css` sets `--heading-font: var(--ui-font)` (sans headings with Georgia serif prose).
 - Code and code blocks use `--mono-font`.
-- Rationale: sans for UI and scanning, serif for long reading. Keep the two modes consistent when adding new components.
 
 ## Compression and Security
 

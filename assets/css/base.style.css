@@ -183,6 +183,19 @@ hr {
 .site-menu a:visited { color: var(--color-text); }
 .site-menu a:visited:hover { color: var(--color-on-primary); }
 
+.site-menu a[aria-current="page"],
+.nav-dropdown[data-active="true"] > summary {
+    background-color: var(--color-surface-hover);
+    color: var(--color-heading);
+    font-weight: 600;
+}
+
+.site-menu a[aria-current="page"]:hover,
+.nav-dropdown[data-active="true"] > summary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
 .nav-dropdown {
     position: relative;
     display: inline-block;

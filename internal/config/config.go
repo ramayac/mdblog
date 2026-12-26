@@ -262,6 +262,11 @@ func Load(path string) (*Config, error) {
 		}
 	}
 
+	// Allow environment override for multi-theme CI testing and local preview
+	if envTheme := strings.TrimSpace(os.Getenv("MDBLOG_CSS_THEME")); envTheme != "" {
+		cfg.CSSTheme = envTheme
+	}
+
 	// Ensure css_theme has a leading slash if relative to root
 	if cfg.CSSTheme != "" && !strings.HasPrefix(cfg.CSSTheme, "/") && !strings.HasPrefix(cfg.CSSTheme, "http://") && !strings.HasPrefix(cfg.CSSTheme, "https://") {
 		cfg.CSSTheme = "/" + cfg.CSSTheme

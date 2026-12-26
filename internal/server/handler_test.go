@@ -598,12 +598,18 @@ func TestCSSVersionAndPerPostJSFromAssetsFS(t *testing.T) {
 	oldAssets := AssetsFS
 	defer func() { AssetsFS = oldAssets }()
 
-	modTime := time.Unix(1700000000, 0)
 	AssetsFS = fstest.MapFS{
+		"css/base.style.css": &fstest.MapFile{
+			Data: []byte(":root{color-scheme:light dark}"),
+			Mode: 0644,
+		},
 		"css/default.style.css": &fstest.MapFile{
-			Data:    []byte("body{}"),
-			Mode:    0644,
-			ModTime: modTime,
+			Data: []byte("body{}"),
+			Mode: 0644,
+		},
+		"js/site.js": &fstest.MapFile{
+			Data: []byte("(function(){})();"),
+			Mode: 0644,
 		},
 		"js/demo.js": &fstest.MapFile{
 			Data: []byte("console.log('ok');"),
@@ -611,10 +617,34 @@ func TestCSSVersionAndPerPostJSFromAssetsFS(t *testing.T) {
 		},
 	}
 
-	if got := cssVersion(AssetsFS, "/assets/css/default.style.css", "abc123"); got != "1700000000" {
-		t.Errorf("cssVersion with ModTime = %q, want 1700000000", got)
+	v1 := cssVersion(AssetsFS, "/assets/css/default.style.css", "abc123")
+	if v1 == "" || v1 == "abc123" || v1 == "0" {
+		t.Errorf("cssVersion should return content hash, got %q", v1)
 	}
-	if got := cssVersion(AssetsFS, "/assets/css/missing.css", "abc123"); got != "abc123" {
+
+	// Modifying base.style.css (even without touching default.style.css or ModTime) must change cssVersion
+	updatedFS := fstest.MapFS{
+		"css/base.style.css": &fstest.MapFile{
+			Data: []byte(":root{color-scheme:light dark; --x:1}"),
+			Mode: 0644,
+		},
+		"css/default.style.css": &fstest.MapFile{
+			Data: []byte("body{}"),
+			Mode: 0644,
+		},
+		"js/site.js": &fstest.MapFile{
+			Data: []byte("(function(){})();"),
+			Mode: 0644,
+		},
+	}
+	v2 := cssVersion(updatedFS, "/assets/css/default.style.css", "abc123")
+	if v2 == v1 {
+		t.Errorf("cssVersion must change when base.style.css content changes (%q == %q)", v1, v2)
+	}
+
+	// Empty AssetsFS falls back to buildCommit
+	emptyFS := fstest.MapFS{}
+	if got := cssVersion(emptyFS, "/assets/css/missing.css", "abc123"); got != "abc123" {
 		t.Errorf("cssVersion fallback commit = %q, want abc123", got)
 	}
 	if !assetExists(AssetsFS, "js/demo.js") {
@@ -888,5 +918,41 @@ func TestUncategorizedPostShowsDateAndCustomDisplayDateFormat(t *testing.T) {
 	}
 	if strings.Contains(body, `post-category`) {
 		t.Errorf("uncategorized post should not render post-category link")
+	}
+}
+
+func TestActiveNavAriaCurrent(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.MenuLinks = []config.MenuLink{
+		{Label: "Home", URL: "/"},
+		{Label: "About", URL: "/pages/about"},
+	}
+	h = New(h.cfg, h.b)
+
+	// Home marks only Home link with aria-current="page"
+	homeBody := get(h, "/").Body.String()
+	if !strings.Contains(homeBody, `<a href="/" aria-current="page">Home</a>`) {
+		t.Errorf("Home route should set aria-current=\"page\" on Home link")
+	}
+	if strings.Contains(homeBody, `class="search-btn" aria-current="page"`) {
+		t.Errorf("Home route should not mark search button active")
+	}
+
+	// Search marks only search button with aria-current="page"
+	searchBody := get(h, "/?q=linux").Body.String()
+	if strings.Contains(searchBody, `<a href="/" aria-current="page">Home</a>`) {
+		t.Errorf("Search route should not mark Home link active")
+	}
+	if !strings.Contains(searchBody, `class="search-btn" aria-current="page"`) {
+		t.Errorf("Search route should mark search button active")
+	}
+
+	// Post inside dropdown category marks dropdown data-active="true" and category link aria-current="page"
+	postBody := get(h, "/content/srbyte/linux-commands").Body.String()
+	if !strings.Contains(postBody, `<details class="nav-dropdown" name="nav-dropdown" data-active="true">`) {
+		t.Errorf("Post route inside dropdown category should mark parent dropdown data-active=\"true\"")
+	}
+	if !strings.Contains(postBody, `<a href="/content/srbyte/" aria-current="page">`) {
+		t.Errorf("Post route should mark parent category link aria-current=\"page\"")
 	}
 }

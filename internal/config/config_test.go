@@ -419,3 +419,18 @@ theme_toggle = "Toggle Mode"
 		t.Errorf("Labels = %+v, unexpected values", cfgCustom.Labels)
 	}
 }
+
+func TestLoad_CSSThemeEnvOverride(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "config.toml")
+	if err := os.WriteFile(tmp, []byte(`css_theme = "assets/css/simple.style.css"`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("MDBLOG_CSS_THEME", "assets/css/anthropic.style.css")
+	cfg, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if cfg.CSSTheme != "/assets/css/anthropic.style.css" {
+		t.Errorf("CSSTheme with MDBLOG_CSS_THEME = %q, want /assets/css/anthropic.style.css", cfg.CSSTheme)
+	}
+}
