@@ -956,3 +956,38 @@ func TestActiveNavAriaCurrent(t *testing.T) {
 		t.Errorf("Post route should mark parent category link aria-current=\"page\"")
 	}
 }
+
+func TestUnmatchedRootPathsReturn404AndDockerfilePassesLDFlags(t *testing.T) {
+	h := testSetup(t)
+	h.cfg.Stats = config.StatsConfig{
+		Enabled:    true,
+		OutputFile: filepath.Join(t.TempDir(), "missing-stats.json"),
+	}
+
+	// Positive: / and /api/stats return 200
+	if w := get(h, "/"); w.Code != http.StatusOK {
+		t.Errorf("GET / status = %d, want 200", w.Code)
+	}
+	if w := get(h, "/api/stats"); w.Code != http.StatusOK {
+		t.Errorf("GET /api/stats status = %d, want 200", w.Code)
+	}
+
+	// Negative: unmatched root paths (like /stats or /2008/01/unknown-post.html) must return 404, not 200 homepage
+	for _, unknown := range []string{"/stats", "/unknown-route", "/2008/01/does-not-exist-anywhere.html"} {
+		w := get(h, unknown)
+		if w.Code != http.StatusNotFound {
+			t.Errorf("GET %s: status = %d, want 404", unknown, w.Code)
+		}
+	}
+
+	// Guardrail: both Dockerfiles must pass -ldflags "${LDFLAGS}" when compiling /out/mdblog for build-stats
+	for _, df := range []string{"../../Dockerfile", "../../Dockerfile.debug"} {
+		raw, err := os.ReadFile(df)
+		if err != nil {
+			t.Skipf("%s not readable: %v", df, err)
+		}
+		if !strings.Contains(string(raw), `go build -ldflags "${LDFLAGS}" -o /out/mdblog ./cmd/mdblog`) {
+			t.Errorf("%s must compile /out/mdblog with -ldflags \"${LDFLAGS}\" so stats.json records version and commit", filepath.Base(df))
+		}
+	}
+}
