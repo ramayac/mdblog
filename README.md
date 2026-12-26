@@ -301,7 +301,10 @@ Edit `config.toml` to customize all settings. Key fields:
 | `show_uncategorized` | Show root-level posts in listings |
 | `post_index_file` | Path to pre-built metadata index |
 | `pages_dir` | Standalone pages directory (default `"pages"`) |
-| `css_theme` | Active CSS theme path |
+| `date_format` | ISO date layout for indexing and sitemaps (default `"2006-01-02"`) |
+| `display_date_format` | Human-readable UI date layout (default `"January 2, 2006"`) |
+| `css_theme` | Active CSS theme path (overridable via `MDBLOG_CSS_THEME`) |
+| `[[meta_tags]]` | Custom `<meta name="..." content="...">` head tags |
 | `[[menu_links]]` | Static nav links |
 | `[categories.<slug>]` | Category definitions |
 | `[csp]` | Content Security Policy (`enabled`, `header`) |

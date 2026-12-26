@@ -6,6 +6,16 @@
     function saveTheme(mode) {
         try { localStorage.setItem('theme-mode', mode); } catch (_) {}
     }
+    function effectiveTheme() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark' || attr === 'light') return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function syncToggleA11y() {
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', effectiveTheme() === 'dark' ? 'true' : 'false');
+    }
 
     var saved = readTheme();
     if (saved) {
@@ -13,13 +23,10 @@
     }
 
     function toggleTheme() {
-        var current = document.documentElement.getAttribute('data-theme');
-        if (!current) {
-            current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        var next = current === 'dark' ? 'light' : 'dark';
+        var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         saveTheme(next);
+        syncToggleA11y();
     }
 
     function closeDropdowns(except) {
@@ -29,6 +36,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        syncToggleA11y();
         var btn = document.querySelector('.theme-toggle');
         if (btn) btn.addEventListener('click', toggleTheme);
     });

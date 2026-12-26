@@ -123,6 +123,7 @@ try {
             contentLineHeight: contentStyle ? parseFloat(contentStyle.lineHeight) : null,
             firstChildMarginTop,
             h1Size,
+            pageTitleH1Count: document.querySelectorAll('.page-header h1.page-title').length,
           };
         });
 
@@ -141,9 +142,12 @@ try {
           failures.push(`${label}: CSP violations: ${metrics.cspViolations.join('; ')}`);
         }
 
-        // 2. Zero horizontal overflow
+        // 2. Zero horizontal overflow and single primary page-title <h1>
         if (metrics.scrollWidth > metrics.innerWidth + 1) {
           failures.push(`${label}: horizontal overflow (scrollWidth=${metrics.scrollWidth} > innerWidth=${metrics.innerWidth})`);
+        }
+        if (metrics.pageTitleH1Count !== 1) {
+          failures.push(`${label}: expected 1 .page-header h1.page-title, found ${metrics.pageTitleH1Count}`);
         }
 
         // 3. Column alignment (left & right flush with .site-menu within 2px)

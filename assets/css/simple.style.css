@@ -81,6 +81,15 @@ h1, h2, h3, h4 {
 .site-menu a:visited { color: var(--color-heading); }
 .site-menu a:visited:hover { color: var(--color-primary); }
 
+.site-menu a[aria-current="page"],
+.site-menu a[aria-current="page"]:hover,
+.nav-dropdown[data-active="true"] > summary,
+.nav-dropdown[data-active="true"] > summary:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
 .nav-dropdown-content {
     left: 0;
     transform: none;

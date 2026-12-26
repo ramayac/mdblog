@@ -16,6 +16,8 @@ var (
 	reCSSRuleBlock    = regexp.MustCompile(`([^{}]+)\{([^{}]+)\}`)
 	reCSSClassSel     = regexp.MustCompile(`\.([a-zA-Z_-][a-zA-Z0-9_-]*)`)
 	reLightDarkVar    = regexp.MustCompile(`(--[a-z0-9-]+)\s*:\s*light-dark\(\s*(#[0-9a-fA-F]{3,6})\s*,\s*(#[0-9a-fA-F]{3,6})\s*\)`)
+	reCSSRootBlock    = regexp.MustCompile(`(?s):root\s*\{[^}]+\}`)
+	reHardcodedWhite  = regexp.MustCompile(`(?i)#fff(?:fff)?\b`)
 	reHTMLInlineStyle = regexp.MustCompile(`\bstyle\s*=`)
 	reHTMLInlineEvent = regexp.MustCompile(`\bon[a-z]+\s*=`)
 	reHTMLInlineJS    = regexp.MustCompile(`(?i)<script(?:\s[^>]*)?>`)
@@ -46,6 +48,10 @@ func TestCSSHygiene(t *testing.T) {
 		}
 		if strings.Contains(clean, "!important") {
 			t.Errorf("%s: contains !important override", name)
+		}
+		nonRoot := reCSSRootBlock.ReplaceAllString(clean, "")
+		if reHardcodedWhite.MatchString(nonRoot) {
+			t.Errorf("%s: contains hardcoded #fff/#ffffff outside :root (use var(--color-on-primary) for dark-mode WCAG compliance)", name)
 		}
 
 		// Detect duplicate consecutive rule blocks (e.g. accidental copy-paste)
@@ -93,8 +99,16 @@ func TestCSSWCAGContrast(t *testing.T) {
 		{"--color-text", "--color-bg", 4.5},
 		{"--color-heading", "--color-bg", 4.5},
 		{"--color-primary", "--color-bg", 4.5},
+		{"--color-primary-hover", "--color-bg", 4.5},
 		{"--color-text-muted", "--color-bg", 4.5},
+		{"--color-text-light", "--color-bg", 4.5},
+		{"--color-muted-heading", "--color-bg", 4.5},
 		{"--color-text", "--color-surface", 4.5},
+		{"--color-text-muted", "--color-surface", 4.5},
+		{"--color-code-text", "--color-code-bg", 4.5},
+		{"--color-on-primary", "--color-primary", 4.5},
+		{"--color-on-primary", "--color-primary-hover", 4.5},
+		{"--color-text-muted", "--color-tag-bg", 4.5},
 	}
 
 	for _, path := range themes {

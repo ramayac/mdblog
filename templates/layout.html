@@ -34,19 +34,19 @@
         <div class="menu-links">
             {{- range $item := .Menu -}}
             {{- if $item.SubItems -}}
-            <details class="nav-dropdown" name="nav-dropdown">
+            <details class="nav-dropdown" name="nav-dropdown"{{ if hasActiveChild $.CurrentPath $item.SubItems }} data-active="true"{{ end }}>
                 <summary class="nav-dropdown-btn">{{ $item.Label }} ▾</summary>
                 <div class="nav-dropdown-content">
                     {{- range $item.SubItems -}}
-                    <a href="{{ .URL }}">{{ .Label }}</a>
+                    <a href="{{ .URL }}"{{ if isNavActive $.CurrentPath .URL }} aria-current="page"{{ end }}>{{ .Label }}</a>
                     {{- end -}}
                 </div>
             </details>
             {{- else -}}
-            <a href="{{ $item.URL }}">{{ $item.Label }}</a>
+            <a href="{{ $item.URL }}"{{ if isNavActive $.CurrentPath $item.URL }} aria-current="page"{{ end }}>{{ $item.Label }}</a>
             {{- end -}}
             {{- end -}}
-            <a href="/?search=1" title="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" aria-label="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" class="search-btn">🔍</a>
+            <a href="/?search=1" title="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" aria-label="{{ .Config.Labels.SearchTitle | defaultStr "Search" }}" class="search-btn"{{ if isNavActive $.CurrentPath "/?search=1" }} aria-current="page"{{ end }}>🔍</a>
             <button type="button" class="theme-toggle" title="{{ .Config.Labels.ThemeToggle | defaultStr "Switch Theme" }}" aria-label="{{ .Config.Labels.ThemeToggle | defaultStr "Switch Theme" }}">🌓</button>
         </div>
     </nav>
@@ -71,7 +71,7 @@
 </div>
 
 {{ range .JSFiles }}
-<script src="/assets/js/{{ . }}"></script>
+<script src="/assets/js/{{ . }}?v={{ $.CSSVersion }}"></script>
 {{ end }}
 </body>
 </html>

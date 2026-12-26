@@ -4,113 +4,73 @@ agent: "agent"
 argument-hint: "Describe the look and feel (e.g. 'dark minimal', 'warm serif', 'retro terminal'...)"
 ---
 
-You are a CSS theme designer for MDBlog. Your job is to create a complete, production-ready CSS theme file.
+You are a CSS theme designer for MDBlog. Create a complete, production-ready CSS theme file in `assets/css/<name>.style.css`.
 
 ## Architecture
 
-MDBlog themes are single CSS files stored in `assets/css/`. There are two approaches:
+1. `templates/layout.html` loads `/assets/css/base.style.css` and the active `css_theme` stylesheet in parallel via `<link>`.
+2. **Never use `@import` or `!important`.** `TestCSSHygiene` (`make lint-styles`) rejects both.
+3. **Never write duplicate dark-mode media queries or hardcoded `#fff` outside `:root`.** Use native CSS `color-scheme: light dark` and `light-dark(#light, #dark)` tokens inside one `:root` block.
 
-1. **Extend `base.style.css`** — Import the base and override CSS custom properties + add theme-specific rules. This is the recommended approach (see [anthropic.style.css](../assets/css/anthropic.style.css)).
-2. **Standalone** — Self-contained CSS file with all styles (see [default.style.css](../assets/css/default.style.css)). More work but full control.
+## Files to Read First
 
-**Always use approach 1** (extend base) unless the user explicitly asks for standalone.
+- [base.style.css](../assets/css/base.style.css) — All design tokens, shared UI blocks, and Goldmark prose rules
+- [simple.style.css](../assets/css/simple.style.css) — Flat paper-and-ink editorial theme reference
+- [anthropic.style.css](../assets/css/anthropic.style.css) — Elevated warm card-grid theme reference
+- [layout.html](../templates/layout.html) — Master shell (`nav.site-menu`, `main.main-content`, `footer.site-footer`)
+- [_page_header.html](../templates/_page_header.html) — Shared `<header class="page-header">` (`h1.page-title`, `p.page-subtitle`, `.post-meta`)
+- [_category_card.html](../templates/_category_card.html) — Shared `<a class="category-card">`
+- [_post_preview.html](../templates/_post_preview.html) — Shared `<a class="post-preview">`
+- [_pagination.html](../templates/_pagination.html) — Shared `<nav class="pagination">`
+- [_empty_state.html](../templates/_empty_state.html) — Shared `<div class="no-posts">`
 
-## Required files to read
+## Required `:root` Tokens
 
-Before designing, read these files to understand every class and variable you must support:
+Define your palette with 6-digit hex `light-dark(#light, #dark)` tokens so `TestCSSWCAGContrast` can validate every foreground/background pair (`>= 4.5:1` in both light and dark modes):
 
-- [base.style.css](../assets/css/base.style.css) — All CSS variables and structural selectors
-- [anthropic.style.css](../assets/css/anthropic.style.css) — Reference theme showing how to extend base
-- [layout.html](../templates/layout.html) — Master template with nav, footer, theme toggle
-- [home.html](../templates/home.html) — Landing page with category cards
-- [category.html](../templates/category.html) — Post listing with pagination
-- [post.html](../templates/post.html) — Single post with tags
-- [page.html](../templates/page.html) — Standalone page template
-- [_post_preview.html](../templates/_post_preview.html) — Post card component
-- [search.html](../templates/search.html) — Search form and results
-- [feed.html](../templates/feed.html) — RSS feed page with table
-- [404.html](../templates/404.html) — Not found page
-
-## CSS variables to define
-
-Every theme MUST define these CSS custom properties in `:root` (light) and `:root[data-theme="dark"]` + `@media (prefers-color-scheme: dark)`:
-
-### Core palette (required)
-```
---color-bg                 Background color
---color-text               Primary text
---color-text-muted         Secondary/meta text
---color-text-light         Tertiary text
---color-heading            Heading color
---color-primary            Accent/link color
---color-primary-hover      Accent hover state
---color-border             Borders and dividers
---color-code-bg            Inline code background
---color-code-text          Inline code text
---color-code-block-text    Code block text
---color-tag-bg             Tag pill background
---color-quote-bg           Blockquote background
---color-muted-heading      Subdued heading color
---color-no-posts-code      Empty-state code color
---color-no-posts-bg        Empty-state background
+```css
+:root {
+    --color-bg:            light-dark(#fafaf8, #161614);
+    --color-surface:       light-dark(#f1f1ec, #1f1f1c);
+    --color-surface-hover: light-dark(#e9e9e2, #272723);
+    --color-text:          light-dark(#1c1c1a, #ecece6);
+    --color-text-muted:    light-dark(#55554f, #a3a39b);
+    --color-text-light:    light-dark(#3b3b36, #ccccc4);
+    --color-heading:       light-dark(#1c1c1a, #f7f7f2);
+    --color-primary:       light-dark(#1d4ed8, #60a5fa);
+    --color-primary-hover: light-dark(#1e40af, #93c5fd);
+    --color-on-primary:    light-dark(#ffffff, #0f172a);
+    --color-border:        light-dark(#dcdcd6, #2e2e2a);
+    --color-divider:       light-dark(#c6c6c1, #3f3f3a);
+    --color-code-bg:       light-dark(#f1f1ec, #22221e);
+    --color-code-text:     light-dark(#1c1c1a, #e2e2da);
+    --color-tag-bg:        light-dark(#f1f1ec, #252521);
+    --color-quote-bg:      light-dark(#fafaf8, #161614);
+    --color-muted-heading: light-dark(#55554f, #a3a39b);
+}
 ```
 
-### Layout tokens (optional overrides)
-```
---container-width          Max content width (default 800px)
---body-font                Primary font stack
---mono-font                Monospace font stack
---base-font-size           Root font size
---base-line-height         Root line height
---content-line-height      Post body line height
-```
+### Optional Layout, Typography & Component Tokens
 
-### Theme-specific extras (if needed)
-```
---color-card-bg            Category/post card background
---color-card-bg-hover      Card hover background
---color-card-border        Card border color
---color-nav-active-bg      Active nav item background
---color-surface            Elevated surface color
---ui-font                  Separate UI font (if body font is serif)
-```
+Override tokens in `:root` instead of re-declaring component selectors whenever possible:
 
-## HTML classes you must style (or inherit from base)
+- `--container-width` (e.g. `760px`–`880px`)
+- `--ui-font`, `--body-font`, `--heading-font`, `--mono-font`
+- `--base-font-size` (`15px`–`18px`), `--base-line-height`, `--content-line-height` (`1.6`–`1.85`)
+- `--chrome-align` (`left` or `center`)
+- `--radius-sm`, `--radius-md`, `--radius-lg`, `--shadow-elevated`
+- `--btn-bg`, `--btn-fg`, `--btn-border`, `--btn-hover-bg`, `--btn-hover-fg`, `--btn-hover-border`
 
-### Layout: `.container`, `.main-content`
-### Nav: `.site-menu`, `.menu-links`, `.site-menu a`, `.theme-toggle`, `.search-btn`
-### Footer: `.site-footer`, `.site-version`
-### Home: `.blog-title`, `.index-content`, `.category-cards`, `.category-card`, `.post-count`
-### Listings: `.posts-grid`, `.post-preview`, `.post-title`, `.post-meta`, `.post-excerpt`, `.read-more`
-### Post: `.post`, `.post-header`, `.post-content`, `.post-tags`, `.tag`, `.post-navigation`, `.back-to-home`
-### Search: `.standalone-search-form`, `.standalone-search-form input`, `.standalone-search-form button`
-### Feed: `.feed-subscribe-card`, `.feed-subscribe-link`, `.feed-table`, `.feed-cap-note`
-### Pagination: `.pagination`, `.pagination-link`, `.pagination-info`
-### Empty state: `.no-posts`
-### Typography: `h1`–`h6`, `p`, `a`, `blockquote`, `pre`, `code`, `table`, `th`, `td`, `hr`, `img`
-### Lists: `ul`, `ol`, `li`, task list checkboxes
-### Footnotes: `.footnotes`, `sup a`
+## Hygiene & Geometry Rules
 
-## Dark theme rules
-
-1. MUST support `data-theme="dark"` attribute on `<html>`.
-2. MUST include `@media (prefers-color-scheme: dark)` with `:root:not([data-theme="light"])` selector.
-3. Both dark definitions should use identical variable values.
-
-## Design rules
-
-- **Contrast:** WCAG AA minimum (4.5:1 for text, 3:1 for large text).
-- **No raw HTML or JS.** The CSS file must be purely CSS (with `@import` for base).
-- **Responsive.** Include a breakpoint at ~720px for mobile (cards stack to single column, font sizes adjust).
-- **Transitions.** Use `transition` on `background-color` and `color` on `body` for smooth theme switching.
-- **Hover states.** Interactive elements (links, cards, buttons) must have visible hover feedback.
-- **Focus states.** Form inputs and buttons need visible focus outlines for accessibility.
+1. **No orphan selectors:** Every `.class` in your stylesheet must exist in `templates/*.html` (or `.footnotes`).
+2. **Column alignment:** Keep `.page-header`, `.post-content`, `.post-navigation`, and `.site-footer` flush within `2px` of `.site-menu` left and right edges.
+3. **Vertical rhythm:** Keep the gap between `.site-menu` bottom and `.page-header` top within `12px..56px`, and keep `.post-content > :first-child` top margin `<= 2px`.
+4. **Active navigation:** Style `.site-menu a[aria-current="page"]` and `.nav-dropdown[data-active="true"] > summary` if your theme customizes navigation hover/active states.
 
 ## Steps
 
-1. Ask the user about the desired aesthetic if the description is vague.
-2. Read the base CSS and reference theme files listed above.
-3. Design a cohesive light + dark color palette.
-4. Create the theme file at `assets/css/<theme-name>.style.css`.
-5. Update `css_theme` in [config.toml](../config.toml) to point to the new theme.
-6. Tell the user they can preview with `make serve` and switch themes with the 🌓 toggle.
+1. Clarify the desired aesthetic if the user's request is ambiguous.
+2. Create `assets/css/<theme-name>.style.css` extending `base.style.css` via `:root` tokens and minimal structural overrides.
+3. Update `css_theme` in [config.toml](../config.toml) if the user wants the new theme active by default.
+4. Run `make lint` and `make test` (and `make lint-layout` when Playwright Chromium is available) to confirm zero hygiene, WCAG AA contrast, or layout geometry errors.
