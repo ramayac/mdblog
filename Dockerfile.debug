@@ -26,9 +26,9 @@ ARG LDFLAGS="-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.d
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     go build -ldflags "${LDFLAGS}" -o /out/lambda ./cmd/lambda
 
-# Build the CLI tool so we can run build-index
+# Build the CLI tool (with version ldflags so stats.json records version and commit)
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
-    go build -o /out/mdblog ./cmd/mdblog
+    go build -ldflags "${LDFLAGS}" -o /out/mdblog ./cmd/mdblog
 
 # Generate the post metadata index, RSS feed, sitemap, robots.txt, and stats.json (baked into the image)
 RUN cd /src && /out/mdblog build

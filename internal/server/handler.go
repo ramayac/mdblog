@@ -262,6 +262,11 @@ func (h *Handler) serveFallback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if path != "/" {
+		h.serve404(w, r, time.Now())
+		return
+	}
+
 	// Home / search
 	h.serveIndex(w, r)
 }
