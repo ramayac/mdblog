@@ -1,5 +1,10 @@
 # Wiki Log
 
+## [2026-12-29] lint | sync ci.yml v2.0.0 and make clean drift; delete test/navmenu
+
+- Updated `wiki/repo-map.md` to reflect `.github/workflows/ci.yml` using `ramayac/workflows` `v2.0.0` (`go-version: '1.27.x'`, no `runs-on` override in `ci.yml`) and the `clean` Make target (PR #59).
+- Deleted superseded local branch `test/navmenu` (`7399d0d`).
+
 ## [2026-12-26] ingest | unified HTML UI blocks, CSS token refactor, and multi-theme guardrails
 
 - Extracted reusable Go `html/template` UI partials (`_page_header.html`, `_category_card.html`, `_pagination.html`, `_empty_state.html` alongside `_post_preview.html`), moved `<main class="main-content">` once into `templates/layout.html`, ensured every route renders one `<h1 class="page-title">`, removed hardcoded ` | ` nav text nodes, re-enabled the `/feed` page header, linked post tags to `/?q=<tag>`, fixed uncategorized post date rendering, and added `display_date_format`, `[[meta_tags]]`, and missing `[labels]` keys.

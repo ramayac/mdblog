@@ -108,7 +108,7 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 
 ## Make Targets
 
-- Core development targets: `help`, `serve`, `build`, `build-embed`, `build-index`, `build-feed`, `build-sitemap`, `build-stats`, `lint`, `lint-config`, `lint-links`, `lint-styles`, `lint-layout`, `content-count`, `test`, `benchmark`, `render`, `request`, `new-post`, and `clean-urls`.
+- Core development targets: `help`, `serve`, `build`, `build-embed`, `build-index`, `build-feed`, `build-sitemap`, `build-stats`, `clean`, `lint`, `lint-config`, `lint-links`, `lint-styles`, `lint-layout`, `content-count`, `test`, `benchmark`, `render`, `request`, `new-post`, and `clean-urls`.
 - Wiki maintenance targets: `wiki-list`, `wiki-headings`, `wiki-log-tail`, `wiki-search`, `wiki-changed`, `wiki-candidates`, `wiki-lint`, and `wiki-refresh`. All targets delegate to the global `wiki-engine` CLI (`github.com/ramayac/go-wiki-engine`). Per-repo configuration lives in `.wikirc`. `wiki/` and `scripts/` are excluded from the Docker build via `.dockerignore`.
 - Operational helpers live in `bin/`: `clean-srbyte-urls`, `delete-drafts`, `find-thin-md`, and `fix-broken-links`. They are also excluded from Docker builds via `.dockerignore`.
 - Docker targets: `docker-build`, `docker-build-debug`, `docker-run`, `docker-run-release`, `docker-stop`, `docker-push`, and `docker-pull`.
@@ -147,7 +147,7 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 
 ## CI Pipeline
 
-- `.github/workflows/ci.yml` calls the central reusable workflow `ramayac/workflows/.github/workflows/go-ci.yml` (`v1.4.0`), which runs `ci / verify`, `ci / govulncheck`, and `ci / security` on `ubuntu-slim` (`CGO_ENABLED=0` build/test on push/PR, promoting `verify` to `ubuntu-latest` for biweekly scheduled `go test -race ./...` runs), alongside the local `layout-lint` job.
+- `.github/workflows/ci.yml` calls the central reusable workflow `ramayac/workflows/.github/workflows/go-ci.yml` (`v2.0.0`, `go-version: '1.27.x'`), which runs `ci / verify`, `ci / govulncheck`, and `ci / security`, alongside the local `layout-lint` job (`ubuntu-latest`).
 
 ## Content and Persistence Model
 
