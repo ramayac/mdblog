@@ -16,7 +16,7 @@ GOBUILDFLAGS := -trimpath -buildvcs=false
 .PHONY: help serve build build-embed build-index build-feed build-sitemap build-stats lint lint-config lint-links lint-styles lint-layout vuln content-count tags-report test new-post render request \
 	wiki-list wiki-headings wiki-log-tail wiki-search wiki-changed wiki-candidates wiki-lint wiki-refresh \
         docker-build docker-build-debug docker-run docker-run-release \
-        docker-stop docker-push docker-pull clean-urls benchmark
+        docker-stop docker-push docker-pull clean clean-urls benchmark
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -54,6 +54,11 @@ build-sitemap: ## Generate sitemap.xml and robots.txt (requires build-index firs
 build-stats: ## Generate stats.json (requires build-index first)
 	@echo "Building stats.json..."
 	go run -ldflags "$(LDFLAGS)" ./cmd/mdblog build-stats
+
+clean: ## Remove compiled binaries and generated build artifacts safely
+	@rm -rf bin/
+	@rm -f content/content.index.json feed.xml robots.txt sitemap.xml stats.json
+	@echo "Cleaned build artifacts."
 
 lint: lint-config lint-links lint-styles ## Run all code, style, and post link validation linters
 	go vet ./...
