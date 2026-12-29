@@ -147,7 +147,7 @@ Ramayac's Markdown Blog Engine (`mdblog`) is a personal, flat-file blog engine w
 
 ## CI Pipeline
 
-- `.github/workflows/ci.yml` calls the central reusable workflow `ramayac/go-ci/.github/workflows/go-ci.yml` (`v1.4.0`), which runs `ci / verify`, `ci / govulncheck`, and `ci / security` on `ubuntu-slim` (`CGO_ENABLED=0` build/test on push/PR, promoting `verify` to `ubuntu-latest` for biweekly scheduled `go test -race ./...` runs), alongside the local `layout-lint` job.
+- `.github/workflows/ci.yml` calls the central reusable workflow `ramayac/workflows/.github/workflows/go-ci.yml` (`v1.4.0`), which runs `ci / verify`, `ci / govulncheck`, and `ci / security` on `ubuntu-slim` (`CGO_ENABLED=0` build/test on push/PR, promoting `verify` to `ubuntu-latest` for biweekly scheduled `go test -race ./...` runs), alongside the local `layout-lint` job.
 
 ## Content and Persistence Model
 

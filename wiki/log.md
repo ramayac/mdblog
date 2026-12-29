@@ -9,7 +9,7 @@
 
 ## [2026-12-23] ingest | override mdblog CI runner to ubuntu-latest
 
-- Updated `.github/workflows/ci.yml` to pass `runs-on: 'ubuntu-latest'` to `ramayac/go-ci` (`v1.2.1`).
+- Updated `.github/workflows/ci.yml` to pass `runs-on: 'ubuntu-latest'` to `ramayac/workflows` (`v1.2.1`).
 - On `ubuntu-slim` (1 vCPU, 15m hard cap), the post-merge `ci / verify` run timed out at 15m0s during `go test -race ./...`; `ubuntu-latest` is free for public repos and completes `ci / verify` in ~56s.
 - Documented the CI pipeline and runner override in `wiki/repo-map.md`.
 
